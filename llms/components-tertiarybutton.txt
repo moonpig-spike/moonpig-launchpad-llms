@@ -1,0 +1,235 @@
+# Components/TertiaryButton
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `height` | `any` | No |  |  |
+| `width` | `any` | No |  |  |
+| `maxWidth` | `any` | No |  |  |
+| `minWidth` | `any` | No |  |  |
+| `maxHeight` | `any` | No |  |  |
+| `minHeight` | `any` | No |  |  |
+| `sizeWidth` | `any` | No |  |  |
+| `sizeHeight` | `any` | No |  |  |
+| `boxSizing` | `any` | No |  |  |
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+| `href` | `string` | No |  | when set renders a link instead of a button |
+| `testId` | `string` | No |  | testId hook for testing purposes |
+| `leadingIcon` | `ReactElement<any, string | JSXElementConstructor<any>>` | No |  |  |
+| `trailingIcon` | `ReactElement<any, string | JSXElementConstructor<any>>` | No |  |  |
+| `loading` | `boolean` | No |  | Render loading spinner in place of children |
+| `inline` | `boolean` | No |  | If the button should be inline |
+
+
+## Examples
+
+
+### As Link
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    onClick: undefined,
+    href: 'https://example.com'
+  },
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <TertiaryButton {...args}>
+        {args.children ? args.children : localeText('component.button.default')}
+      </TertiaryButton>;
+  }
+}
+```
+
+### Disabled
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    disabled: true
+  },
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <TertiaryButton {...args}>
+        {args.children ? args.children : localeText('component.button.inactive')}
+      </TertiaryButton>;
+  }
+}
+```
+
+### Inline
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    inline: true
+  },
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <Text>
+        {localeText('component.tertiary-button.pre-inline')}{' '}
+        <TertiaryButton {...args}>
+          {localeText('component.tertiary-button.inline')}
+        </TertiaryButton>{' '}
+        {localeText('component.tertiary-button.post-inline')}
+      </Text>;
+  }
+}
+```
+
+### Intrinsic Width
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <TertiaryButton {...args}>
+        {args.children ? args.children : localeText('component.button.default')}
+      </TertiaryButton>;
+  }
+}
+```
+
+### Loading
+
+```tsx
+{
+  argTypes: {
+    children: {
+      control: {
+        type: 'text'
+      }
+    },
+    loading: {
+      control: {
+        type: 'boolean'
+      }
+    },
+    leadingIcon: {
+      if: {
+        arg: 'trailingIcon',
+        truthy: false
+      },
+      // eslint-disable-next-line react/jsx-key
+      options: [undefined, 'IconSystemPlusOutline'],
+      mapping: {
+        IconSystemPlusOutline: <IconSystemPlusOutline />
+      },
+      control: {
+        type: 'select'
+      }
+    },
+    trailingIcon: {
+      if: {
+        arg: 'leadingIcon',
+        truthy: false
+      },
+      // eslint-disable-next-line react/jsx-key
+      options: [undefined, 'IconSystemBasket'],
+      mapping: {
+        IconSystemBasket: <IconSystemBasket />
+      },
+      control: {
+        type: 'select'
+      }
+    }
+  },
+  args: {
+    onClick,
+    children: '',
+    loading: true,
+    leadingIcon: undefined,
+    trailingIcon: undefined
+  },
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <TertiaryButton {...args}>
+        {args.children ? args.children : localeText('component.button.loading')}
+      </TertiaryButton>;
+  }
+}
+```
+
+### Override Width
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    width: '100%'
+  },
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <TertiaryButton {...args}>
+        {args.children ? args.children : localeText('component.button.full-width')}
+      </TertiaryButton>;
+  }
+}
+```
+
+### With Leading Icon
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    leadingIcon: <IconSystemPlusOutline />
+  },
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <TertiaryButton {...args}>
+        {args.children ? args.children : localeText('component.button.default')}
+      </TertiaryButton>;
+  }
+}
+```
+
+### With Trailing Icon
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    trailingIcon: <IconSystemBasket />
+  },
+  render: function Render(args) {
+    const localeText = useLocaleText();
+    return <TertiaryButton {...args}>
+        {args.children ? args.children : localeText('component.button.default')}
+      </TertiaryButton>;
+  }
+}
+```

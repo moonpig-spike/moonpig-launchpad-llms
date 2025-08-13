@@ -1,0 +1,90 @@
+# Forms/RadioGroup
+
+## Examples
+
+
+### Default
+
+```tsx
+{
+  args: {
+    ...defaultArgs
+  },
+  render: function Render(args) {
+    const [selected, setSelected] = React.useState('');
+    const t = useLocaleText();
+    return <RadioGroup {...args} name="radio-group-1" legend={args.legend ? args.legend : t('forms.radio-group.gender')}>
+        <FormControlLabel label={t('forms.radio-group.male')} id="male-1">
+          <RadioButton checked={selected === 'male'} onChange={e => setSelected(e.target.value)} value="male" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.female')} id="female-1">
+          <RadioButton checked={selected === 'female'} onChange={e => setSelected(e.target.value)} value="female" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.other')} id="other-1">
+          <RadioButton checked={selected === 'other'} onChange={e => setSelected(e.target.value)} value="other" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.disabled')} id="disabled-1" disabled>
+          <RadioButton checked={selected === 'disabled'} onChange={e => setSelected(e.target.value)} value="disabled" />
+        </FormControlLabel>
+      </RadioGroup>;
+  }
+}
+```
+
+### Inline
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    inline: true
+  },
+  render: function Render(args) {
+    const [selected, setSelected] = React.useState('');
+    const t = useLocaleText();
+    return <RadioGroup {...args} name="radio-group-1" legend={args.legend ? args.legend : t('forms.radio-group.gender')}>
+        <FormControlLabel label={t('forms.radio-group.male')} id="male-1">
+          <RadioButton checked={selected === 'male'} onChange={e => setSelected(e.target.value)} value="male" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.female')} id="female-1">
+          <RadioButton checked={selected === 'female'} onChange={e => setSelected(e.target.value)} value="female" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.other')} id="other-1">
+          <RadioButton checked={selected === 'other'} onChange={e => setSelected(e.target.value)} value="other" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.disabled')} id="disabled-1" disabled>
+          <RadioButton checked={selected === 'disabled'} onChange={e => setSelected(e.target.value)} value="disabled" />
+        </FormControlLabel>
+      </RadioGroup>;
+  }
+}
+```
+
+### Required
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    required: true
+  },
+  render: function Render(args) {
+    const [selected, setSelected] = React.useState('');
+    const t = useLocaleText();
+    return <RadioGroup {...args} name="radio-group-2" legend={args.legend ? args.legend : t('forms.radio-group.gender')}>
+        <FormControlLabel label={t('forms.radio-group.male')} id="male-2">
+          <RadioButton checked={selected === 'male'} onChange={e => setSelected(e.target.value)} value="male" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.female')} id="female-2">
+          <RadioButton checked={selected === 'female'} onChange={e => setSelected(e.target.value)} value="female" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.other')} id="other-2">
+          <RadioButton checked={selected === 'other'} onChange={e => setSelected(e.target.value)} value="other" />
+        </FormControlLabel>
+        <FormControlLabel label={t('forms.radio-group.disabled')} id="disabled-2" disabled>
+          <RadioButton checked={selected === 'disabled'} onChange={e => setSelected(e.target.value)} value="disabled" />
+        </FormControlLabel>
+      </RadioGroup>;
+  }
+}
+```

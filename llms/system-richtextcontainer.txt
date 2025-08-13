@@ -1,0 +1,21 @@
+# System/RichTextContainer
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => <RichTextContainer {...args}>
+    <div data-testid="unique" />
+    <Box bgcolor="colorBackground02" p={6}>
+      <Heading level="h2">Blog Post</Heading>
+      Loneliness is something we all feel at some point in our lives. It can
+      happen in a crowd, at work, or even with our friends and closest family.
+      In today&apos;s hyper-connected world, we spend more time on our
+      smartphones than ever before. That can mean more &apos;screen time&apos;
+      and less &apos;real time&apos; with people we care about, which can end up
+      with us feeling cut off and lonelier than ever.
+    </Box>
+  </RichTextContainer>
+```

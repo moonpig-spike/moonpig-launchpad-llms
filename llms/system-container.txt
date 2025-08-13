@@ -1,0 +1,14 @@
+# System/Container
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => <Container {...args}>
+    <Box bgcolor="colorPrimary01" p={6}>
+      <span>Contents here</span>
+    </Box>
+  </Container>
+```

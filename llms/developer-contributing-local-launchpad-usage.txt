@@ -1,0 +1,53 @@
+# Getting Started
+
+When developing in the Launchpad repo you will come across the need to run your local, unpublished version of Launchpad in another repository.
+
+NPM and Yarn address this requirement using their link command but you can find yourself in a mess pretty quickly.
+
+An easy and straightforward solution is to use a tool called [yalc](https://github.com/wclr/yalc). Yalc is a simple local repository for your locally developed packages that you can share across repositories and environments.
+
+## How to Publish a Package Locally
+
+1.  Install `yalc` globally by running `npm i yalc -g`.
+2.  In a terminal, navigate to the Launchpad package you want to publish and build the package with `yarn build`.
+3.  Once the package is built, run `yalc publish` to publish the package locally.
+
+## How to Consume the Published Package
+
+For this example, we will consume the locally published package in Moonpig Web.
+
+1.  In a terminal, navigate to the Moonpig Web root directory and run `git clean -fdx`. This clears away any build output and module files to start with a clean slate.
+2.  Navigate to the Moonpig Web package where you would like to use the yalc published package.
+3.  Run `yalc add <name-of-package-published-above>`.
+4.  This will inject a `file:.yalc/<name-of-package-published-above>` dependency into the package.json where it is installed.
+5.  Repeat steps 2 and 3 for any other Moonpig Web packages that also have that Launchpad package as a dependency (such as packages in `/core` or `/shared`).
+6.  From the root directory of Moonpig Web, run `yarn` to re-install all dependencies.
+7.  The package(s) where you ran `yalc add <name-of-package-published-above>` should now be using your local version of Launchpad.
+
+## Updating Your Locally Published Package
+
+To update your locally published package and allow Moonpig Web to consume the updated package, follow these steps:
+
+1.  In a terminal, navigate to the Launchpad package you wish to update and build the updated package with `yarn build`.
+2.  Run `yalc push`. This will publish the package to the local store and propagate all changes to existing `yalc` installations.
+3.  Stop the Moonpig Web dev server
+4.  Delete the next build output, found in the directory `<web_app_name>/app/.next.<brand>` for whichever app is being tested. (For example: `rm -rf ./explore/app/.next.moonpig`)
+5.  Delete the `node_modules` directory (`rm -rf ./node_modules`)
+6.  Run `yarn` to re-install all dependencies.
+7.  Restart the dev server, and the updates should now be visible.
+
+## Removing Your Locally Published Package
+
+To remove your locally published package and stop it from being used in Moonpig Web, follow these steps:
+
+1.  Run `git clean -fdx`. This will delete all build output as well as the yalc files for each package.
+2.  Run `yarn` to re-install the normal versions of all dependencies.
+
+## Troubleshooting
+
+In case changes from the yalc version of a Launchpad package aren't showing up in Moonpig Web, try the following:
+
+-   Ensure that the Launchpad package was built first using `yarn build` before running `yalc publish` or `yalc push`
+-   Make sure that, when setting up the yalc package initially, you've run `yarn` or `yarn install`. This needs to be done once `yalc add` is run in each package.
+-   Double check that there aren't any other packages in Moonpig Web that use that Launchpad package; such as in `/shared` or `/core`. If in doubt, use the yalc package in these as well.
+-   Consider using a Snapshot Deployment of Launchpad instead, see [Releasing Code](./?path=/docs/developer-contributing-releasing-code--docs#snapshot-release)

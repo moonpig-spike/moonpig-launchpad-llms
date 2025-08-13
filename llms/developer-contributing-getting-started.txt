@@ -1,0 +1,95 @@
+# Contributing to Launchpad
+
+Thanks for choosing to contribute! 🙌
+
+Please have a read through the other sections of our contributing guide.
+
+## Installation
+
+Launchpad uses Node 20. You can switch to Node 20 by running `nvm use`. If you don't have Node 20 installed it will prompt you to install it — in which case run `nvm install 20`. If you don't have nvm installed, visit [NVM - Installing and Updating](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+Launchpad packages are hosted on Github Packages. Create a classic PAT token in your GitHub account with scope `package:read` and authorise the token for the Moonpig org.
+
+You will need to create an `.npmrc` file in root of Launchpad and add the following (replacing `READ-ONLY-AUTH-TOKEN` with your PAT token)
+
+```plaintext
+//npm.pkg.github.com/:_authToken=READ-ONLY-AUTH-TOKEN
+@moonpig:registry=https://npm.pkg.github.com
+```
+
+Launchpad uses [Turborepo Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching) to speed-up builds, tests etc. To use the remote cache, ensure the following environment variables are set in `.zshrc` (or equivalent bash startup script):
+
+```bash
+export MNPG_LAUNCHPAD_REMOTE_CACHE_ACCESS_KEY=AKIAQIRMJK47JIKU5AOL
+export MNPG_LAUNCHPAD_REMOTE_CACHE_SECRET_KEY=<SECRET_KEY>
+```
+
+The `SECRET_KEY` can be found under 'Turborepo Keys (Launchpad)' in the DevX group in 1Password.
+
+Install the project dependencies and configure [yarn workspaces](https://yarnpkg.com/lang/en/docs/workspaces/) with:
+
+```
+yarn
+```
+
+This will create symlinks between common packages and devDependencies hoisted onto the root of the repository.
+
+```
+yarn build
+```
+
+This will build the packages which is necessary to run tests against packages that depend on one another e.g. `forms` is dependent on `components`, `system` and `assets`.
+
+**Note: it is recommended that you run `yarn build` whenever you run a `git pull && yarn`.**
+
+To run Launchpad locally (opens up dev server on port `6006`):
+
+```bash
+yarn dev
+```
+
+To run Launchpad locally without using the remote cache, run
+
+```bash
+yarn dev:docs
+```
+
+You will need to run the `watch` command if you make changes to packages (e.g. `components`) and want these changes to be reflected in the Launchpad documentation i.e.
+
+```bash
+yarn watch
+```
+
+### Node.js / npm / yarn versions
+
+See the `engines` section of the [package.json](https://github.com/Moonpig/launchpad/blob/master/package.json) for required versions
+
+To manage different versions of Node.js on your machine we use [`nvm`](https://github.com/nvm-sh/nvm). On Mac/Unix you can use the `nvm use` command to select the specific Node.js version (the tool use the `.nvmrc` file in the root folder as a reference). On Windows you need to manually specify the version eg: `nvm use 8.10.0` (you can find out the required Node.js version looking at the field `engines` in the `package.json`).
+
+## Contributing process
+
+Pre-requisites:
+
+-   Please discuss your requirements with the Launchpad Team. Getting us involved early within the design and development process of a new component can help highlight issues with accessibility and localisation.You can reach us @launchpad-help or in the [#cards-launchpad](https://moonpig-group.slack.com/archives/C015ELB61EG) channel.
+-   If you are contributing a new component, please ensure that a finalised specification has been added to the [Launchpad Figma](https://www.figma.com/files/984136343917151774/project/57859030/6.-Specs-%F0%9F%93%90?fuid=694907064259256354) space ahead of starting development as this is our source of truth for the design system.
+-   Read the other relevant sections of our contributing guidelines.
+-   Launchpad is written with [TypeScript](https://www.typescriptlang.org/) so basic knowledge of TS is required to contribute. These are good starting points:
+    
+    -   [Understanding TypeScript's type notation](http://2ality.com/2018/04/type-notation-typescript.html)
+    -   [TypeScript React Cheatsheet](https://github.com/sw-yx/react-typescript-cheatsheet)
+
+We encourage **small, tightly focused and short-lived PRs** (to allow for quick reviews and to limit merge conflicts) with commits that follow the "conventional commit" specification (see [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0-beta.2/) for more information on this).
+
+Once you are ready to merge changes back into the repository, ensure the changes follow our definition of done and then open up a pull request (PR), which will automatically assign it to the Launchpad Codeowners group for review.
+
+The developer initiating the PR should merge into master once they have approval. Pull request checks will be introduced to ensure that code introduced into master will not break the build.
+
+As a rule of thumb PRs should not span multiple days and branching branches should be avoided. Favour the [branch by abstraction](https://trunkbaseddevelopment.com/branch-by-abstraction/) pattern for features that may take a long time to complete e.g. commit code into master but ensure the partial implementation is "turned off" and/or can be toggled via a feature flag. Anything other than trivial fixes (i.e. [opportunistic refactor / boy scout](https://martinfowler.com/bliki/OpportunisticRefactoring.html) fixes) should be introduced in a separate branch and merged separately.
+
+Ideally reviews should be undertaken as quickly (as close to real-time) as possible - again, smaller PRs help with this.
+
+## Managing the Monorepo
+
+A monorepo is a single repository with multiple packages (may translate to NPM modules) in a single repository.
+
+We use a tool called [Turborepo](https://turborepo.org/) to orchestrate commands across the monorepo, e.g. test, build, watching for changes when running locally. We also use [changesets](https://github.com/changesets/changesets) to publish packages.

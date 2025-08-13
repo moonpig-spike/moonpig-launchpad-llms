@@ -1,0 +1,36 @@
+# Typescript
+
+## Do ✅
+
+Make illegal states unrepresentable.
+
+Component props should be accurate and describe a valid, supported state. Below is an example which declares a type, allowing only a leading or trailing icon but never both.
+
+```tsx
+type WithIcon =
+  | {
+      leadingIcon?: React.ReactElement
+      trailingIcon?: never
+    }
+  | {
+      leadingIcon?: never
+      trailingIcon?: React.ReactElement
+    }
+```
+
+Narrowing a value type (potentially from an external source e.g API) can be made possible by using the `is` operator or by installing a 3rd party library such as [zod](https://zod.dev).
+
+```tsx
+type Thing = {
+  name: string
+}
+const isThing = (ele: unknown): ele is Thing => {
+  return ele.name !== undefined
+}
+```
+
+## Don't ❌
+
+The use of `any` should be used sparingly. In almost all cases, there will be a better representation for the data structure. If a 3rd party library is returning `any`, try installing @types/package-name as a dependency.
+
+When using enums in Typescript there may be a temptation to cast a string as const. However it is better to import the Enum directly and use the enum value directly.

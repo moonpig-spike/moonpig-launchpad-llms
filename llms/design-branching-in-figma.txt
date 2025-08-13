@@ -1,0 +1,70 @@
+# Branching in Figma
+
+Branching is a way of working, deeply ingrained to engineering, to manage multiple people working from a "single source of truth" to systematically contribute back changes.
+
+It can also be used to experiment with changes in isolation, with the option to easily discard or merge in the experiment, without affecting your starting point.
+
+Branching is only recommended when working on Launchpad. It's optional for regular Product Design work.
+
+## Branching workflow
+
+> Illustrating a typical git workflow. [View the designer workshop](https://www.figma.com/design/nCXi5IuTP5Ej2kPdtnRUiT/LPD-Workshop%3A-Adding-Icons%2C-Dec-2023?node-id=3786-1163).
+
+Using branches can be summarised as the following:
+
+-   Open a Figma file as your starting point.
+-   Create a new branch to work on.
+-   Make changes as much as needed, until you're happy.
+-   When you're ready, submit your branch for review.
+-   An editor can inspect and compare your work to the file's current state.
+-   Editors can approving, merging in your work, or request changes.
+-   Once merged, the original "parent file" will contain all your changes.
+-   The branch you were working on will be "merged" and "archived".
+
+## How to branch
+
+> This example is simply post-it notes, but yours will show all your layer changes.
+
+-   Open the Figma file you want to work on.
+-   Click the down caret next to the file name at the top.
+-   Select "Create a branch..." menu option.
+-   Add a branch name using the .
+-   Work on your branch until you're happy.
+-   Click the down caret next to the file name at the top.
+-   Select "Review changes..." menu option.
+-   Select "Update from main file" at the top if prompted.
+-   Double check your changes have no unwanted mistakes.
+-   Select a reviewer - anyone that can edit the parent file.
+-   Select "request review" in the bottom right.
+
+Presuming all your changes look good, the reviewer will either merge your changes in to the parent file, or approve it.
+
+> If you have edit access to the parent file, you can merge it in directly. This isn't recommended for Launchpad without a review from the Design System Designer.
+
+## Branching conventions
+
+To remain organised, we have a few conventions to follow:
+
+### Naming your branch
+
+-   **Prefix branches with your name**. Helps see all your branches grouped together.
+-   **Add a short description**. Figure out what work is happening at a glance.
+-   **Link to a Jira ticket, if possible**. Keeps us accountable and trackable.
+
+Good branch names:
+
+-   ✅ `Chuck LPD-1152 fix accordion icons`
+-   ✅ `Chuck noticket fix icon descriptions for easier finding`
+-   ✅ `Chuck experiment alt accordion styles`
+
+Poor branch names:
+
+-   ❌ `test fixing stuff`
+-   ❌ `Chuck`
+-   ❌ `DO NOT MERGE`
+
+## Further reading
+
+-   Figma's official [guide to branching](https://www.figma.com/best-practices/branching-in-figma/).
+-   Figma's blog article "[Branching in Figma](https://help.figma.com/hc/en-us/articles/360063144053-Guide-to-branching)".
+-   Atlassian's guidance on [using Git branches](https://www.atlassian.com/git/tutorials/using-branches).

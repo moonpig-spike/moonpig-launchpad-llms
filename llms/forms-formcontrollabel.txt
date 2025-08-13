@@ -1,0 +1,154 @@
+# Forms/FormControlLabel
+
+## Examples
+
+
+### Disabled
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    disabled: true
+  },
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    const t = useLocaleText();
+    return <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.disabled.label')} id="checkbox-disabled">
+        <Checkbox onChange={() => setChecked(!isChecked)} checked={isChecked} value="checkbox-disabled" />
+      </FormControlLabel>;
+  }
+}
+```
+
+### Inline
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    inline: true
+  },
+  render: function Render(args) {
+    const [isCheckbox1Checked, setCheckbox1Checked] = React.useState(false);
+    const [isCheckbox2Checked, setCheckbox2Checked] = React.useState(false);
+    const t = useLocaleText();
+    return <fieldset style={{
+      border: 'none'
+    }}>
+        <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-checkbox.label')} id={'checkbox-inline-1'}>
+          <Checkbox onChange={() => setCheckbox1Checked(!isCheckbox1Checked)} checked={isCheckbox1Checked} value="checkbox-inline-1" />
+        </FormControlLabel>
+        <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-checkbox.label')} id={'checkbox-inline-2'}>
+          <Checkbox onChange={() => setCheckbox2Checked(!isCheckbox2Checked)} checked={isCheckbox2Checked} value="checkbox-inline-2" />
+        </FormControlLabel>
+      </fieldset>;
+  }
+}
+```
+
+### Reduced Width
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    reducedWidth: true
+  },
+  render: function Render(args) {
+    const [isCheckbox1Checked, setCheckbox1Checked] = React.useState(false);
+    const t = useLocaleText();
+    return <fieldset style={{
+      border: 'none'
+    }}>
+        <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-checkbox.label')} id={'checkbox-inline-1'}>
+          <Checkbox onChange={() => setCheckbox1Checked(!isCheckbox1Checked)} checked={isCheckbox1Checked} value="checkbox-inline-1" />
+        </FormControlLabel>
+      </fieldset>;
+  }
+}
+```
+
+### With Checkbox
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    required: true
+  },
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    const t = useLocaleText();
+    return <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-checkbox.label')} id={'checkbox-1'}>
+        <Checkbox onChange={() => setChecked(!isChecked)} checked={isChecked} value="checkbox-1" />
+      </FormControlLabel>;
+  }
+}
+```
+
+### With Label On Left
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    labelPosition: 'left'
+  },
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    const t = useLocaleText();
+    return <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-toggle.label')} id="toggle-2">
+        <Toggle onChange={() => setChecked(!isChecked)} checked={isChecked} value="toggle-2" />
+      </FormControlLabel>;
+  }
+}
+```
+
+### With Radio Button
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    const t = useLocaleText();
+    return <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-radio.label')} id="radio-1">
+        <RadioButton onChange={() => setChecked(!isChecked)} checked={isChecked} value="radio-1" />
+      </FormControlLabel>;
+  }
+}
+```
+
+### With Space Inbetween
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    labelPosition: 'left-justified'
+  },
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    const t = useLocaleText();
+    return <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-toggle.label')} id="toggle-3">
+        <Toggle onChange={() => setChecked(!isChecked)} checked={isChecked} value="toggle-3" />
+      </FormControlLabel>;
+  }
+}
+```
+
+### With Toggle
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    const t = useLocaleText();
+    return <FormControlLabel {...args} label={args.label ? args.label : t('forms.form-control-label.with-toggle.label')} id="toggle-1">
+        <Toggle onChange={() => setChecked(!isChecked)} checked={isChecked} value="toggle-1" />
+      </FormControlLabel>;
+  }
+}
+```

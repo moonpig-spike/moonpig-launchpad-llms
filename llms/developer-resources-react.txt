@@ -1,0 +1,124 @@
+# React
+
+## Do ✅
+
+### React Composition
+
+Components should make use of React's composition model e.g the use of `{children}`. We often refer to these components as **“a kit of components”**.
+
+This provides the highest flexibility when consuming a component because it enables teams to pick a subset of features for a given component. Components can be extended easily without having to change the implementation of the component each time.
+
+Components should be broken down into smaller components that can be “composed” together instead of providing a single god component.
+
+**❌ God Component**
+
+```tsx
+<ProductQuickView
+  id="productId07"
+  variants={variants}
+  title="T Shirt Product"
+  carouselItems={carouselItems}
+  quantity={1}
+  rating={{ score: 3, count: 128 }}
+  variantCategoriesTitle="Who is it for?"
+  variatnsTitle="What Size?"
+  variantInfoLinkText="Size Info"
+  variantInfoLink="https://www.moonpig.com/uk/help/product-information/"
+  variantCategories={variantCategories}
+  infoAlertTitle="Colour"
+  infoAlertText="Choose the colour at the next step"
+/>
+```
+
+**✅ Composition**
+
+```tsx
+<Carousel>
+  <CarouselControls>
+    <CarouselButton>Previous</CarouselButton>
+    <CarouselButton>Next</CarouselButton>
+    <CarouselPagination />
+  </CarouselControls>
+  <CarouselScrollArea>
+    <CarouselItem>
+      <div>Slide 1</div>
+    </CarouselItem>
+    <CarouselItem>
+      <div>Slide 2</div>
+    </CarouselItem>
+    <CarouselItem>
+      <div>Slide 3</div>
+    </CarouselItem>
+  </CarouselScrollArea>
+</Carousel>
+```
+
+This idea comes from the general engineering principal **Composition over Inheritance**. Whilst this is mostly applied to OOP programming paradigms, it can be applied to React Components and CSS.
+
+**❌ Inheritance**
+
+```tsx
+import React, { FC } from 'react'
+import { PrimaryButton } from '@moonpig/launchpad-components'
+const StyledButton = styled(PrimaryButton)`
+  margin-right: 16px;
+`
+export const MyComponent: FC = () => {
+  return <StyledButton>Click Me</StyledButton>
+}
+```
+
+**✅ Composition**
+
+```tsx
+import React, { FC } from 'react'
+import { PrimaryButton, Box } from '@moonpig/launchpad-components'
+export const MyComponent: FC = () => {
+  return (
+    <Box mr={4}>
+      <PrimaryButton>Click Me</PrimaryButton>
+    </Box>
+  )
+}
+```
+
+### Separation of Concerns
+
+Aim to separate layout from any specific component styles. E.g a component should not set its own margins, that is a layout concern in which a component is consumed.
+
+```tsx
+<Box mr={4}>
+  <PrimaryButton>Click Me</PrimaryButton>
+</Box>
+```
+
+Some may claim this is unnecessary HTML bloat, however the benefit this separation of concerns gives us far outweighs any negligible increase in the page weight. In nearly every case trying to remove elements and combine things can lead to unexpected behaviour.
+
+## Don't ❌
+
+### Create components that are configured by multiple props.
+
+Components that provide several configuration properties are confusing to consume because the relationships between props aren't obvious. It is often a sign of a component doing too much.
+
+```tsx
+<ProductQuickView
+  id="productId07"
+  variants={variants}
+  title="T Shirt Product"
+  carouselItems={carouselItems}
+  quantity={1}
+  rating={{ score: 3, count: 128 }}
+  variantCategoriesTitle="Who is it for?"
+  variatnsTitle="What Size?"
+  variantInfoLinkText="Size Info"
+  variantInfoLink="https://www.moonpig.com/uk/help/product-information/"
+  variantCategories={variantCategories}
+  infoAlertTitle="Colour"
+  infoAlertText="Choose the colour at the next step"
+/>
+```
+
+## Resources 📚
+
+1.  [https://www.joshwcomeau.com/tutorials/react/](https://www.joshwcomeau.com/tutorials/react/)
+2.  [https://kentcdodds.com/blog?q=react](https://kentcdodds.com/blog?q=react)

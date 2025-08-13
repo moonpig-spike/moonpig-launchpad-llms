@@ -1,0 +1,52 @@
+# Components/OptionsMenu
+
+## Examples
+
+
+### Above Left Aligned
+
+```tsx
+() => <Flex justifyContent={'center'} pt={'100px'}>
+    <OptionsMenu label="options menu" verticalAlign={'above'}>
+      <Link1 />
+      <Link2 />
+      <Link3 />
+    </OptionsMenu>
+  </Flex>
+```
+
+### Above Right Aligned
+
+```tsx
+() => <Flex justifyContent={'center'} pt={'100px'}>
+    <OptionsMenu label="options menu" horizontalAlign={'right'} verticalAlign={'above'}>
+      <Link1 />
+      <Link2 />
+      <Link3 />
+    </OptionsMenu>
+  </Flex>
+```
+
+### Below Left Aligned
+
+```tsx
+() => <Flex justifyContent={'center'} pb={'100px'}>
+    <OptionsMenu label="options menu">
+      <Link1 />
+      <Link2 />
+      <Link3 />
+    </OptionsMenu>
+  </Flex>
+```
+
+### Below Right Aligned
+
+```tsx
+() => <Flex justifyContent={'center'} pb={'100px'}>
+    <OptionsMenu label="options menu" horizontalAlign={'right'}>
+      <Link1 />
+      <Link2 />
+      <Link3 />
+    </OptionsMenu>
+  </Flex>
+```

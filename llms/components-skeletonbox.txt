@@ -1,0 +1,37 @@
+# Components/SkeletonBox
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => <SkeletonBox height="32px" width={1 / 2} m={3} {...args} />
+```
+
+### With Animation Delay
+
+```tsx
+(args: Args) => <SkeletonBox height="32px" width={1 / 3} animationDelay={1.5} m={3} screenReaderText={'The information is loading'} {...args} />
+```
+
+### With Animation Duration
+
+```tsx
+(args: Args) => <SkeletonBox height="32px" width={1 / 3} animationDuration={3.5} m={3} screenReaderText={'The information is loading'} {...args} />
+```
+
+### With Different Colours
+
+```tsx
+(args: Args) => <SkeletonBox height="32px" width={1 / 2} colours={{
+  background: 'colorBackground05',
+  effect: 'colorPrimary01'
+}} m={3} screenReaderText={'The information is loading'} {...args} />
+```
+
+### With Screen Reader Text
+
+```tsx
+(args: Args) => <SkeletonBox height="32px" width={1 / 2} m={3} screenReaderText={'The information is loading'} {...args} />
+```

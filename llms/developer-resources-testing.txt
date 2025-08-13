@@ -1,0 +1,17 @@
+# Testing
+
+## Do ✅
+
+1.  Test user behaviour over implementation details.
+2.  Mock at the network layer vs Mocking fetch/fetching libraries. Libraries like MSW can help with this.
+3.  When a test file becomes large, split the test file into functionality e.g Editor.edit.test.tsx and Editor.preview.test.tsx vs nesting tests using describe blocks.
+
+## Don't ❌
+
+1.  Don't use testid's to test your components directly. Use labels and text to find elements on the page using React Testing Library.
+2.  Don't share state between tests, cleanup after each test has run.
+
+## Resources 📚
+
+1.  [Kent C Dodds Testing Blog Posts](https://kentcdodds.com/blog?q=testing)
+2.  [Avoid Nesting](https://kentcdodds.com/blog/avoid-nesting-when-youre-testing)

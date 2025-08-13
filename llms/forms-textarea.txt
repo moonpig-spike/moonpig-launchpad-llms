@@ -1,0 +1,185 @@
+# Forms/TextArea
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `label` | `string` | Yes |  | Label (used for <label>) |
+| `name` | `string` | Yes |  | Name attribute |
+| `value` | `string` | Yes |  | Value attribute |
+| `onChange` | `(e: ChangeEvent<HTMLTextAreaElement>) => void` | Yes |  | Handler for change value can be found in e.target.value |
+| `onFocus` | `((e: FocusEvent<HTMLTextAreaElement, Element>) => void)` | No |  | Handler for when input gets focus |
+| `onBlur` | `((e: FocusEvent<HTMLTextAreaElement, Element>) => void)` | No |  | Handler for when input loses focus |
+| `id` | `string` | No |  | ID for the input (uses name if not provided) |
+| `placeholder` | `string` | No |  | Placeholder used when empty value provided |
+| `descriptor` | `string` | No |  | Text below label for descriptor |
+| `disabled` | `boolean` | No |  | Input disabled |
+| `required` | `boolean` | No |  | Determines whether input value is required or optional |
+| `autoComplete` | `string` | No |  | Determines whether the input has autocomplete enabled and takes a number of [values]( https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#Values) |
+| `error` | `boolean` | No |  | Set to true if the form contains errors |
+| `helperText` | `string` | No |  | Adds helper text |
+| `maxLength` | `number` | No |  | Restricts the maximum length |
+| `rows` | `number` | No |  | Specifies the number of rows |
+| `hideMaxLengthIndicator` | `boolean` | No |  | Hide max length indicator |
+| `height` | `any` | No |  |  |
+| `width` | `any` | No |  |  |
+| `maxWidth` | `any` | No |  |  |
+| `minWidth` | `any` | No |  |  |
+| `maxHeight` | `any` | No |  |  |
+| `minHeight` | `any` | No |  |  |
+| `sizeWidth` | `any` | No |  |  |
+| `sizeHeight` | `any` | No |  |  |
+| `boxSizing` | `any` | No |  |  |
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+
+
+## Examples
+
+
+### Default
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} placeholder={args.placeholder || t('forms.text-area.placeholder')} />;
+  }
+}
+```
+
+### Disabled
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    disabled: true
+  },
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} placeholder={args.placeholder || t('forms.text-area.placeholder')} />;
+  }
+}
+```
+
+### Error
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    error: true
+  },
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} placeholder={args.placeholder || t('forms.text-area.placeholder')} helperText={args.helperText || t('forms.text-area.error-message')} />;
+  }
+}
+```
+
+### With Descriptor Text
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} descriptor={args.descriptor || t('forms.text-area.descriptor')} placeholder={args.placeholder || t('forms.text-area.placeholder')} />;
+  }
+}
+```
+
+### With Helper Text
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} placeholder={args.placeholder || t('forms.text-area.placeholder')} helperText={args.helperText || t('forms.text-area.helper-text')} />;
+  }
+}
+```
+
+### With Max Length
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    maxLength: 10
+  },
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} placeholder={args.placeholder || t('forms.text-area.placeholder')} maxLength={args.maxLength} error={message.length >= 10} helperText={message.length >= 10 ? t('forms.text-input.error-character-limit-reached') : undefined} />;
+  }
+}
+```
+
+### With Max Length Hidden
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    maxLength: 10,
+    hideMaxLengthIndicator: true
+  },
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} placeholder={args.placeholder || t('forms.text-area.placeholder')} maxLength={args.maxLength} hideMaxLengthIndicator={args.hideMaxLengthIndicator} error={message.length >= 10} helperText={message.length >= 10 ? t('forms.text-input.error-character-limit-reached') : undefined} />;
+  }
+}
+```
+
+### With Rows
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    rows: 5
+  },
+  render: function Render(args) {
+    const [message, setMessage] = React.useState('');
+    const t = useLocaleText();
+    return <TextArea {...args} name="message" value={message} onChange={e => setMessage(e.target.value)} label={args.label || t('forms.text-area.label')} placeholder={args.placeholder || t('forms.text-area.placeholder')} />;
+  }
+}
+```

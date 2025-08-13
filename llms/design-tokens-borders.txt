@@ -1,0 +1,17 @@
+# Borders
+
+Launchpad provides border values to change the border-width size. The border-style defaults to `solid`.
+
+Border 0 - 'none'
+
+Border 1 - '1px solid'
+
+Border 2 - '2px solid'
+
+Border 3 - '3px solid'
+
+Border 4 - '4px solid'
+
+Border 5 - '5px solid'
+
+Border 6 - '6px solid'

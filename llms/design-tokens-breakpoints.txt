@@ -1,0 +1,45 @@
+# Breakpoints
+
+| Name | Key | Min Width (px) |
+| --- | --- | --- |
+| X Small | xs | 0 |
+| Small | sm | 400 |
+| Medium | md | 640 |
+| Large | lg | 900 |
+| X Large | xl | 1200 |
+| XX Large | xxl | 1640 |
+
+Breakpoint keys can be used to replace media queries. There are two ways to use them:
+
+1.  Together with the `system` function (aliased to `s` by convention).
+
+```jsx
+import { system as s } from '@moonpig/launchpad-system'
+const StyledDiv = styled.div`
+  ${s({
+    p: 5,
+    mb: { xs: 3, md: 4, lg: 6 },
+  })}
+`
+```
+
+2.  Some components in Launchpad, such as Box or Flex, provide an API in React to support different breakpoints.
+
+```jsx
+<Box mb={{ xs: 3, md: 4 }} />
+```
+
+The values specified map to the values in the spacing scale, e.g. `p:5` translates to `padding: 12px;`. `mb: { xs: 3, md: 4 }` results in
+
+```jsx
+@media (min-width: 0em) {
+    .some-generated-classname {
+      margin-bottom: 4px;
+    }
+  }
+  @media (min-width: 40em) {
+    .some-generated-classname {
+      margin-bottom: 8px;
+    }
+  }
+```

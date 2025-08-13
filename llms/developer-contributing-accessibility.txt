@@ -1,0 +1,107 @@
+# Accessibility Testing
+
+Once you have created or modified a Launchpad component following the accessibility guidelines, you should also conduct accessibility testing.
+
+Launchpad provides some tools to conduct automatic testing on components, however this kind of testing will only uncover around 30% of issues. To uncover most issues there should be manual as well as automatic testing.
+
+## Manual
+
+### Keyboard navigation
+
+Try navigating through the component only using a keyboard.
+
+-   Does the component require a mouse to function?
+-   Is the tabbing order logical and intuitive?
+-   Is the keyboard focus indicator always visible?
+-   Can you get stuck in an element that shouldn't trap focus?
+-   Can you navigate behind or around an element that should be trapping focus?
+
+You can use the following keystrokes to get you started:
+
+| Key | Result |
+| --- | --- |
+| Tab | Moves forward one active element to another |
+| Shift + Tab | Moves backward one active element to another |
+| Arrows | Cycle through related controls / Move the cursor |
+| Spacebar | Toggles states and moves down the page |
+| Shift + Spacebar | Moves up the page |
+| Enter | Triggers specific controls (e.g. activates link or button) |
+| Escape | Cancel a prompt / Close elements like dialogs or expanded comboboxes. |
+
+### Visual checks
+
+-   Are there colour contrast issues? You can check colour contrast [here](https://webaim.org/resources/contrastchecker/).
+-   Are there any elements that look like headings, lists, and other structural elements but are not coded as such?
+-   Are you using `prefers-reduced-motion` in the case of animations?
+-   Is there any flashing, strobing, or animation that exceeds [the recommendations](https://www.w3.org/TR/WCAG21/#three-flashes-or-below-threshold)?
+-   Can you see all the content using a screen magnifier or browser zoom up to 200% zoom?
+-   Is colour alone used as the only way of conveying meaning or information?
+
+### Screen reader testing
+
+You should test the component with at least one screen reader. We recommend [NVDA](https://www.nvaccess.org/about-nvda/) for Windows ([Setting up](https://www.nvaccess.org/files/nvda/documentation/userGuide.html?#SettingUpNVDA)) and [VoiceOver](https://support.apple.com/en-gb/guide/voiceover/welcome/mac) for MacOS ([Setting up](https://support.apple.com/en-gb/guide/voiceover-guide/welcome/web)), as these are some of the most widely used.
+
+You can check [here](https://www.nvaccess.org/files/nvda/documentation/userGuide.html?#RunningNVDA) for NVDA commands and [here](https://support.apple.com/en-gb/guide/voiceover-guide/cpvokys01/web) for VoiceOver commands, but here are some basic ones to get you started:
+
+|  | NVDA | VoiceOver |
+| --- | --- | --- |
+| Start screen reader | Control+ Alt + N | Command + F5 |
+| Command | Insert (NVDA key) | Control + Option (VO key) |
+| Pause/Resume Audio | Shift | Control |
+| Read next/prev | ↓ or ↑ | VO + → or ← |
+| Start reading | NDVA + ↓ | VO + A |
+| Element List/Rotor | NVDA + F7 | VO + U |
+| Landmarks | D | VO + U |
+| Headings | H | VO + Command + H |
+| Links | K | VO + Command + L |
+| Form controls | F | VO + Command + J |
+
+For testing on mobile devices we recommend VoiceOver for iOS and [Talkback](https://support.google.com/accessibility/android/topic/3529932?hl=en-GB&ref_topic=9078845&sjid=15242949112449365394-EU) for Android, both of which are built in.
+
+You can find a list of gestures for VoiceOver on iOS [here](https://support.apple.com/en-gb/guide/iphone/iph3e2e2281/ios) and for Talkback [here](https://support.google.com/accessibility/android/answer/6151827?hl=en-GB).
+
+## Automatic
+
+### Axe with Jest
+
+Every test file should include a unit test to check for basic accessibility issues using Axe and Jest.
+
+```jsx
+import React from 'react'
+import { render, axe } from '@moonpig/launchpad-test-utils'
+import MyComponent from './MyComponent'
+it('should not have basic accessibility issues', async () => {
+  const { container } = render(<MyComponent />)
+  const results = await axe(container)
+  expect(results).toHaveNoViolations()
+})
+```
+
+### Axe with Playwright
+
+For more complex components, you can add another accessibility test using [Axe and Playwright](https://github.com/abhinaba-ghosh/axe-playwright).
+
+```jsx
+import React from 'react'
+import { test } from '@playwright/experimental-ct-react'
+import { injectAxe, checkA11y } from 'axe-playwright'
+import { ThemeProvider } from '@moonpig/launchpad-utils'
+import { theme } from '@moonpig/launchpad-theme'
+import { MyComponentStory } from './MyComponent.stories'
+test.use({ viewport: { width: 500, height: 500 } })
+test('MyComponent should be accessible', async ({ mount, page }) => {
+  await mount(
+    <ThemeProvider theme={theme}>
+      <MyComponentStory />
+    </ThemeProvider>,
+  )
+  await injectAxe(page)
+  await checkA11y(page, 'div[id="root"] > div')
+})
+```
+
+### eslint-plugin-jsx-a11y
+
+`eslint-plugin-jsx-a11y` is an ESLint plugin that identifies and enforces a number of accessibility rules directly in your JSX.
+
+This plugin should work automatically without individual set up.

@@ -1,0 +1,87 @@
+# Testing
+
+> For instructions on how to conduct accessibility testing in Launchpad, please refer to [Accessibility Testing](?path=/docs/developer-contributing-accessibility-testing--docs)
+
+To run unit tests across all packages:
+
+```plaintext
+yarn test:unit
+```
+
+To run TypeScript type checks across all packages:
+
+```plaintext
+yarn test:type
+```
+
+Note: if you are working locally within a package, you may find it quicker to run tests local to that package e.g.
+
+```plaintext
+cd packages/components/
+yarn test:unit --watch
+```
+
+## Testing approach
+
+We use [React Testing Library](https://github.com/kentcdodds/react-testing-library) as our React testing framework along with [Jest](https://jestjs.io/) for our test runner. We follow the testing approach and conventions that are detailed in the React Testing Library documentation.
+
+These essentially promote writing tests that closely mirror how a manual tester would verify functionality. So that means avoiding testing the implementation details of React components i.e. those that are not exposed to end users (props, state, instances, component names etc).
+
+We encourage finding DOM nodes by the text that lives within them using helpers such as `getByText`, `getByLabelText`. Where this is not possible we use `data-testid` attributes following the convention `lp-{package-name}-{thing-to-test}`. We generally avoid using classNames, ids or other HTML attributes as test hooks.
+
+With the above philosophy in mind we should avoid testing components in isolation, unless they are explicitly exported from the library - thus accessible through the public API. Testing in this way will make it much easier to refactor and iterate on our components without rewriting tests.
+
+### Snapshots
+
+Avoid snapshot apathy by using them sparingly - typically only to test components towards the edge of the component graph (i.e. components that don't contain a tree of other components) and in a "default" state.
+
+Use explicit / targeted tests to check for UI that changes based on props.
+
+## Visual Regression Testing
+
+Visual Regression Tests use the [Editor diffing tool](https://github.com/Moonpig/moonpig-tools-editor-diff) to generate diff reports and provide a consistent environment. Visual regression baseline images should only be generated using CI. Generating baseline images locally **should not be done** as environments between machines / CI which will cause false positives.
+
+Visual regression tests are run against our Storybook stories using the storybook test runner to render them in isolation. The [test runner config](https://github.com/Moonpig/launchpad/blob/master/apps/docs/.storybook/test-runner.ts) should be updated whenever a snapshot has been updated or when you want to add a new component to visually test.
+
+### Creating a new Visual Regression Test.
+
+To create a new visual regression test, modify the [test runner config](https://github.com/Moonpig/launchpad/blob/master/apps/docs/.storybook/test-runner.ts) `TEST_CASES` object.
+
+The object property keys are the story ID's you wish to test against. You can get the story ID from the URL of the story you wish to test against. The value of each property is the hash of the baseline image to test against.
+
+For Example the story ID for `https://docs.launchpad.moonpig.io/?path=/story/system-box--full-width` would be `system-box--full-width`
+
+1.  Commit and push your change to the TEST_CASES object leaving the hash empty. **Note** this will fail CI and is expected.
+
+```plaintext
+const TEST_CASES = {
+  /* ... */
+  "system-box--full-width": ""
+  /* ... */
+}
+```
+
+2.  Open a Pull Request
+3.  Let the CI run and fail to generate a new baseline image and hash.
+4.  Update the TEST_CASES object with the new hash and commit/push changes.
+
+```plaintext
+const TEST_CASES = {
+  /* ... */
+  "system-box--full-width": "aaabbbccc"
+  /* ... */
+}
+```
+
+### Updating a Visual Regression Test.
+
+1.  Make changes to your component and commit/push your changes. This will fail in CI and the output should be the new generated hash.
+2.  In the [Test Runner Config](https://github.com/Moonpig/launchpad/blob/master/apps/docs/.storybook/test-runner.ts) replace the old hash with your new hash.
+
+```plaintext
+const TEST_CASES = {
+  /* ... */
+  "system-box--full-width": "aaabbbccc"
+  /* ... */
+}
+```

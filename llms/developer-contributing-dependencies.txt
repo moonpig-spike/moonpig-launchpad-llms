@@ -1,0 +1,3 @@
+# Dependencies
+
+Please add any new `devDependencies` at the top-level of the repo e.g. `yarn add <module-name> --dev -W` (the `W` flag is required to indicate you really do want to install the dependency in the workspace root).

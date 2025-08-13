@@ -1,0 +1,96 @@
+# Components/Pill
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Pill label={localeText('component.pill.default')} {...args} />;
+}
+```
+
+### Eco Variant
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Pill variant={'eco'} label={localeText('component.pill.vegan')} icon={<IconSystemFaceHappy />} {...args} />;
+}
+```
+
+### Marketing Variant
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Pill variant={'marketing'} label={localeText('component.pill.favorite')} icon={<IconSystemHeart />} {...args} />;
+}
+```
+
+### Plus Variant
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Pill variant={'plus'} label={localeText('component.pill.plus')} {...args} />;
+}
+```
+
+### Price Variant
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Pill variant={'price'} label={localeText('component.pill.discount')} icon={<IconSystemMoneyBox />} {...args} />;
+}
+```
+
+### Sponsored Variant
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  const [open, setOpen] = useState(false);
+  return <>
+      <Pill variant={'sponsored'} label={localeText('component.pill.sponsored')} buttonIcon={<IconInformation onClick={() => setOpen(true)} />} {...args} />
+      <Modal label="Example Text Modal" isOpen={open} onDismiss={() => setOpen(false)} hasCloseButton closeButtonLabel="Close dialog">
+        <Box textAlign="center" width="700px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+          metus, pharetra tristique velit sit amet, convallis ullamcorper risus.
+          Nullam vel ex a sem tristique iaculis.
+        </Box>
+      </Modal>
+    </>;
+}
+```
+
+### With Button Icon
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  const [open, setOpen] = useState(false);
+  return <>
+      <Pill buttonIcon={<IconInformation />} label={localeText('component.pill.default')} {...args} />
+      <Modal label="Example Text Modal" isOpen={open} onDismiss={() => setOpen(false)} hasCloseButton closeButtonLabel="Close dialog">
+        <Box textAlign="center" width="700px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+          metus, pharetra tristique velit sit amet, convallis ullamcorper risus.
+          Nullam vel ex a sem tristique iaculis.
+        </Box>
+      </Modal>
+    </>;
+}
+```
+
+### With Icon
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Pill icon={<IconSystemEnvelope />} label={localeText('component.pill.letterbox-friendly')} {...args} />;
+}
+```

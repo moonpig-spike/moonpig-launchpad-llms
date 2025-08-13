@@ -1,0 +1,30 @@
+# Components/LoadingIndicator
+
+## Examples
+
+
+### Custom Size And Color
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    size: 8,
+    color: 'colorTextInverted'
+  },
+  render: args => <Box width="32px" height="32px" bgcolor="colorBackground07">
+      <Flex width="100%" height="100%" justifyContent="center" alignItems="center">
+        <LoadingIndicator {...args} />
+      </Flex>
+    </Box>
+}
+```
+
+### Default
+
+```tsx
+{
+  args: defaultArgs,
+  render: args => <LoadingIndicator {...args} />
+}
+```

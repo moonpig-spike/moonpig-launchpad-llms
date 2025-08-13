@@ -1,0 +1,25 @@
+# System/FocusIndicator
+
+## Examples
+
+
+### Focus Indicator Button Story
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <CustomButton onClick={onClick} {...args}>
+      {localeText('component.button.default')}
+    </CustomButton>;
+}
+```
+
+### Focus Indicator Link Story
+
+```tsx
+(args: Args) => {
+  return <CustomButton href="https://moonpig.com/uk" {...args}>
+      Test Link
+    </CustomButton>;
+}
+```

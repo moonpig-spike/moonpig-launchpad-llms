@@ -1,0 +1,28 @@
+# Sizing
+
+Launchpad uses the size tokens from the design system to set icon widths and heights.
+
+iconSmall - 1.25rem
+
+iconMedium - 1.5rem
+
+iconLarge - 2rem
+
+touchSquare - 3rem
+
+## How to Use
+
+To use the Launchpad sizing scale within your components, you can use the token values in the theme within the system function, on the `width` and `height` properties.
+
+```tsx
+import { system as s } from '@moonpig/launchpad-system'
+import { styled } from '@moonpig/launchpad-utils'
+const StyledHeart = styled.span`
+  ${s({
+    width: 'iconMedium',
+    height: 'iconMedium',
+  })}
+`
+<StyledHeart/>
+`
+```

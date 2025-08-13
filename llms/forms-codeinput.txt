@@ -1,0 +1,76 @@
+# Forms/CodeInput
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+| `length` | `number` | No | 6 | Length of the code input |
+| `height` | `any` | No |  |  |
+| `name` | `string` | No |  | Name attribute A string specifying a name for the input control. This name is submitted along with the control's value when the form data is submitted. @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#name |
+| `width` | `any` | No |  |  |
+| `testId` | `string` | No | lp-forms-code-input | Data test id |
+| `maxWidth` | `any` | No |  |  |
+| `minWidth` | `any` | No |  |  |
+| `maxHeight` | `any` | No |  |  |
+| `minHeight` | `any` | No |  |  |
+| `sizeWidth` | `any` | No |  |  |
+| `sizeHeight` | `any` | No |  |  |
+| `boxSizing` | `any` | No |  |  |
+| `label` | `string` | Yes |  | Label (used for <label>) |
+| `asChild` | `boolean` | No |  |  |
+
+
+## Examples
+
+
+### Default
+
+```tsx
+() => {
+  const [code, setCode] = React.useState('');
+  return <div>
+      <CodeInput width="343px" label="Code" name="code-input-default" value={code} onValueChange={setCode} />
+      <br />
+      <p>
+        Code entered: <span data-testid="code-input-value">{code}</span>
+      </p>
+    </div>;
+}
+```
+
+### Readonly
+
+```tsx
+() => {
+  return <CodeInput width="343px" label="Code" name="code-input-readonly" readOnly />;
+}
+```

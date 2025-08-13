@@ -1,0 +1,66 @@
+# ComponentHealth
+
+Shows the health of a component and how it was derived. This is only intended to be used in Storybook documentation.
+
+## What is Component Health
+
+Design systems are living, breathing systems. Their components and guidelines are never finished, always developing, switching between work in progress and healthy states.
+
+Component Health is our way of tracking the state and success of the components within our design system.
+
+### We track
+
+-   Does the component support localisation?
+-   Has the component been user tested e.g A/B?
+-   Does the component exist in Figma and do they align?
+-   Does the component meet our accessibility acceptance criteria?
+-   Does accessibility documentation exist for the consumer of the component e.g do you need to consider anything when using the component?
+
+### Note
+
+A component with outstanding actions can still be put in front of our customers. It just means the component could be in a better state and we are aware improvements can be made.
+
+## All Good
+
+## Ready to use
+
+[What is component health?](/?path=/docs/storybook-componenthealth--docs)
+
+-   ## Additional Factor
+    
+-   ## Consistent with Figma
+    
+-   ## Figma file exists
+    
+    [Figma file](https://www.figma.com/file/4Q1eiRfe8RymSVtdm7RbBz/Launchpad---%F0%9F%9A%A7-Components-%F0%9F%9A%A7?node-id=845%3A680)
+    
+-   ## Supports Localisation
+    
+-   ## User Tested
+    
+-   ## Meets Accessibility Acceptance Criteria
+    
+    [Acceptance Criteria](/?path=/docs/developer-contributing-accessibility--docs#accessibility-acceptance-criteria)
+    
+-   ## Complementary Accessibility Documentation Exists
+    
+
+## Outstanding Actions
+
+## 4 Outstanding Actions
+
+[What is component health?](/?path=/docs/storybook-componenthealth--docs)
+
+-   ## Supports Localisation
+    
+-   ## Complementary Accessibility Documentation Exists
+    
+-   ## Meets Accessibility Acceptance Criteria
+    
+    [Acceptance Criteria](/?path=/docs/developer-contributing-accessibility--docs#accessibility-acceptance-criteria)
+    
+    Failing Colour ContrastNo `prefers-reduced-motion`
+    
+-   ## User Tested
+    
+-   ## Figma file missing

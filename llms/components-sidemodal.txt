@@ -1,0 +1,97 @@
+# Components/SideModal
+
+## Examples
+
+
+### Custom Styling
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    backgroundColor: (theme.colors.colorBackground03 as keyof ColorsInterface),
+    backButton: false,
+    width: {
+      sm: '50%',
+      md: '25%',
+      lg: '25%',
+      xl: '80%'
+    },
+    maxWidth: {
+      md: '1000px'
+    }
+  },
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = useState(false);
+    const triggerRef = React.useRef<HTMLAnchorElement | HTMLButtonElement | null>(null);
+    return <>
+        <PrimaryButton type="button" onClick={() => setIsOpen(true)} ref={triggerRef}>
+          Click me
+        </PrimaryButton>
+        <SideModal {...args} isOpen={isOpen} onDismiss={() => setIsOpen(false)} triggerRef={triggerRef} heading={args.heading} description={args.description ? args.description : 'a generic side modal'}>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatem
+          fugit voluptatibus sed neque dolorem atque. Voluptatibus quisquam ea
+          alias! Libero obcaecati animi ad illum quia fuga inventore quos alias
+          ex! Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+          Voluptatem fugit voluptatibus sed neque dolorem atque. Voluptatibus
+          quisquam ea alias! Libero obcaecati animi ad illum quia fuga inventore
+          quos alias ex! Lorem ipsum dolor sit, amet consectetur adipisicing
+          elit. Voluptatem fugit voluptatibus sed neque dolorem atque.
+          Voluptatibus quisquam ea alias! Libero obcaecati animi ad illum quia
+          fuga inventore quos alias ex!
+        </SideModal>
+      </>;
+  }
+}
+```
+
+### Default
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = useState(false);
+    const t = useLocaleText();
+    const triggerRef = React.useRef<HTMLAnchorElement | HTMLButtonElement | null>(null);
+    return <>
+        <PrimaryButton type="button" onClick={() => setIsOpen(true)} ref={triggerRef}>
+          Click me
+        </PrimaryButton>
+        <SideModal {...args} isOpen={isOpen} triggerRef={triggerRef} onDismiss={() => setIsOpen(false)} heading={args.heading ? args.heading : t('component.side-modal.heading')} description={args.description ? args.description : 'a generic side modal'}>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatem
+          fugit voluptatibus sed neque dolorem atque. Voluptatibus quisquam ea
+          alias! Libero obcaecati animi ad illum quia fuga inventore quos alias
+          ex!
+        </SideModal>
+      </>;
+  }
+}
+```
+
+### Left Side
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    side: 'left'
+  },
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = useState(false);
+    const t = useLocaleText();
+    const triggerRef = React.useRef<HTMLAnchorElement | HTMLButtonElement | null>(null);
+    return <>
+        <PrimaryButton type="button" onClick={() => setIsOpen(true)} ref={triggerRef}>
+          Click me for left side modal
+        </PrimaryButton>
+        <SideModal {...args} isOpen={isOpen} triggerRef={triggerRef} onDismiss={() => setIsOpen(false)} heading={args.heading ? args.heading : t('component.side-modal.heading')} description={args.description ? args.description : 'a generic side modal'}>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatem
+          fugit voluptatibus sed neque dolorem atque. Voluptatibus quisquam ea
+          alias! Libero obcaecati animi ad illum quia fuga inventore quos alias
+          ex!
+        </SideModal>
+      </>;
+  }
+}
+```

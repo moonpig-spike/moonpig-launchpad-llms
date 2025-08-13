@@ -1,0 +1,49 @@
+## Vision
+
+"Our vision is to establish a scalable, accessible, multi-platform Design System that makes a measurable impact on our wider team, enabling efficient delivery of quality solutions while advocating for best practices."
+
+## Getting started
+
+Key information for developers and designers.
+
+### Developers
+
+-   [Getting Started.](?path=/docs/developer-getting-started--docs)
+-   [
+    
+    Contributing Guidelines.
+    
+    ](?path=/docs/developer-contributing-getting-started--docs)
+-   [
+    
+    Quick Start Guide.
+    
+    ](?path=/docs/developer-contributing-quick-start-guide--docs)
+-   [Resources.](?path=/docs/developer-resources--docs)
+
+### Designers
+
+-   [Getting started](./?path=/docs/design-getting-started--docs).
+    
+-   [Contributing](./?path=/docs/design-contributing--docs).
+    
+-   [Designing for Apps](./?path=/docs/design-designing-for-apps--docs).
+    
+
+## About Launchpad
+
+Launchpad is a multi-brand Design System for digital products and experiences at the Moonpig Group. It is a collection of resources to create user interfaces consistent with the Moonpig Design System principles, design language, and best practices. Rather than focusing on pixels, developers can focus on application logic, while designers can focus on user experience, interactions, and flows.
+
+This site provides a range of resources for designers and developers, which includes;
+
+-   Semantic and accessible component markup.
+-   Cross-browser compatible CSS.
+-   Icons, font, and design guidelines.
+
+## How are we doing?
+
+Consider sparing 15 seconds to [rate your recent experience with Launchpad](https://docs.google.com/forms/d/e/1FAIpQLSdR6TO5hpXXRYxdcFvcG-Aed88o3uNSUWQSR5V0ZqCrsSnB0Q/viewform), using resources like this Storybook or support from the team. We promise to follow up if requested, and make improvements where possible.
+
+## Questions and support
+
+The Launchpad team can be contacted in [#cards-launchpad](https://moonpig-group.slack.com/archives/C015ELB61EG) or by @launchpad-help.

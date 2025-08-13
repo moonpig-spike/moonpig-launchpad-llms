@@ -1,0 +1,72 @@
+# What's up doc
+
+Hover over components and functions to view documentation in a web view alongside your code for a smoother workflow when building with Launchpad.
+
+What's up doc is a VS Code extension which can be installed via the extensions tab in VS Code.
+
+## How to use
+
+1.  Install the extension from the VS Code marketplace using the extensions tab in VS Code, by searching for "What's up doc".
+
+Hovering over Launchpad components in any TypeScript files should now present you with a link to view the documentation for that component.
+
+If the settings are not already configured in your repository continue with the steps below.
+
+2.  Create a `.vscode` directory at the root of your repository (you may already have one of these)
+3.  Create a `settings.json` file in the `.vscode` directory.
+4.  Add the following snippet if it doesn't exist already.
+
+```json
+{
+  "whats-up-doc": {
+    "elements": {
+      "@moonpig/launchpad-components": {
+        "Alert": "https://docs.launchpad.moonpig.io/?path=/docs/components-alert--success",
+        "AspectRatio": "https://docs.launchpad.moonpig.io/?path=/docs/system-aspectratio--default",
+        "Box": "https://docs.launchpad.moonpig.io/?path=/docs/system-box--full-width",
+        "Carousel": "https://docs.launchpad.moonpig.io/?path=/docs/components-carousel--default",
+        "Container": "https://docs.launchpad.moonpig.io/?path=/docs/system-container--default",
+        "CustomLink": "https://docs.launchpad.moonpig.io/?path=/docs/system-link--standard-anchor",
+        "PrimaryButton": "https://docs.launchpad.moonpig.io/?path=/docs/components-PrimaryButton--intrinsic-width",
+        "Flex": "https://docs.launchpad.moonpig.io/?path=/docs/system-flex--default",
+        "Grid": "https://docs.launchpad.moonpig.io/?path=/docs/system-grid--default",
+        "Heading": "https://docs.launchpad.moonpig.io/?path=/docs/system-heading--all-variants",
+        "IconButton": "https://docs.launchpad.moonpig.io/?path=/docs/components-iconbutton--default",
+        "IconButtonWithBadge": "https://docs.launchpad.moonpig.io/?path=/docs/components-iconbuttonwithbadge--default",
+        "Image": "https://docs.launchpad.moonpig.io/?path=/docs/system-image--default",
+        "Link": "https://docs.launchpad.moonpig.io/?path=/docs/system-link--standard-anchor",
+        "LoadingIndicator": "https://docs.launchpad.moonpig.io/?path=/docs/components-loadingindicator--with-label",
+        "Modal": "https://docs.launchpad.moonpig.io/?path=/docs/components-modal--with-text",
+        "OptionsMenu": "https://docs.launchpad.moonpig.io/?path=/docs/components-optionsmenu--top-left-aligned",
+        "SecondaryButton": "https://docs.launchpad.moonpig.io/?path=/docs/components-secondarybutton--intrinsic-width",
+        "Pill": "https://docs.launchpad.moonpig.io/?path=/docs/components-pill--default",
+        "Rating": "https://docs.launchpad.moonpig.io/?path=/docs/components-rating--large-rating",
+        "RichTextContainer": "https://docs.launchpad.moonpig.io/?path=/docs/system-richtextcontainer--default",
+        "SkeletonBox": "https://docs.launchpad.moonpig.io/?path=/docs/components-skeletonbox--default",
+        "Strip": "https://docs.launchpad.moonpig.io/?path=/docs/components-strip--default",
+        "Tabs": "https://docs.launchpad.moonpig.io/?path=/docs/components-tabs--default",
+        "Text": "https://docs.launchpad.moonpig.io/?path=/docs/system-text--all-variants",
+        "TertiaryButton": "https://docs.launchpad.moonpig.io/?path=/docs/components-tertiarybutton--default",
+        "VerticalStack": "https://docs.launchpad.moonpig.io/?path=/docs/system-verticalstack--default"
+      },
+      "@moonpig/launchpad-forms": {
+        "Checkbox": "https://docs.launchpad.moonpig.io/?path=/docs/forms-checkbox--docs",
+        "Dropdown": "https://docs.launchpad.moonpig.io/?path=/docs/forms-dropdown--docs",
+        "FormControlLabel": "https://docs.launchpad.moonpig.io/?path=/docs/forms-formcontrollabel--docs",
+        "HelperText": "https://docs.launchpad.moonpig.io/?path=/docs/forms-helpertext--docs",
+        "Label": "https://docs.launchpad.moonpig.io/?path=/docs/forms-label--docs",
+        "PasswordInput": "https://docs.launchpad.moonpig.io/?path=/docs/forms-passwordinput--docs",
+        "QuantityInput": "https://docs.launchpad.moonpig.io/?path=/docs/forms-quantityinput--docs",
+        "RadioButton": "https://docs.launchpad.moonpig.io/?path=/docs/forms-radiobutton--docs",
+        "RadioGroup": "https://docs.launchpad.moonpig.io/?path=/docs/forms-radiogroup--docs",
+        "Selector": "https://docs.launchpad.moonpig.io/?path=/docs/forms-selector--docs",
+        "TextArea": "https://docs.launchpad.moonpig.io/?path=/docs/forms-textarea--docs",
+        "TextInput": "https://docs.launchpad.moonpig.io/?path=/docs/forms-textinput--docs",
+        "Toggle": "https://docs.launchpad.moonpig.io/?path=/docs/forms-toggle--docs"
+      }
+    },
+    "hoverLinkText": "View in Launchpad docs",
+    "webViewTabTitle": "Launchpad"
+  }
+}
+```

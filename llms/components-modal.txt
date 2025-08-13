@@ -1,0 +1,210 @@
+# Components/Modal
+
+## Examples
+
+
+### With Banner
+
+```tsx
+() => {
+  const [isOpen, setOpen] = React.useState(false);
+  const triggerRef = React.useRef(null);
+  const Banner = () => <Box padding="12px 0 0 8px">
+      <LogoMoonpigPlus height={40} />
+    </Box>;
+  return <>
+      <PrimaryButton onClick={() => setOpen(true)} ref={triggerRef}>
+        Open the modal
+      </PrimaryButton>
+      <Modal label="Example Text Modal" isOpen={isOpen} onDismiss={() => setOpen(false)} colours={{
+      bannerBackground: 'colorBackground03'
+    }} bannerContent={<Banner />} hasCloseButton mobilePagePeek triggerRef={triggerRef}>
+        <Heading level="h1" mb={6} textAlign="center">
+          Some Heading
+        </Heading>
+        <Box textAlign="center" width="700px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+          metus, pharetra tristique velit sit amet, convallis ullamcorper risus.
+          Nullam vel ex a sem tristique iaculis.
+        </Box>
+      </Modal>
+    </>;
+}
+```
+
+### With Building Blocks
+
+```tsx
+() => {
+  const [isOpen, setOpen] = React.useState(false);
+  const triggerRef = React.useRef(null);
+  return <>
+      <PrimaryButton onClick={() => setOpen(true)} ref={triggerRef}>
+        Open the modal
+      </PrimaryButton>
+      <ModalOverlay isOpen={isOpen} triggerRef={triggerRef}>
+        <ModalContent label="Example Text Modal" bgColor="colorBackground01" minHeight={{
+        md: 'auto'
+      }} onDismiss={() => setOpen(false)}>
+          <ModalHeader hasCloseButton colours={{
+          background: 'colorBackground01'
+        }} onDismiss={() => setOpen(false)}>
+            <Flex alignContent="center" justifyContent="center" flexDirection="column" height="56px">
+              <Heading level="h2" textAlign="center" mb={0}>
+                My special modal
+              </Heading>
+            </Flex>
+          </ModalHeader>
+          <ModalBody maxWidth="700px" mx={0} px={4}>
+            <Text typography="typeBodyText">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+              metus, pharetra tristique velit sit amet, convallis ullamcorper
+              risus. Nullam vel ex a sem tristique iaculis. Lorem ipsum dolor
+              sit amet, consectetur adipiscing elit. Sed velit metus, pharetra
+              tristique velit sit amet, convallis ullamcorper risus. Nullam vel
+              ex a sem tristique iaculis. Lorem ipsum dolor sit amet,
+              consectetur adipiscing elit. Sed velit metus, pharetra tristique
+              velit sit amet, convallis ullamcorper risus. Nullam vel ex a sem
+              tristique iaculis. Lorem ipsum dolor sit amet, consectetur
+              adipiscing elit. Sed velit metus, pharetra tristique velit sit
+              amet, convallis ullamcorper risus. Nullam vel ex a sem tristique
+              iaculis. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Sed velit metus, pharetra tristique velit sit amet, convallis
+              ullamcorper risus. Nullam vel ex a sem tristique iaculis. Lorem
+              ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+              metus, pharetra tristique velit sit amet, convallis ullamcorper
+              risus. Nullam vel ex a sem tristique iaculis.
+            </Text>
+          </ModalBody>
+        </ModalContent>
+      </ModalOverlay>
+    </>;
+}
+```
+
+### With Custom Colours
+
+```tsx
+() => {
+  const [isOpen, setOpen] = React.useState(false);
+  const triggerRef = React.useRef(null);
+  return <>
+      <PrimaryButton onClick={() => setOpen(true)} ref={triggerRef}>
+        Open the modal
+      </PrimaryButton>
+      <Modal label="Example Text Modal" isOpen={isOpen} onDismiss={() => setOpen(false)} hasCloseButton closeButtonLabel="Close" mobilePagePeek triggerRef={triggerRef} colours={{
+      background: 'colorBackground03',
+      closeButton: {
+        default: 'colorFeedbackSuccess',
+        hover: 'colorFeedbackInformation',
+        active: 'colorFeedbackError',
+        focus: 'colorFeedbackWarning'
+      }
+    }}>
+        <Heading level="h1" mb={6} textAlign="center">
+          Some Heading
+        </Heading>
+        <Box textAlign="center" width="700px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+          metus, pharetra tristique velit sit amet, convallis ullamcorper risus.
+          Nullam vel ex a sem tristique iaculis.
+        </Box>
+      </Modal>
+    </>;
+}
+```
+
+### With Short Text
+
+```tsx
+() => {
+  const [isOpen, setOpen] = React.useState(false);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  return <>
+      <PrimaryButton onClick={() => setOpen(true)} ref={triggerRef}>
+        Open the modal
+      </PrimaryButton>
+      <Modal label="Example Text Modal" isOpen={isOpen} onDismiss={() => setOpen(false)} hasCloseButton closeButtonLabel="Close dialog" triggerRef={triggerRef}>
+        <Heading level="h1" mb={6} textAlign="center">
+          Some Heading
+        </Heading>
+        <Box textAlign="center" width="700px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+          metus, pharetra tristique velit sit amet, convallis ullamcorper risus.
+          Nullam vel ex a sem tristique iaculis.
+        </Box>
+        <Flex>
+          <PrimaryButton ml="auto" mr="auto" mt={8}>
+            Accept
+          </PrimaryButton>
+        </Flex>
+        <TertiaryButton ml={-5} onClick={() => alert('back to login')}>
+          Go back
+        </TertiaryButton>
+      </Modal>
+    </>;
+}
+```
+
+### With Text
+
+```tsx
+() => {
+  const [isOpen, setOpen] = React.useState(false);
+  const triggerRef = React.useRef<HTMLAnchorElement | HTMLButtonElement | null>(null);
+  return <>
+      <PrimaryButton onClick={() => setOpen(true)} ref={triggerRef}>
+        Open the modal
+      </PrimaryButton>
+      <Modal label="Example Text Modal" isOpen={isOpen} onDismiss={() => setOpen(false)} hasCloseButton mobilePagePeek triggerRef={triggerRef}>
+        <Box textAlign="center" width="700px">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed velit
+          metus, pharetra tristique velit sit amet, convallis ullamcorper risus.
+          Nullam vel ex a sem tristique iaculis. Phasellus ac est quis lorem
+          suscipit posuere at non arcu. Mauris vitae lectus velit. Donec sit
+          amet rutrum libero, sit amet vulputate orci. Ut efficitur et tellus
+          nec vestibulum. Suspendisse commodo, mauris gravida dictum fermentum,
+          risus ipsum accumsan justo, at efficitur felis velit in mauris.
+          Curabitur suscipit fringilla arcu ut iaculis. Maecenas sit amet
+          rhoncus libero. Morbi fermentum justo sed purus fermentum
+          sollicitudin. Proin commodo, sem vitae fermentum faucibus, felis lacus
+          suscipit sapien, at ornare odio neque quis dui. Donec ligula libero,
+          dapibus eu nulla a, accumsan dictum dolor. Donec lobortis ipsum vel
+          molestie semper. Pellentesque enim enim, semper eget mauris ut,
+          pulvinar lobortis arcu. Fusce hendrerit elit eu metus efficitur
+          vestibulum. Proin est orci, pretium non vulputate sed, suscipit eu ex.
+          Pellentesque commodo tincidunt nibh, id pulvinar elit vulputate sit
+          amet. Orci varius natoque penatibus et magnis dis parturient montes,
+          nascetur ridiculus mus. Sed non suscipit leo. Lorem ipsum dolor sit
+          amet, consectetur adipiscing elit. Sed velit metus, pharetra tristique
+          velit sit amet, convallis ullamcorper risus. Nullam vel ex a sem
+          tristique iaculis. Phasellus ac est quis lorem suscipit posuere at non
+          arcu. Mauris vitae lectus velit. Donec sit amet rutrum libero, sit
+          amet vulputate orci. Ut efficitur et tellus nec vestibulum.
+          Suspendisse commodo, mauris gravida dictum fermentum, risus ipsum
+          accumsan justo, at efficitur felis velit in mauris. Curabitur suscipit
+          fringilla arcu ut iaculis. Maecenas sit amet rhoncus libero. Morbi
+          fermentum justo sed purus fermentum sollicitudin. Proin commodo, sem
+          vitae fermentum faucibus, felis lacus suscipit sapien, at ornare odio
+          neque quis dui. Donec ligula libero, dapibus eu nulla a, accumsan
+          dictum dolor. Donec lobortis ipsum vel molestie semper. Pellentesque
+          enim enim, semper eget mauris ut, pulvinar lobortis arcu. Fusce
+          hendrerit elit eu metus efficitur vestibulum. Proin est orci, pretium
+          non vulputate sed, suscipit eu ex. Pellentesque commodo tincidunt
+          nibh, id pulvinar elit vulputate sit amet. Orci varius natoque
+          penatibus et magnis dis parturient montes, nascetur ridiculus mus. Sed
+          non suscipit leo. Lorem ipsum dolor sit amet, consectetur adipiscing
+          elit. Sed velit metus, pharetra tristique velit sit amet, convallis
+          ullamcorper risus. Nullam vel ex a sem tristique iaculis. Phasellus ac
+          est quis lorem suscipit posuere at non arcu. Mauris vitae lectus
+          velit. Donec sit amet rutrum libero, sit amet vulputate orci. Ut
+          efficitur et tellus nec vestibulum. Suspendisse commodo, mauris
+          gravida dictum fermentum, risus ipsum accumsan justo, at efficitur
+          felis velit in mauris. Curabitur suscipit fringilla arcu ut iaculis.
+          Maecenas sit amet rhoncus libero. Morbi fermentum justo sed purus
+          fermentum sollicitudin.
+        </Box>
+      </Modal>
+    </>;
+}
+```

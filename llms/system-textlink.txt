@@ -1,0 +1,30 @@
+# System/TextLink
+
+## Examples
+
+
+### Standard Anchor
+
+```tsx
+(args: Args) => <Text>
+    See our{' '}
+    <TextLink {...args} href="http://example.com">
+      T&Cs
+    </TextLink>{' '}
+    for more information.
+  </Text>
+```
+
+### With Custom Link
+
+```tsx
+(args: Args) => <LinkAsProvider linkAs={CustomLink}>
+    <Text>
+      See our{' '}
+      <TextLink {...args} href="http://example.com">
+        T&Cs
+      </TextLink>{' '}
+      for more information.
+    </Text>
+  </LinkAsProvider>
+```

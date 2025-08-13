@@ -1,0 +1,19 @@
+# Radii
+
+Launchpad provides radii values to change the border-radius size (rounded corners).
+
+Radius 0 - 0px
+
+Radius 1 - 4px
+
+Radius 2 - 8px
+
+Radius 3 - 12px
+
+Radius 4 - 16px
+
+Radius 5 - 20px
+
+Radius 6 - 24px
+
+Radius 7 - 50%

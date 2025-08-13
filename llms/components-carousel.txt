@@ -1,0 +1,321 @@
+# Components/Carousel
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `aria-label` | `string` | No |  |  |
+| `aria-labelledby` | `string` | No |  |  |
+| `skipLinkHref` | `string` | No |  |  |
+| `theme` | `any` | No |  |  |
+| `as` | `undefined` | No |  |  |
+| `forwardedAs` | `undefined` | No |  |  |
+
+
+## Examples
+
+
+### As Simple Carousel
+
+```tsx
+({
+  onButtonClick,
+  onScroll,
+  scrollBy,
+  animateInView = true
+}) => <LocaleTextProvider>
+    <SimpleCarousel gap={8} centerNonScrollableItems animateInView={animateInView} scrollBy={scrollBy} aria-label="Simple Carousel" onButtonClick={(direction, evt) => {
+    console.log(direction);
+    if (onButtonClick) onButtonClick(direction, evt);
+  }} onScroll={({
+    currentIndex,
+    scrollLeft
+  }) => {
+    console.log('currentIndex: ', currentIndex);
+    console.log('scrollLeft: ', scrollLeft);
+    if (onScroll) onScroll({
+      currentIndex,
+      scrollLeft
+    });
+  }} skipLinkHref="#default">
+      {getItems(20)}
+    </SimpleCarousel>
+  </LocaleTextProvider>
+```
+
+### Carousel Animate In View
+
+```tsx
+() => <div id="animate-in-view">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#content-loading" aria-label="Animate in View">
+          <CarouselControls>
+            <CarouselPreviousButton />
+            <CarouselNextButton />
+          </CarouselControls>
+          <CarouselScrollArea animateInView onAnimationStart={() => {}} onAnimationEnd={() => {}}>
+            {getItemsWrapped()}
+          </CarouselScrollArea>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### Carousel Events
+
+```tsx
+() => <div id="events">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#external-management" aria-label="Tracking Carousel Events">
+          {/* onScroll can be used to track GA events */}
+          <CarouselScrollArea onScroll={({
+          currentIndex,
+          scrollLeft
+        }) => {
+          console.log('currentIndex: ', currentIndex);
+          console.log('scrollLeft: ', scrollLeft);
+        }}>
+            {getItemsWrapped()}
+          </CarouselScrollArea>
+          <CarouselControls>
+            {/* Click handlers exist on previous/next buttons */}
+            <CarouselPreviousButton onClick={() => {
+            console.log('clicked');
+          }} />
+            <CarouselNextButton onClick={() => {
+            console.log('clicked');
+          }} />
+          </CarouselControls>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### Content Loading
+
+```tsx
+() => {
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLoading(prev => !prev);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+  return <div id="content-loading">
+      <LocaleTextProvider>
+        <CarouselState>
+          <CarouselRoot skipLinkHref="#without-controls" aria-label="Loading Content">
+            <CarouselControls>
+              <CarouselPreviousButton />
+              <CarouselNextButton />
+            </CarouselControls>
+            <CarouselScrollArea aria-busy={loading ? 'true' : 'false'} aria-live="polite">
+              {loading ? getItemsWrapped(10, '', () => <SkeletonBox height={100} width={100} />) : getItemsWrapped(10)}
+            </CarouselScrollArea>
+          </CarouselRoot>
+        </CarouselState>
+      </LocaleTextProvider>
+    </div>;
+}
+```
+
+### Default
+
+```tsx
+() => <div id="default">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#variable-width-items" aria-label="Default">
+          <CarouselControls>
+            <CarouselPreviousButton />
+            <CarouselNextButton />
+          </CarouselControls>
+          <CarouselScrollArea>{getItemsWrapped()}</CarouselScrollArea>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### External Carousel Management
+
+```tsx
+() => <div id="external-management">
+    <LocaleTextProvider>
+      <CarouselState>
+        <MyCustomComponent />
+        <CarouselRoot skipLinkHref="#" aria-label="External Carousel Management">
+          <CarouselScrollArea>{getItemsWrapped()}</CarouselScrollArea>
+          <CarouselControls>
+            <CarouselPreviousButton />
+            <CarouselNextButton />
+          </CarouselControls>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### Headless Carousel
+
+```tsx
+args => <LocaleTextProvider>
+      <CarouselState>
+        <UnstyledCarouselRoot {...args}>
+          <UnstyledCarouselControls>
+            <UnstyledCarouselPreviousButton>
+              <IconSystemChevronLeft width={'1rem'} height={'1rem'} />
+            </UnstyledCarouselPreviousButton>
+            <UnstyledCarouselNextButton>
+              <IconSystemChevronRight width={'1rem'} height={'1rem'} />
+            </UnstyledCarouselNextButton>
+          </UnstyledCarouselControls>
+          <UnstyledCarouselScrollArea>
+            {getItemsWrapped()}
+          </UnstyledCarouselScrollArea>
+        </UnstyledCarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+```
+
+### One Item
+
+```tsx
+() => <div id="one-item">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#two-items" aria-label="One Item">
+          <CarouselControls>
+            <CarouselPreviousButton />
+            <CarouselNextButton />
+          </CarouselControls>
+          <CarouselScrollArea>{getItemsWrapped(1)}</CarouselScrollArea>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### Product Carousel
+
+```tsx
+() => <div id="product-carousel">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#events" aria-label="Products">
+          <CarouselControls>
+            <CarouselPreviousButton />
+            <CarouselNextButton />
+          </CarouselControls>
+          <CarouselScrollArea>
+            {getItemsWrapped(10, '', () => <Box maxWidth="300px" m={4}>
+                <ProductTile>
+                  <Image width={'100%'} src={'https://images.ctfassets.net/3m6f3dx67i1j/3ztpsOfoWZXo4j3uVRStpF/2dbebe2dcf4ba0df5cd45b4a9b87164f/fa-image-landscape.png?w=640&h=360&fm=png&fit=fill'} />
+                  <div>
+                    <Heading level="h4">Product Name</Heading>
+                    <Text>
+                      lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                      sed do eiusmod tempor incididunt ut labore et dolore magna
+                      aliqua.
+                    </Text>
+                  </div>
+                  <PrimaryButton>Buy now</PrimaryButton>
+                </ProductTile>
+              </Box>)}
+          </CarouselScrollArea>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### Scroll By Item Amount
+
+```tsx
+() => <div id="scroll-by-item-amount">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#animate-in-view" aria-label="Scroll by Item Amount">
+          <CarouselControls>
+            <CarouselPreviousButton />
+            <CarouselNextButton />
+          </CarouselControls>
+          <CarouselScrollArea scrollBy={2}>
+            {getItemsWrapped()}
+          </CarouselScrollArea>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### Two Items
+
+```tsx
+() => {
+  const CenteredScrollArea = styled(CarouselScrollArea)<{
+    shouldCenterSlides: boolean;
+  }>`
+    ${breakpointUp('md')} {
+      justify-content: ${({
+    shouldCenterSlides
+  }) => shouldCenterSlides ? 'center' : 'initial'};
+    }
+  `;
+  return <div id="two-items">
+      <LocaleTextProvider>
+        <CarouselState>
+          <CarouselRoot skipLinkHref="#scroll-by-item-amount" aria-label="Two Items">
+            <CarouselControls>
+              <CarouselPreviousButton />
+              <CarouselNextButton />
+            </CarouselControls>
+            <CenteredScrollArea shouldCenterSlides>
+              {getItemsWrapped(2)}
+            </CenteredScrollArea>
+          </CarouselRoot>
+        </CarouselState>
+      </LocaleTextProvider>
+    </div>;
+}
+```
+
+### Variable Width Items
+
+```tsx
+() => <div id="variable-width-items">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#one-item" aria-label="Variable Width">
+          <CarouselControls>
+            <CarouselPreviousButton />
+            <CarouselNextButton />
+          </CarouselControls>
+          <CarouselScrollArea>
+            {getItemsWrapped(20, '', StyledRandomWidthItem)}
+          </CarouselScrollArea>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```
+
+### Without Controls
+
+```tsx
+() => <div id="without-controls">
+    <LocaleTextProvider>
+      <CarouselState>
+        <CarouselRoot skipLinkHref="#product-carousel" aria-label="Without Controls">
+          <CarouselScrollArea>{getItemsWrapped()}</CarouselScrollArea>
+        </CarouselRoot>
+      </CarouselState>
+    </LocaleTextProvider>
+  </div>
+```

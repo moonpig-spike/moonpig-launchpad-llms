@@ -1,0 +1,63 @@
+# Adding Assets
+
+Most assets are common for Moonpig and Greetz, except illustration type assets. There are seven categories of assets:
+
+-   Flag Icon
+-   Card Icon
+-   Logo Icon
+-   Illustration
+-   Static Icon
+-   System Icon
+-   Information Icon
+
+## Preparing the Assets
+
+Some file preparation is required before adding an asset to the library.
+
+-   Launchpad supports the following asset formats; `svg`, `png`, `jpeg` and `webp`.
+-   In the case of an Icon in the format of svg, the `fill` attribute of the `svg` should be set to `currentColor`.
+-   The asset should be named using kebab-case, i.e. lower case words separated by hyphens (e.g. `icon-system-chevron-down`).
+-   In the case of an illustration, you need to provide equivalents for both Moonpig and Greetz, and both should have the exact same filename.
+-   In the case of a rasterized image (`png`, `jpeg` and `webp`), please ensure the original file is the correct size or make use of our resize naming syntax. For example, the following icon `icon-system-example@target-48x48.png` would be resized to 48px x 48px.
+
+## Brand Specific
+
+The following steps detail how to add or replace a brand specific asset/s.
+
+### How to Replace
+
+1.  Navigate to the brand specific package e.g `assets-moonpig` or `assets-greetz`.
+2.  Open the `raw` directory.
+3.  Overwrite the existing assets, ensuring the file names are identical across the brand specific packages.
+4.  Push your changes - this will trigger a re-build of the assets packages. You can also run `yarn build:assets` directly in your terminal to generate the assets.
+
+### How to Add
+
+We follow a naming convention for assets so please agree on a name for your new asset with the Launchpad team.
+
+1.  Navigate to the brand specific package e.g `assets-moonpig` or `assets-greetz`.
+2.  Open the `raw` directory.
+3.  Add your assets, ensuring the file names are identical across the brand specific packages.
+4.  Push your changes - this will trigger a re-build of the assets packages. You can also run `yarn build:assets` directly in your terminal to generate the assets.
+
+## Shared Between Brands
+
+The following steps detail how to add or replace asset/s that are shared between brands.
+
+### How to Replace
+
+1.  Navigate to the `assets-shared` package.
+2.  Overwrite the existing assets in the `raw` directory, ensuring the file names are identical.
+3.  Push your changes - this will trigger a re-build of the assets packages. You can also run `yarn build:assets` directly in your terminal to generate the assets.
+
+### How to Add
+
+We follow a naming convention for assets so please agree on a name for your new asset with the Launchpad team.
+
+1.  Navigate to the `assets-shared` package.
+2.  Add your assets in the `raw` directory.
+3.  Push your changes - this will trigger a re-build of the assets packages. You can also run `yarn build:assets` directly in your terminal to generate the assets.
+
+The last step will create clean, minified versions of the added files inside the `svg` directory and React components of the added files inside the `src` directory.
+
+**Troubleshoot tip**: If you're working on a Windows machine, you can also try running `yarn build:assets` in the root of the repository.

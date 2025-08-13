@@ -1,0 +1,189 @@
+# Forms/TextInput
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `label` | `string` | Yes |  | Label (used for <label>) |
+| `name` | `string` | Yes |  | Name attribute |
+| `value` | `string` | Yes |  | Value attribute |
+| `onChange` | `(e: ChangeEvent<HTMLInputElement>) => void` | Yes |  | Handler for change value can be found in e.target.value |
+| `onBlur` | `((e: FocusEvent<HTMLInputElement, Element>) => void)` | No |  | Handler for when input loses focus |
+| `onFocus` | `((e: FocusEvent<HTMLInputElement, Element>) => void)` | No |  | Handler for when input acquires focus |
+| `type` | `string` | No | text | Determines the type of input |
+| `id` | `string` | No |  | ID for the input (uses name if not provided) |
+| `placeholder` | `string` | No |  | Placeholder used when empty value provided |
+| `descriptor` | `string` | No |  | Text below label for descriptor |
+| `disabled` | `boolean` | No |  | Input disabled |
+| `required` | `boolean` | No |  | Determines whether input value is required or optional |
+| `autoComplete` | `string` | No |  | Determines whether the input has autocomplete enabled and takes a number of [values]( https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete#Values) |
+| `autoCorrect` | `string` | No |  | Determines whether the input has autocorrect enabled |
+| `autoCapitalize` | `string` | No |  | Determines whether the input has autocapitalize enabled |
+| `spellCheck` | `string` | No |  | Determines whether the input has spellcheck enabled |
+| `error` | `boolean` | No |  | Set to true if the form contains errors |
+| `success` | `boolean` | No |  | Set to true if the form contains successes |
+| `helperText` | `string` | No |  | Adds helper text |
+| `maxLength` | `number` | No |  | Restricts the maximum length |
+| `componentEnd` | `ReactNode` | No |  | Adds component to the end of the text input |
+| `componentStart` | `ReactNode` | No |  | Adds component to the start of the text input |
+| `componentEndTestId` | `string` | No | lp-forms-input-component-end | componentEnd data-testid |
+| `componentStartTestId` | `string` | No | lp-forms-input-component-start | componentStart data-testid |
+| `hideMaxLengthIndicator` | `boolean` | No |  | Hide max length indicator |
+| `step` | `number` | No | 1 | Specifies the interval between numbers when type='number' |
+| `height` | `any` | No |  |  |
+| `width` | `any` | No |  |  |
+| `maxWidth` | `any` | No |  |  |
+| `minWidth` | `any` | No |  |  |
+| `maxHeight` | `any` | No |  |  |
+| `minHeight` | `any` | No |  |  |
+| `sizeWidth` | `any` | No |  |  |
+| `sizeHeight` | `any` | No |  |  |
+| `boxSizing` | `any` | No |  |  |
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+
+
+## Examples
+
+
+### Default
+
+```tsx
+() => {
+  const [email, setEmail] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.label')} name="email-1" value={email} onChange={e => setEmail(e.target.value)} placeholder={t('forms.text-input.placeholder')} />;
+}
+```
+
+### Disabled
+
+```tsx
+() => {
+  const [email, setEmail] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.label')} name="email-4" value={email} onChange={e => setEmail(e.target.value)} placeholder={t('forms.text-input.placeholder')} disabled />;
+}
+```
+
+### Error
+
+```tsx
+() => {
+  const [email, setEmail] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.label')} name="email-5" value={email} onChange={e => setEmail(e.target.value)} placeholder={t('forms.text-input.placeholder')} error helperText={t('forms.text-input.helper-text')} />;
+}
+```
+
+### Number Input
+
+```tsx
+() => {
+  const [number, setNumber] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.number-label')} name="number" type="number" value={number} onChange={e => setNumber(e.target.value)} step={1} />;
+}
+```
+
+### Required
+
+```tsx
+() => {
+  const [email, setEmail] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.label')} name="email-2" value={email} onChange={e => setEmail(e.target.value)} placeholder={t('forms.text-input.placeholder')} required />;
+}
+```
+
+### Success
+
+```tsx
+() => {
+  const [email, setEmail] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.label')} name="email-6" value={email} onChange={e => setEmail(e.target.value)} placeholder={t('forms.text-input.placeholder')} success />;
+}
+```
+
+### With Component At End
+
+```tsx
+() => {
+  const [value, setValue] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.search-text')} name="search" value={value} onChange={e => setValue(e.target.value)} placeholder={t('forms.text-input.mothers-day-text')} componentEnd={<IconButton icon={IconSystemSearch} label={t('forms.text-input.search-text')} onClick={() => alert('Clicked me!')} />} />;
+}
+```
+
+### With Component At Start
+
+```tsx
+() => {
+  const [email, setEmail] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.label')} name="email-7" value={email} onChange={e => setEmail(e.target.value)} placeholder={t('forms.text-input.placeholder')} componentStart={<IconSystemPadlock width="28px" height="28px" style={{
+    position: 'absolute',
+    top: '50%',
+    right: '50%',
+    transform: 'translate(50%, -50%)'
+  }} />} />;
+}
+```
+
+### With Descriptor
+
+```tsx
+() => {
+  const [email, setEmail] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.label')} name="email-8" value={email} descriptor={t('forms.text-input.descriptor')} onChange={e => setEmail(e.target.value)} placeholder={t('forms.text-input.placeholder')} />;
+}
+```
+
+### With Max Length
+
+```tsx
+() => {
+  const [value, setValue] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.delivery-text')} name="delivery-instructions" value={value} onChange={e => setValue(e.target.value)} placeholder={t('forms.text-input.search-placeholder')} maxLength={10} error={value.length >= 10} helperText={value.length >= 10 ? t('forms.text-input.error-character-limit-reached') : undefined} />;
+}
+```
+
+### With Max Length Hidden
+
+```tsx
+() => {
+  const [value, setValue] = React.useState('');
+  const t = useLocaleText();
+  return <TextInput label={t('forms.text-input.delivery-text')} name="delivery-instructions" value={value} onChange={e => setValue(e.target.value)} placeholder={t('forms.text-input.search-placeholder')} maxLength={10} hideMaxLengthIndicator error={value.length >= 10} helperText={value.length >= 10 ? t('forms.text-input.error-character-limit-reached') : undefined} />;
+}
+```

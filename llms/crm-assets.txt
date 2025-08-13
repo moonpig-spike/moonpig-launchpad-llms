@@ -1,0 +1,11 @@
+# Assets
+
+Our icons provide a visual representation of the information on screen. These elements can be easily read and understood as well as supporting written messages.
+
+## System
+
+System icons are used to guide the user during navigation. You can use the icons alone, or with text. They sit within patterns, to give a visual representation of its purpose.
+
+The Moonpig system icons are also available as pngs in both `colorTextHeadline` and `colorTextInverted` and are accessed via a url.
+
+**Note:** These are only available as Moonpig branded assets.

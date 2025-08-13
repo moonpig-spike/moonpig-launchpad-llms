@@ -1,0 +1,73 @@
+# Quick Start Contribution Guide
+
+Thanks for choosing to contribute! 🙌
+
+This guide is intended to summarise the process of contributing to Launchpad. Please visit the pages referenced for further instruction.
+
+**Note:** Please discuss your requirements with the Launchpad Team ahead of beginning the contribution process. You can reach us @launchpad-help or in the [#cards-launchpad](https://moonpig-group.slack.com/archives/C015ELB61EG) channel.
+
+## Getting Started with Developer Contributing
+
+If you haven't contributed to the Launchpad documentation before, or need a refresher, please familiarise yourself with the pages below:
+
+-   [
+    
+    Contributing Guidelines.
+    
+    ](?path=/docs/developer-contributing-getting-started--docs)
+-   [Committing Code.](?path=/docs/developer-contributing-committing-code--docs)
+-   [Dependencies.](?path=/docs/developer-contributing-dependencies--docs)
+
+## Adding/Updating Assets
+
+If you need to add or update assets, please see our guide on how to add/update either brand specific or shared assets below:
+
+-   [Adding Assets.](?path=/docs/developer-contributing-adding-assets--docs)
+
+## Adding/Updating Components
+
+Before adding/updating a component, please discuss your requirements with the Launchpad Team. Getting us involved early within the design and development process can help highlight issues with accessibility and localisation.
+
+Please also familiarise yourself with our accessibility guidelines and principles around code style:
+
+-   [Accessibility.](?path=/docs/developer-contributing-accessibility--docs)
+-   [Code Style.](?path=/docs/developer-contributing-code-style--docs)
+-   [Styling.](?path=/docs/developer-contributing-styling--docs)
+
+When creating a new component, you can run `yarn generate:component` to create a skeleton folder with the necessary files.
+
+As well as the component files, the above command will also add the files you need document to the component. When adding documentation please ensure that you follow the guidelines below to help us make our documentation consistent and reliable:
+
+-   [Writing Documentation.](?path=/docs/developer-contributing-adding-documentation--docs)
+-   [
+    
+    Documenting on Storybook.
+    
+    ](?path=/docs/developer-contributing-documenting-on-storybook--docs)
+
+If you're adding a new component for use in an experiment, please see our guidance below:
+
+-   [
+    
+    Experimentation with Launchpad.
+    
+    ](?path=/docs/developer-contributing-experimentation--docs)
+
+## Testing
+
+We use [React Testing Library](https://github.com/kentcdodds/react-testing-library) as our React testing framework along with [Jest](https://jestjs.io/) for our test runner. You can find our testing approach and accessibility testing guidelines below:
+
+-   [Testing.](?path=/docs/developer-contributing-testing--docs)
+-   [Accessibility Testing.](?path=/docs/developer-contributing-accessibility-testing--docs)
+
+During your development process, you'll likely need to run your local, unpublished version of Launchpad in another repo. Below is guidance on how we advise doing that using [yalc](https://github.com/wclr/yalc):
+
+-   [Local Launchpad Usage.](?path=/docs/developer-contributing-local-launchpad-usage--docs)
+
+## Releasing
+
+Ahead of beginning the release process for your changes, please ensure that your contribution meets our [Definition of Done.](?path=/docs/developer-contributing-definition-of-done--docs)
+
+The guide below outlines the steps to properly release your code changes, including versioning using [Changesets](https://github.com/changesets/changesets):
+
+-   [Releasing Code.](?path=/docs/developer-contributing-releasing-code--docs)

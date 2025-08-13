@@ -1,0 +1,69 @@
+# 📱 Designing for Apps
+
+We have "One App Team", composed of two squads, each building natively on iOS and Android. For most people, [#cards-apps-help](https://moonpig-group.slack.com/archives/CSQFKLPPE) Slack channel is the best place to get started or seek help.
+
+## 🎁 Design Libraries
+
+Here are the Figma libraries you'll want to start designing for either platform.
+
+-   **[Components](https://www.figma.com/file/4Q1eiRfe8RymSVtdm7RbBz/Launchpad---Components?type=design)**: All the UI components we have are currently geared for web, in Moonpig theme. You can switch to Greetz theme manually using styles, or using [Tokens Studio](./?path=/docs/design-tokens-studio--docs).
+-   **[A theme](./?path=/docs/design-getting-started--docs#themes)**: We have some mobile typography _styles_, and all remaining _styles_ are identical to web. Colour design tokens are linked in Apps, the remaining tokens are backlogged.
+-   **[Native Interface Assets*](https://www.figma.com/file/L9MQhMVFSgesfZAKy3Ahco/LPD---Native-Interface-Assets?type=design&node-id=0%3A1&mode=design&t=oKmsRZd3N7R0iSsd-1)**: There are separate pages for [Android Material 3](https://www.figma.com/file/L9MQhMVFSgesfZAKy3Ahco/LPD---Native-Interface-Assets?type=design&node-id=1184-1001&mode=design) and [iOS 15](https://www.figma.com/file/L9MQhMVFSgesfZAKy3Ahco/LPD---Native-Interface-Assets?type=design&node-id=1184-377&mode=design) system UI elements, some desktop browser UI, and some cursors.
+
+> ⚠️ _*Use Native Interface Assets with caution, as it's over 1 year old. Guidance below supersedes this library file._
+
+You'll also benefit from reviewing our [App Design patterns](./?path=/docs/app-design-patterns--docs) guidance.
+
+## 🦮 App Design Principles
+
+We have three principles that directly reflect our overall design philosphy here at Moonpig:
+
+1.  **🧠 Intuitive**. Mobile usage is sporadic and interrupted. Make it as easy and quick as possible to accomplish the task at hand.
+2.  **🏠 Familiar**. Leverage Android and iOS design patterns for consistency, so it's easier to learn and adopt.
+3.  **❤️ Emotional**. Mobile phones are highly personal. User behavior is emotionally driven and sometimes irrational.
+
+These map directly to the [Simple, Structured, and Slick](https://miro.com/app/board/uXjVMdSSGbQ=/?moveToWidget=3458764548934595844&cot=14) design principles.
+
+## 🏋️ Ways of Working
+
+A couple ways of working to design effectively and efficiently for Apps.
+
+> A simple example where we aligned to using Material 2 style toggles, instead of the Launchpad equivalent.
+
+### 1. Run design checks often ☑️
+
+Avoid confusion and expensive compromises needing to be made at handoff or implementation time, and book a quick check once or twice with the Launchpad designer. This will help determine:
+
+-   When to leverage Launchpad components more, native UI more, or be creative.
+-   Identify and align the app component sets to Launchpad as needed.
+-   Extract suitable app specific components to its own design library.
+
+You can book a convenient time slot using the Chuddle system, or alternatively reach out to the [#cards-launchpad](https://moonpig-group.slack.com/archives/C015ELB61EG) Slack channel.
+
+📆 [Book a Chuddle appointment](https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ257ZLFugg8mPCQKWbZrV0eUQiOdqukN2Pr8gxX_0pL0r3xnmkGQn9n-oDqQgGXVcW9EtQvSJKP).
+
+### 2. Invite Launchpad team to your handoffs 🤝
+
+When passing designs over to engineering to plan and deliver, whether with your EM or direct to your engineering colleagues, consider inviting someone from Launchpad. At this stage of Design System maturity in apps, it's helpful to discuss:
+
+-   Which components or patterns need improvement or guidance.
+-   Inform the Launchpad roadmap where necessary.
+-   Feedback your learnings to make Launchpad better for all.
+
+Feel free to reach out to the [#cards-launchpad](https://moonpig-group.slack.com/archives/C015ELB61EG) Slack channel.
+
+## 🤖 Designing for Android
+
+Specific guidance for the Android platform.
+
+-   **We're using [Material 2](https://m2.material.io)**. [Material 3](https://m3.material.io) is structurally different, and uses a different design philosophy such as stronger colour based personalisation.
+-   **Leverage system-native UI**. Android has many older devices in use, due to the open ecosystem. These often rely on the system-native UI such as [Dialog](https://developer.android.com/develop/ui/views/components/dialogs) or [Toggle Buttons](https://developer.android.com/develop/ui/views/components/togglebutton).
+
+## 🍎 Designing for iOS
+
+No guidance captured yet. You can add something by [editing on Github](https://github.com/Moonpig/launchpad/edit/master/apps/docs/stories/design/designing-for-apps.mdx).
+
+## 📚 Further resources
+
+-   [Designing Apps for context of use, IxDF](https://www.interaction-design.org/literature/article/the-context-of-mobile-usage-the-big-picture)
+-   [10 Mobile App Design Heuristics by Savio and Braiterman, LinkedIn](https://www.linkedin.com/pulse/10-heuristics-mobile-design-environment-nitesh-malap/)

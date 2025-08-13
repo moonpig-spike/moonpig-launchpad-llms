@@ -1,0 +1,91 @@
+# Forms/SelectorGroup
+
+## Examples
+
+
+### Custom Spacing
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    spacing: (8 as SpacingType)
+  },
+  render: function Render(args) {
+    const t = useLocaleText();
+    const [checked, setChecked] = useState('free-delivery');
+    return <SelectorGroup {...args} name="delivery-option-4" legend={args.legend ? args.legend : t('forms.selector-group.delivery-options')} spacing={args.spacing}>
+        <Selector type="radio" name="delivery-option-4" id="custom-spacing-free-delivery-option" value="free-delivery" checked={checked === 'free-delivery'} onChange={() => setChecked('free-delivery')}>
+          <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+        </Selector>
+        <Selector type="radio" name="delivery-option-4" id="custom-spacing-express-delivery-option" value="express-delivery" checked={checked === 'express-delivery'} onChange={() => setChecked('express-delivery')}>
+          <SelectorContent>{t('forms.express.delivery')}</SelectorContent>
+        </Selector>
+      </SelectorGroup>;
+  }
+}
+```
+
+### Default Plain
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const t = useLocaleText();
+    const [checked, setChecked] = useState('free-delivery');
+    return <SelectorGroup {...args} name="delivery-option-2" legend={args.legend ? args.legend : t('forms.selector-group.delivery-options')}>
+        <Selector type="plain" name="delivery-option-2" id="default-plain-free-delivery-option" value="free-delivery" checked={checked === 'free-delivery'} onChange={() => setChecked('free-delivery')}>
+          <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+        </Selector>
+        <Selector type="plain" name="delivery-option-2" id="default-plain-express-delivery-option" value="express-delivery" checked={checked === 'express-delivery'} onChange={() => setChecked('express-delivery')}>
+          <SelectorContent>{t('forms.express.delivery')}</SelectorContent>
+        </Selector>
+      </SelectorGroup>;
+  }
+}
+```
+
+### Default Radio
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const t = useLocaleText();
+    const [checked, setChecked] = useState('free-delivery');
+    return <SelectorGroup {...args} name="delivery-option-1" legend={args.legend ? args.legend : t('forms.selector-group.delivery-options')}>
+        <Selector type="radio" name="delivery-option-1" id="default-radio-free-delivery-option" value="free-delivery" checked={checked === 'free-delivery'} onChange={() => setChecked('free-delivery')}>
+          <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+        </Selector>
+        <Selector type="radio" name="delivery-option-1" id="default-radio-express-delivery-option" value="express-delivery" checked={checked === 'express-delivery'} onChange={() => setChecked('express-delivery')}>
+          <SelectorContent>{t('forms.express.delivery')}</SelectorContent>
+        </Selector>
+      </SelectorGroup>;
+  }
+}
+```
+
+### Visible Legend
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    legendVisible: true,
+    required: true
+  },
+  render: function Render(args) {
+    const t = useLocaleText();
+    const [checked, setChecked] = useState('free-delivery');
+    return <SelectorGroup {...args} name="delivery-option-3" legend={args.legend ? args.legend : t('forms.selector-group.delivery-options')} legendVisible={args.legendVisible} required={args.required}>
+        <Selector type="radio" name="delivery-option-3" id="visible-legend-free-delivery-option-radio" value="free-delivery" checked={checked === 'free-delivery'} onChange={() => setChecked('free-delivery')}>
+          <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+        </Selector>
+        <Selector type="radio" name="delivery-option-3" id="visible-legend-express-delivery-option-radio" value="express-delivery" checked={checked === 'express-delivery'} onChange={() => setChecked('express-delivery')}>
+          <SelectorContent>{t('forms.express.delivery')}</SelectorContent>
+        </Selector>
+      </SelectorGroup>;
+  }
+}
+```

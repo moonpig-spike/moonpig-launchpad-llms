@@ -1,0 +1,12 @@
+# System/AspectRatio
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: AspectRatioProps) => <AspectRatio ratio={16 / 9} width="50%" {...args}>
+    <img src={createImage(320, 180)} alt="Aspect Ratio example" />
+  </AspectRatio>
+```

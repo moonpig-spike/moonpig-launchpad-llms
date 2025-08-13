@@ -1,0 +1,564 @@
+# Assets
+
+Our icons provide a visual representation of the information on screen. These elements can be easily read and understood as well as supporting written messages.
+
+## Illustrations
+
+We have illustrations for both Moonpig and Greetz. Use the "Brand" option on the top toolbar to alternate. The naming of our illustrations is consistent across brands.
+
+Illustration404
+
+IllustrationAlarmClock
+
+IllustrationBackgroundPlus
+
+IllustrationBackgroundReminders
+
+IllustrationBackgroundRemindersBalloons
+
+IllustrationBackgroundRemindersDiscount
+
+IllustrationBalloons
+
+IllustrationBasket
+
+IllustrationBell
+
+IllustrationBoxCelebrate
+
+IllustrationBubbleActivity
+
+IllustrationBubbleChat
+
+IllustrationBubbleError
+
+IllustrationCard
+
+IllustrationCardHearts
+
+IllustrationCardPersonalisation
+
+IllustrationCardPhoto
+
+IllustrationChristmasRemindersHero
+
+IllustrationChristmasRemindersRibbon
+
+IllustrationCoinCurrency
+
+IllustrationDiscount
+
+IllustrationDoor
+
+IllustrationEcard
+
+IllustrationEnvelope
+
+IllustrationEnvelopeInHand
+
+IllustrationFlowers
+
+IllustrationFlowersPlants
+
+IllustrationGift
+
+IllustrationHandwriting
+
+IllustrationLetterbox01
+
+IllustrationLetterbox02
+
+IllustrationLetterbox03
+
+IllustrationMagnifyingGlass
+
+IllustrationMug01
+
+IllustrationMug02
+
+IllustrationMultipack
+
+IllustrationOnTheGo
+
+IllustrationPencil
+
+IllustrationPrinter
+
+IllustrationReminders
+
+IllustrationSearch
+
+IllustrationStopwatch
+
+IllustrationTruckEnvelope
+
+IllustrationTruckFlowers
+
+## System
+
+System icons are used to guide the user during navigation. You can use the icons alone, or with text. They sit within patterns, to give a visual representation of its purpose.
+
+IconSystemAccountDetails
+
+IconSystemAccountPlus
+
+IconSystemAddressBook
+
+IconSystemAdjust
+
+IconSystemAlcohol
+
+IconSystemAlignBottom
+
+IconSystemAlignCenter
+
+IconSystemAlignJustify
+
+IconSystemAlignLeft
+
+IconSystemAlignMiddle
+
+IconSystemAlignRight
+
+IconSystemAlignTop
+
+IconSystemAr
+
+IconSystemArrowBack
+
+IconSystemArrowDown
+
+IconSystemArrowForward
+
+IconSystemArrowUp
+
+IconSystemAudio
+
+IconSystemAvatar
+
+IconSystemBalloons
+
+IconSystemBasket
+
+IconSystemBell
+
+IconSystemBin
+
+IconSystemBirthday
+
+IconSystemBrand
+
+IconSystemBriefcase
+
+IconSystemCamera
+
+IconSystemCardCredit
+
+IconSystemCards
+
+IconSystemCheckbox
+
+IconSystemCheckboxIndeterminate
+
+IconSystemCheckboxSelected
+
+IconSystemChevronDown
+
+IconSystemChevronLeft
+
+IconSystemChevronRight
+
+IconSystemChevronUp
+
+IconSystemChocolate
+
+IconSystemChristmas
+
+IconSystemClock
+
+IconSystemCopy
+
+IconSystemCornerDownRight
+
+IconSystemCross
+
+IconSystemCrossFilled
+
+IconSystemCrossSmall
+
+IconSystemCustomerService
+
+IconSystemDelivery
+
+IconSystemDetails
+
+IconSystemDownload
+
+IconSystemEdit
+
+IconSystemEgift
+
+IconSystemEnvelope
+
+IconSystemEye
+
+IconSystemEyeClosed
+
+IconSystemFaceFrowning
+
+IconSystemFaceHappy
+
+IconSystemFaceSad
+
+IconSystemFaqs
+
+IconSystemFastDelivery
+
+IconSystemFathersday
+
+IconSystemFilter
+
+IconSystemFlowers
+
+IconSystemGift
+
+IconSystemGroup
+
+IconSystemHandwriting
+
+IconSystemHeart
+
+IconSystemHeartOutline
+
+IconSystemHourglass
+
+IconSystemHouse
+
+IconSystemImage
+
+IconSystemImageFolder
+
+IconSystemImageUpload
+
+IconSystemKeyboard
+
+IconSystemLayout
+
+IconSystemLinkExternal
+
+IconSystemLoader
+
+IconSystemLocation
+
+IconSystemMenu
+
+IconSystemMenuOptions
+
+IconSystemMicrophone
+
+IconSystemMinus
+
+IconSystemMinusOutline
+
+IconSystemMoneyBox
+
+IconSystemMothersday
+
+IconSystemMug
+
+IconSystemNumberField
+
+IconSystemOrders
+
+IconSystemPadlock
+
+IconSystemPadlockOpen
+
+IconSystemPauseOutline
+
+IconSystemPin
+
+IconSystemPlayOutline
+
+IconSystemPlus
+
+IconSystemPlusFilled
+
+IconSystemPlusOutline
+
+IconSystemPlussparkle
+
+IconSystemRadioButton
+
+IconSystemRadioButtonSelected
+
+IconSystemRedo
+
+IconSystemReminder
+
+IconSystemReplace
+
+IconSystemResetFilled
+
+IconSystemRocket
+
+IconSystemSave
+
+IconSystemScale
+
+IconSystemSearch
+
+IconSystemShare
+
+IconSystemShuffle
+
+IconSystemSignOut
+
+IconSystemSmartText
+
+IconSystemSocialFacebook
+
+IconSystemSocialInstagram
+
+IconSystemSocialLinkedin
+
+IconSystemSocialPinterest
+
+IconSystemSocialTwitter
+
+IconSystemSocialX
+
+IconSystemSocialYoutube
+
+IconSystemSort
+
+IconSystemStar
+
+IconSystemStarOutline
+
+IconSystemStickers
+
+IconSystemStop
+
+IconSystemTextField
+
+IconSystemThumbsDown
+
+IconSystemThumbsUp
+
+IconSystemTick
+
+IconSystemTickFilled
+
+IconSystemTickOutline
+
+IconSystemTiktok
+
+IconSystemTrendUp
+
+IconSystemUndo
+
+IconSystemUnpin
+
+IconSystemUpload
+
+IconSystemValentinesday
+
+IconSystemVideoPlayback
+
+IconSystemZoomIn
+
+IconSystemZoomOut
+
+## Static
+
+This icon type is accompanied by text, to highlight a message and dial up brand distinctiveness. Their use should be limited and always consistent.
+
+IconStaticCongratulations
+
+IconStaticReminderAnniversary
+
+IconStaticReminderBank
+
+IconStaticReminderBirthday
+
+IconStaticReminderCard
+
+IconStaticReminderChristmas
+
+IconStaticReminderFathersDay
+
+IconStaticReminderMothersDay
+
+IconStaticReminderValentines
+
+## Information
+
+Information icons are part of the messaging framework and serve to convey information.
+
+IconInformation
+
+IconInformationError
+
+IconInformationNote
+
+IconInformationSuccess
+
+IconInformationWarning
+
+## Flags
+
+Adding country flags to the user experience helps to add additional personalisation.
+
+IconFlagAustralia
+
+IconFlagGlobe
+
+IconFlagIreland
+
+IconFlagNetherlands
+
+IconFlagUnitedKingdom
+
+IconFlagUnitedStates
+
+## Logos
+
+These are typically third-party logos and applications, as well as complex icons. These are the only icons that may need to break the size scale due to legibility.
+
+BrandLogo
+
+BrandLogoInverted
+
+IconLogoAmericanExpress
+
+IconLogoAppIcon
+
+IconLogoAppleAppStore
+
+IconLogoApplePay
+
+IconLogoGoogleAppStore
+
+IconLogoGooglePay
+
+IconLogoIdeal
+
+IconLogoKlarna
+
+IconLogoMaestro
+
+IconLogoMastercard
+
+IconLogoPaypal
+
+IconLogoSquare
+
+IconLogoVisa
+
+ LogoBuyAGift
+
+LogoGreetz
+
+LogoMoonpig
+
+LogoMoonpigPlus
+
+LogoMoonpigValentines
+
+LogoPlus
+
+LogoPlusPill
+
+ LogoRedLetterDays
+
+## Cards
+
+In order to select the right size of product for their order, customers are presented with this very special set of icons. They should always be accompanied with contextual text.
+
+IconCardEcard
+
+IconCardLandscape
+
+IconCardLandscapeGiant
+
+IconCardLandscapeLarge
+
+IconCardPortrait
+
+IconCardPortraitGiant
+
+IconCardPortraitLarge
+
+IconCardSquare
+
+IconCardSquareGiant
+
+IconCardSquareLarge
+
+## How To Use
+
+1.  Install via the command line
+
+```bash
+yarn add @moonpig/launchpad-assets
+```
+
+2.  Import into your React project
+
+```tsx
+import { IconSystemBell } from '@moonpig/launchpad-assets'
+function MyComponent() {
+  return (
+    <div>
+      <IconSystemBell />
+    </div>
+  )
+}
+```
+
+We have packages which export Moonpig and Greetz assets but these packages are **not** intended to be consumed directly.
+
+The `@moonpig/launchpad-assets` package acts as a symbolic link to the brand assets you want to render. When Webpack is not configured, the package will fall back and use the `@moonpig/launchpad-assets-moonpig` assets package.
+
+## Creating Brand Specific Assets
+
+Webpack config
+
+Within the Webpack config, we can make use of the [resolve aliases](https://webpack.js.org/configuration/resolve/) to point our `@moonpig/launchpad-assets` to a brand-specific launchpad package `@moonpig/launchpad-assets-<brand>`.
+
+```ts
+const { BRAND } = process.env
+const webpackConfig = {
+  resolve: {
+    alias: {
+      '@moonpig/launchpad-assets$': require.resolve(
+        `@moonpig/launchpad-assets-${BRAND}`,
+      ),
+    },
+  },
+}
+```NextJS
+
+NextJS is a framework we use at Moonpig on the frontend and NextJS uses Webpack to build the application on the server and client.
+
+We can use the same [resolve alises](https://webpack.js.org/configuration/resolve/) functionality within the NextJS Config (next.config.ts).
+
+```js
+module.exports = {
+  webpack: (config, { isServer, buildId, dev, webpack }) => {
+    return {
+      ...config,
+      resolve: {
+        ...config.resolve,
+        alias: {
+          ...config.resolve.alias,
+          '@moonpig/launchpad-assets$': require.resolve(
+            `@moonpig/launchpad-assets-${process.env.BRAND}`,
+          ),
+        },
+      },
+    }
+  },
+}
+```

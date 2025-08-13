@@ -1,0 +1,134 @@
+# Forms/Selector
+
+## Examples
+
+
+### Default Checkbox Selector
+
+```tsx
+() => {
+  const t = useLocaleText();
+  const [checked, setChecked] = useState(false);
+  return <Selector type="checkbox" name="delivery-option" id="default-free-delivery-option-checkbox" value="free-delivery" checked={checked} onChange={() => setChecked(!checked)}>
+      <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+    </Selector>;
+}
+```
+
+### Default Plain Selector
+
+```tsx
+() => {
+  const t = useLocaleText();
+  const [checked, setChecked] = useState('free-delivery');
+  return <SelectorGroup name="delivery-option">
+      <Selector type="plain" name="delivery-option" id="default-free-delivery-option-plain" value="free-delivery" checked={checked === 'free-delivery'} onChange={() => setChecked('free-delivery')}>
+        <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+      </Selector>
+      <Selector type="plain" name="delivery-option" id="default-express-delivery-option-plain" value="express-delivery" checked={checked === 'express-delivery'} onChange={() => setChecked('express-delivery')}>
+        <SelectorContent>{t('forms.express.delivery')}</SelectorContent>
+      </Selector>
+    </SelectorGroup>;
+}
+```
+
+### Default Radio Selector
+
+```tsx
+() => {
+  const t = useLocaleText();
+  const [checked, setChecked] = useState('free-delivery');
+  return <SelectorGroup name="delivery-option">
+      <Selector type="radio" name="delivery-option" id="default-free-delivery-option-radio" value="free-delivery" checked={checked === 'free-delivery'} onChange={() => setChecked('free-delivery')}>
+        <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+      </Selector>
+      <Selector type="radio" name="delivery-option" id="default-express-delivery-option-radio" value="express-delivery" checked={checked === 'express-delivery'} onChange={() => setChecked('express-delivery')}>
+        <SelectorContent>{t('forms.express.delivery')}</SelectorContent>
+      </Selector>
+    </SelectorGroup>;
+}
+```
+
+### Disabled Radio Selector
+
+```tsx
+() => {
+  const t = useLocaleText();
+  return <Selector type="radio" name="delivery-option" id="disabled-free-delivery-option" value="free-delivery" onChange={() => {}} disabled>
+      <SelectorContent>{t('forms.free.delivery')}</SelectorContent>
+    </Selector>;
+}
+```
+
+### Selector With Body
+
+```tsx
+() => {
+  const t = useLocaleText();
+  const [checked, setChecked] = useState('square-body-example');
+  return <SelectorGroup name="card-option">
+      <Selector type="radio" name="card-option" id="square-body-example" value="square-body-example" checked={checked === 'square-body-example'} onChange={() => setChecked('square-body-example')}>
+        <SelectorContentWithBody headingText={t('forms.square.card')} bodyText={t('forms.a.perfect.square.card')} />
+      </Selector>
+      <Selector type="radio" name="card-option" id="portrait-body-example" value="portrait-body-example" checked={checked === 'portrait-body-example'} onChange={() => setChecked('portrait-body-example')}>
+        <SelectorContentWithBody headingText={t('forms.portrait.card.with.icon')} bodyText={t('forms.a.rectangle.card')} icon={<IconCardPortrait />} />
+      </Selector>
+    </SelectorGroup>;
+}
+```
+
+### Selector With Body Custom Text
+
+```tsx
+() => {
+  const t = useLocaleText();
+  const [checked, setChecked] = useState('square-body-example');
+  return <SelectorGroup name="payment-option">
+      <Selector type="radio" name="payment-option" id="square-body-example-2" value="square-body-example" checked={checked === 'square-body-example'} onChange={() => setChecked('square-body-example')}>
+        <SelectorContentWithBody headingText="Mastercard XXXX XXXX XXXX 4242" bodyText={`${t('forms.expires')} 07/10/2100`} />
+      </Selector>
+      <Selector type="radio" name="payment-option" id="portrait-body-example-2" value="portrait-body-example" checked={checked === 'portrait-body-example'} onChange={() => setChecked('portrait-body-example')}>
+        <SelectorContentWithBody headingText="Mastercard XXXX XXXX XXXX 4242" bodyText={<Flex width="100%" justifyContent="space-between" alignItems="baseline" color="red">
+              <span>{t('forms.expired')}</span>
+              <span>07/10/2100</span>
+            </Flex>} icon={<IconCardPortrait />} />
+      </Selector>
+    </SelectorGroup>;
+}
+```
+
+### Selector With Label
+
+```tsx
+() => {
+  const t = useLocaleText();
+  const [checked, setChecked] = useState('portrait-label-example');
+  return <SelectorGroup name="card-option">
+      <Selector type="radio" name="card-option" id="portrait-label-example" value="portrait-label-example" checked={checked === 'portrait-label-example'} onChange={() => setChecked('portrait-label-example')}>
+        <SelectorContentWithLabel headingText={t('forms.portrait.card')} bodyText={t('forms.for.those.that.like.rectangles')} labelText={'£3.99'} />
+      </Selector>
+      <Selector type="radio" name="card-option" id="square-label-example" value="square-label-example" checked={checked === 'square-label-example'} onChange={() => setChecked('square-label-example')}>
+        <SelectorContentWithLabel headingText={t('forms.square.card.with.icon')} bodyText={t('forms.for.those.that.like.squares')} labelText={'£4.99'} icon={<IconCardSquare />} />
+      </Selector>
+    </SelectorGroup>;
+}
+```
+
+### Simple Selector
+
+```tsx
+() => {
+  const t = useLocaleText();
+  const [checked, setChecked] = useState('portrait-simple-example');
+  return <SelectorGroup name="card-option">
+      <Selector type="radio" name="card-option" id="portrait-simple-example" value="portrait-simple-example" checked={checked === 'portrait-simple-example'} onChange={() => setChecked('portrait-simple-example')}>
+        <SelectorContent>{t('forms.portrait.card')}</SelectorContent>
+      </Selector>
+      <Selector type="radio" name="card-option" id="landscape-simple-example" value="landscape-simple-example" checked={checked === 'landscape-simple-example'} onChange={() => setChecked('landscape-simple-example')}>
+        <SelectorContent icon={<IconCardLandscape />}>
+          {t('forms.landscape.card.with.icon')}
+        </SelectorContent>
+      </Selector>
+    </SelectorGroup>;
+}
+```

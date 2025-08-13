@@ -1,0 +1,156 @@
+# Components/Popover
+
+## Examples
+
+
+### Anchor Using Child Element
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = React.useState(false);
+    return <Container>
+        <PrimaryButton onClick={() => setIsOpen(!isOpen)} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="popover">
+          Trigger
+        </PrimaryButton>
+
+        <Popover {...args} isOpen={isOpen} onDismiss={() => setIsOpen(false)}>
+          <Popover.Anchor asChild>
+            <PrimaryButton>Anchor</PrimaryButton>
+          </Popover.Anchor>
+          <Popover.Content>
+            <Content />
+          </Popover.Content>
+        </Popover>
+      </Container>;
+  }
+}
+```
+
+### Anchor Using Virtual Ref
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = React.useState(false);
+    const anchorRef = React.useRef<HTMLButtonElement>(null);
+    return <Container>
+        <PrimaryButton onClick={() => setIsOpen(!isOpen)} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="popover">
+          Trigger
+        </PrimaryButton>
+        <PrimaryButton ref={anchorRef}>Anchor</PrimaryButton>
+
+        <Popover {...args} isOpen={isOpen} onDismiss={() => setIsOpen(false)}>
+          <Popover.Anchor virtualRef={anchorRef} />
+          <Popover.Content id="popover">
+            <Content />
+          </Popover.Content>
+        </Popover>
+      </Container>;
+  }
+}
+```
+
+### Custom Background Colour
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    bgcolor: 'colorBackground05'
+  },
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = React.useState(false);
+    return <Container>
+        <Popover {...args} isOpen={isOpen} onDismiss={() => setIsOpen(false)}>
+          <Popover.Trigger>
+            <PrimaryButton onClick={() => setIsOpen(!isOpen)}>
+              Anchor
+            </PrimaryButton>
+          </Popover.Trigger>
+          <Popover.Content>
+            <Content />
+          </Popover.Content>
+        </Popover>
+      </Container>;
+  }
+}
+```
+
+### Default
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = React.useState(false);
+    return <Container>
+        <Popover {...args} isOpen={isOpen} onDismiss={() => setIsOpen(false)}>
+          <Popover.Trigger>
+            <PrimaryButton onClick={() => setIsOpen(!isOpen)}>
+              Anchor
+            </PrimaryButton>
+          </Popover.Trigger>
+          <Popover.Content>
+            <Content />
+          </Popover.Content>
+        </Popover>
+      </Container>;
+  }
+}
+```
+
+### Top Start
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    align: 'start',
+    side: 'top'
+  },
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = React.useState(false);
+    return <Container>
+        <Popover {...args} isOpen={isOpen} onDismiss={() => setIsOpen(false)}>
+          <Popover.Trigger>
+            <PrimaryButton onClick={() => setIsOpen(!isOpen)}>
+              Anchor
+            </PrimaryButton>
+          </Popover.Trigger>
+          <Popover.Content>
+            <Content />
+          </Popover.Content>
+        </Popover>
+      </Container>;
+  }
+}
+```
+
+### With Overlay
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    withOverlay: true
+  },
+  render: function Render(args) {
+    const [isOpen, setIsOpen] = React.useState(false);
+    return <Container>
+        <Popover {...args} isOpen={isOpen} onDismiss={() => setIsOpen(false)}>
+          <Popover.Trigger>
+            <PrimaryButton onClick={() => setIsOpen(!isOpen)}>
+              Anchor
+            </PrimaryButton>
+          </Popover.Trigger>
+          <Popover.Content>
+            <Content />
+          </Popover.Content>
+        </Popover>
+      </Container>;
+  }
+}
+```

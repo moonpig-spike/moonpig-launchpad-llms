@@ -1,0 +1,15 @@
+# Forms/DescriptorText
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => {
+  const t = useLocaleText();
+  return <DescriptorText id="descriptor-text-id-1" {...args}>
+      {t('forms.descriptor-text.label')}
+    </DescriptorText>;
+}
+```

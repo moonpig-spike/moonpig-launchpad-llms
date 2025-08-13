@@ -1,0 +1,115 @@
+# Styling
+
+Please follow the styling guidelines when contributing to Launchpad.
+
+## Spacing
+
+For applying spacing between components favour using a single direction - preferably `bottom` and/or `right` using margin. For example:
+
+```jsx
+<Box mb={8}>
+  <Thing1 />
+</Box>
+<Box mb={8}>
+  <Thing2 />
+</Box>
+```
+
+This should help minimise instances of collapsing margins, or doubling up on spacing.
+
+## Dynamic styling
+
+We use the [Styled Components](https://www.styled-components.com/) which is a React based CSS-in-JS library for styling.
+
+There is a caveat to be aware of that isn't well documented in the official docs but definitely worth talking about here. It's around [adapting styles based on props](https://www.styled-components.com/docs/basics#adapting-based-on-props)
+
+This approach works totally fine when it's based on static props - say pulling a colour from theme, however when it's a dynamic prop that changes during the component lifecycle it can cause performance issues.
+
+The TLDR; is that we shouldn't be doing this:
+
+```js
+const MyComponent = styled.div`
+  /* styling */  background: ${({ highlyDynamicProp }) => highlyDynamicProp};
+`
+```
+
+What happens with the above is that `/* styling */` gets repeated in the `<style>` block for each change of `highlyDynamicProp`.
+
+**Alternative 1: inline styles**
+
+```js
+const MyComponent = styled.div.attrs(({ highlyDynamicProp }) => ({
+  style: { background: highlyDynamicProp },
+}))`
+  /* loads of styles */
+`
+```
+
+**Alternative 2: conditional className**
+
+```js
+const MyComponent = styled.div`
+  /* loads of styles */
+  ${breakpoint('md')} {    opacity: 0;
+    &.is-active {      opacity: 1;    }  }
+`
+```
+
+## System functions
+
+Launchpad's `system` package extends [Material UI System](https://material-ui.com/system/basics/). This provides a convenient way to style components based on `theme` properties including colours, typography, spacing and the breakpoint map.
+
+The following demonstrates the use of the `system` function (aliased to `s` by convention) alongside non-system CSS i.e. `display: flex`:
+
+```jsx
+import { system as s } from '@moonpig/launchpad-system'
+const StyledDiv = styled.div`
+  display: flex;  ${s({
+    p: 5,
+    mb: { xs: 3, md: 4, lg: 6 },
+    typography: 'typeBodyText',
+    color: 'colorTextBody',
+    bgcolor: 'colorBackground02',
+  })}
+`
+```
+
+The keys map to [system functions provided by MUI](https://material-ui.com/system/basics/#all-inclusive) and the values to...
+
+-   A value from theme e.g. `p: 5` maps to `5` on the [spacing scale](?path=/docs/design-tokens-spacing--docs) translating to `padding: 12px;`
+-   An object containing breakpoints and values e.g. `mb: { xs: 3, md: 4 }` results in
+
+```jsx
+@media (min-width: 0em) {
+    .some-generated-classname {
+      margin-bottom: 4px;
+    }
+  }
+  @media (min-width: 40em) {
+    .some-generated-classname {
+      margin-bottom: 8px;
+    }
+  }
+```
+
+These shorthands provide a convenient and consistent way to style components, which benefit from type information provided by TypeScript.
+
+Many of the primitive components in Launchpad, such as `<Box />`, can also allow the use of system functions through props. For example, the component above could be written as:
+
+```jsx
+<Box
+  p={5}
+  mb={{ xs: 3, md: 4, lg: 6 }}
+  typography: 'typeBodyText',
+  color: 'colorTextBody',
+  bgcolor: 'colorBackground02',
+/>
+```
+
+It is also possible to allow props to drive the values you pass into `system()` by passing in a function:
+
+```tsx
+const StyledThing = styled.div<{ large?: boolean }>`
+  ${({ large }) => s({ p: large ? 6 : 4 })}
+`
+```

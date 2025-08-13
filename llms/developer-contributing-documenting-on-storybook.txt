@@ -1,0 +1,154 @@
+# Documenting on Storybook
+
+Storybook is used to document components for reuse and automatically visually test components to prevent bugs.
+
+After creating or modifying a component, these changes should be documented in Storybook appropriately using CSF (Component Story Format).
+
+When creating a new component, you can run `yarn generate:component` to create a skeleton folder with the necessary files.
+
+Otherwise, you should create two new files under the component's folder: a component story file named `[component's name].stories.tsx` and markdown file to display the stories named `[component's name].mdx`. Once these files have been set up, you can use the stories in the component story file inside the test files to test the different states of the component.
+
+## Component Story File
+
+Every component story file consists of a required default export and one or more named exports.
+
+### Default Export
+
+The default export defines metadata about your component, including the component itself, its title (where it will show up in the navigation UI story hierarchy), decorators, and parameters.
+
+Your default export should look something like this:
+
+```tsx
+import React from 'react'
+import type { Meta, StoryFn } from '@storybook/react'
+import { MyComponent } from './MyComponent'
+export default {
+  title: 'Path/To/MyComponent',
+  component: MyComponent,
+} as Meta<typeof MyComponent>
+```
+
+The path should be set to whatever package the component belongs to. For example, the path for a system component like Container is `System/Container` and the path for a regular component like Primary Button is `Components/PrimaryButton`.
+
+### Named Exports
+
+With CSF, every named export in the file represents a story object by default. A story is a function that describes how to render a component. You can have multiple stories per component, and the simplest way to create stories is to render a component with different arguments multiple times.
+
+A named export (or story) looks like this:
+
+```tsx
+export const NameOfStory: StoryFn = (args: MyComponentProps) => (
+  <MyComponent onClick={() => {}} {...args}>
+    Some text  </MyComponent>
+)
+```
+
+It is important to add `{...args}` as the last argument in the component in each story.
+
+## Markdown File
+
+Now that you have your stories set up, it's time to display them together with some description of how this component should be used.
+
+```mdx
+import { Canvas, Meta, Story } from '@storybook/blocks'
+import * as MyComponentStories from './MyComponent.stories'
+
+<Meta of={MyComponentStories} />
+```
+
+Next we add the [component health](?path=/docs/storybook-componenthealth--docs), detailing the different health factors of the component. We need to know if the component:
+
+-   Supports localisation.
+-   Has been user tested.
+-   Meets our accessibility acceptance criteria.
+-   Has accessibility documentation for the consumer of the component.
+-   Exists in Figma and they align (if it exists in Figma, you will need to provide a link to the Figa file).
+
+You can also add additional factors, such as `Naming subject to change`. At the moment there are three pre-established labels, which can be accessed through the `Warnings` object. You can also write your own label if the following three are not suitable.
+
+-   `Warnings.DEPRECATED_SOON`: Soon to be deprecated
+-   `Warnings.NAME_CHANGE_SOON`: Naming subject to change
+-   `Warnings.REFACTOR`: Subject to refactoring
+-   `Warnings.RECENT_RENAME`: Recently renamed
+
+The status of each factor can be `ok`, `not_ok` or `under_review`.
+
+```mdx
+import {
+  ComponentHealth,
+  Warnings,
+} from '@moonpig/launchpad-storybook-components'
+
+{' '}
+<ComponentHealth
+  mb={8}
+  uxFactors={{
+    localisation: 'ok',
+    userTested: 'ok',
+  }}
+  accessibilityFactors={{
+    meetsAcceptanceCriteria: 'not_ok',
+    complementaryDocumentation: 'not_ok',
+  }}
+  figmaFactors={{
+    url: 'https://www.figma.com/file/file_to_component',
+    consistentWithFigma: 'not_ok',
+  }}
+  additionalFactors={[
+    { label: Warnings.NAME_CHANGE_SOON, status: 'under_review' },
+  ]}
+/>
+```
+
+Next, add the title and description of the component, i.e. what it does, when and where it should be consumed, using markdown. You should also add an example of how to import the component below the description. If you want to include links to other areas of the documentation, please use the [InternalLink](?path=/docs/storybook-internallink--docs) component.
+
+After that you can include the stories you previously defined in the component story file:
+
+```mdx
+import * as MyComponentStories from './MyComponent.stories'
+# My Component
+
+This component is used as a magical component.
+
+You should use it whenever you see necessary, but never where there is no need for it.
+
+```jsx
+import { MyComponent } from '@moonpig/launchpad-components'
+```
+
+## Name of Story
+
+<Canvas of={MyComponentStory.NameOfStory} />
+
+## Name of Another Story
+
+<Canvas of={MyComponentStory.NameOfAnotherStory} />
+```
+
+You can include a list of arguments at the end of the documentation:
+
+```mdx
+import { ArgsTable } from '@storybook/addon-docs'
+## Properties
+
+<ArgsTable of={MyComponent} />
+```
+
+## Test Files
+
+Where appropriate, CSF stories should be used in tests instead of an instance of the component. See examples below of some tests from `PrimaryButton.test.tsx` using CSF stories:
+
+```tsx
+import { IntrinsicWidth, WithIcon } from './PrimaryButton.stories'
+it('renders correctly with icon', () => {
+  const { component, getByText } = render(<WithIcon />)
+  expect(component).toMatchSnapshot()
+  expect(getByText('Button Text')).toBeInTheDocument()
+})
+it('testId can be overridden', () => {
+  const { getByTestId } = render(
+    <IntrinsicWidth {...IntrinsicWidth.args} data-testid={'test-id'} />,
+  )
+  expect(getByTestId('test-id')).toBeInTheDocument()
+})
+```

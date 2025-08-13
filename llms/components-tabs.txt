@@ -1,0 +1,254 @@
+# Components/Tabs
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `asChild` | `boolean` | No |  |  |
+
+
+## Examples
+
+
+### Badge Only
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  const [selectedTab, setSelectedTab] = React.useState('0');
+  const tabs = [{
+    text: localeText('component.tabs.all'),
+    badgeCount: 250
+  }, {
+    text: localeText('component.tabs.cards'),
+    badgeCount: 158
+  }, {
+    text: localeText('component.tabs.gifts'),
+    badgeCount: 52
+  }, {
+    text: localeText('component.tabs.flowers-plants'),
+    badgeCount: 30
+  }];
+  return <>
+      <Text as="p">Selected tab: {tabs[selectedTab].text}</Text>
+      <Tabs defaultValue="0" onValueChange={e => setSelectedTab(e)}>
+        <TabList>
+          {tabs.map(({
+          text,
+          badgeCount
+        }, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <Tab value={`${i}`} badgeCount={badgeCount} key={i}>
+              {text}
+            </Tab>)}
+        </TabList>
+        <TabPanels>
+          {tabs.map(({
+          text
+        }, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <TabPanel key={text} value={`${i}`}>
+              <Box p={4}>
+                <p>{text} content</p>
+              </Box>
+            </TabPanel>)}
+        </TabPanels>
+      </Tabs>
+    </>;
+}
+```
+
+### Chip Variant
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  const [selectedTab, setSelectedTab] = React.useState('0');
+  const tabs = [localeText('component.tabs.all'), localeText('component.tabs.cards'), localeText('component.tabs.gifts'), localeText('component.tabs.flowers-plants')];
+  return <>
+      <Text as="p">Selected tab: {tabs[selectedTab]}</Text>
+      <Tabs defaultValue="0" onValueChange={e => setSelectedTab(e)}>
+        <TabList variant="chip">
+          {tabs.map((text, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <Tab value={`${i}`} key={i}>
+              {text}
+            </Tab>)}
+        </TabList>
+        <TabPanels>
+          {tabs.map((text, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <TabPanel key={text} value={`${i}`}>
+              <Carousel aria-label={`${tabs[i]} products`} skipLinkHref="#">
+                {getItems(10, text)}
+              </Carousel>
+            </TabPanel>)}
+        </TabPanels>
+      </Tabs>
+    </>;
+}
+```
+
+### Controlled
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  const [selectedTab, setSelectedTab] = React.useState('0');
+  const tabs = [localeText('component.tabs.cards'), localeText('component.tabs.gifts'), localeText('component.tabs.flowers-plants'), localeText('component.tabs.other-gifts'), localeText('component.pill.letterbox-friendly')];
+  return <>
+      <Text as="p">Selected tab: {tabs[selectedTab]}</Text>
+      <Tabs defaultValue="0" value={selectedTab} onValueChange={e => setSelectedTab(e)}>
+        <TabList>
+          {tabs.map((t, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <Tab value={`${i}`} key={i}>
+              {t}
+            </Tab>)}
+        </TabList>
+        <TabPanels>
+          {tabs.map((t, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <TabPanel key={t} value={`${i}`}>
+              <Box p={4}>
+                <p>{t} content</p>
+              </Box>
+            </TabPanel>)}
+        </TabPanels>
+      </Tabs>
+    </>;
+}
+```
+
+### Icon And Badge
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  const [selectedTab, setSelectedTab] = React.useState('0');
+  const tabs = [{
+    Icon: IconSystemPlussparkle,
+    text: localeText('component.tabs.all'),
+    badgeCount: 250
+  }, {
+    Icon: IconSystemCards,
+    text: localeText('component.tabs.cards'),
+    badgeCount: 158
+  }, {
+    Icon: IconSystemGift,
+    text: localeText('component.tabs.gifts'),
+    badgeCount: 52
+  }, {
+    Icon: IconSystemFlowers,
+    text: localeText('component.tabs.flowers-plants'),
+    badgeCount: 30
+  }];
+  return <>
+      <Text as="p">Selected tab: {tabs[selectedTab].text}</Text>
+      <Tabs defaultValue="0" onValueChange={e => setSelectedTab(e)}>
+        <TabList>
+          {tabs.map(({
+          Icon,
+          text,
+          badgeCount
+        }, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <Tab value={`${i}`} Icon={Icon} badgeCount={badgeCount} key={i}>
+              {text}
+            </Tab>)}
+        </TabList>
+        <TabPanels>
+          {tabs.map(({
+          text
+        }, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <TabPanel key={text} value={`${i}`}>
+              <Box p={4}>
+                <p>{text} content</p>
+              </Box>
+            </TabPanel>)}
+        </TabPanels>
+      </Tabs>
+    </>;
+}
+```
+
+### Icon Only
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  const [selectedTab, setSelectedTab] = React.useState('0');
+  const tabs = [{
+    Icon: IconSystemPlussparkle,
+    text: localeText('component.tabs.all')
+  }, {
+    Icon: IconSystemCards,
+    text: localeText('component.tabs.cards')
+  }, {
+    Icon: IconSystemGift,
+    text: localeText('component.tabs.gifts')
+  }, {
+    Icon: IconSystemFlowers,
+    text: localeText('component.tabs.flowers-plants')
+  }];
+  return <>
+      <Text as="p">Selected tab: {tabs[selectedTab].text}</Text>
+      <Tabs defaultValue="0" onValueChange={e => setSelectedTab(e)}>
+        <TabList>
+          {tabs.map(({
+          Icon,
+          text
+        }, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <Tab value={`${i}`} Icon={Icon} key={i}>
+              {text}
+            </Tab>)}
+        </TabList>
+        <TabPanels>
+          {tabs.map(({
+          text
+        }, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <TabPanel key={text} value={`${i}`}>
+              <Box p={4}>
+                <p>{text} content</p>
+              </Box>
+            </TabPanel>)}
+        </TabPanels>
+      </Tabs>
+    </>;
+}
+```
+
+### Uncontrolled
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  const [selectedTab, setSelectedTab] = React.useState('0');
+  const tabs = [localeText('component.tabs.cards'), localeText('component.tabs.gifts'), localeText('component.tabs.flowers-plants'), localeText('component.tabs.other-gifts'), localeText('component.pill.letterbox-friendly')];
+  return <>
+      <Text as="p">Selected tab: {tabs[selectedTab]}</Text>
+      <Tabs defaultValue="0" onValueChange={e => setSelectedTab(e)}>
+        <TabList>
+          {tabs.map((t, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <Tab value={`${i}`} key={i}>
+              {t}
+            </Tab>)}
+        </TabList>
+        <TabPanels>
+          {tabs.map((t, i) =>
+        // eslint-disable-next-line react/no-array-index-key
+        <TabPanel key={t} value={`${i}`}>
+              <Box p={4}>
+                <p>{t} content</p>
+              </Box>
+            </TabPanel>)}
+        </TabPanels>
+      </Tabs>
+    </>;
+}
+```

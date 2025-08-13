@@ -1,0 +1,51 @@
+# System/Text
+
+## Examples
+
+
+### All Variants
+
+```tsx
+() => <Flex flexDirection="column">
+    <Text typography="typeDisplay01" mb={8} id="first-paragraph" className="text-example">
+      typeDisplay01. Lorem ipsum
+    </Text>
+    <Text typography="typeDisplay02" mb={8} className="text-example">
+      typeDisplay02. Lorem ipsum
+    </Text>
+    <Text typography="typeDisplay03" mb={8} className="text-example">
+      typeDisplay03. Lorem ipsum
+    </Text>
+    <Text typography="typeDisplay04" mb={8} className="text-example">
+      typeDisplay04. Lorem ipsum
+    </Text>
+    <Text typography="typeDisplay05" mb={8} className="text-example">
+      typeDisplay05. Lorem ipsum
+    </Text>
+    <Text typography="typeDisplay06" mb={8} className="text-example">
+      typeDisplay06. Lorem ipsum
+    </Text>
+    <Text typography="typeBodyLead" mb={8} className="text-example">
+      typeBodyLead. Lorem ipsum
+    </Text>
+    <Text typography="typeBodyText" mb={8} className="text-example">
+      typeBodyText. Lorem ipsum
+    </Text>
+    <Text typography="typeBodyCaption" mb={8} className="text-example">
+      typeBodyCaption. Lorem ipsum
+    </Text>
+    <Text typography="typeBodyLabel" mb={8} className="text-example">
+      typeBodyLabel. Lorem ipsum
+    </Text>
+    <Text typography="typeButtonUnderlined" mb={8} className="text-example">
+      typeButtonUnderlined. Lorem ipsum
+    </Text>
+    <Text typography="typeButtonTextLink" mb={8} className="text-example">
+      typeButtonTextLink. Lorem ipsum
+    </Text>
+    <Text className="text-example">
+      {' '}
+      Default. The quick brown fox jumps over the lazy dog.
+    </Text>
+  </Flex>
+```

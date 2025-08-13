@@ -1,0 +1,44 @@
+# Releasing Code
+
+Within the Launchpad monorepo we are using [Changesets](https://github.com/changesets/changesets) to manage our package releases.
+
+Changesets is a tool that allows us to make changes to our codebase and then automatically generate a changelog and release a new version of the package.
+
+## Production Release
+
+1.  Commit your changes to a branch.
+2.  Run `yarn changeset` to generate a changeset following the prompts for (major, minor and patch releases, see [Semver](https://semver.org/)).
+3.  Commit and push the changeset file.
+4.  Create a pull request and merge it into the `master` branch once approved.
+
+Once the pull request is merged, a GitHub action will run and create a **Release Pull Request**.
+
+## Visual regression tests
+
+Visual regression tests are a great way to make sure that our code changes don't affect our components in unexpected ways. If you find that the visual regression tests fail on CI:
+
+1.  Check the logs for the failing tests and make sure the visual changes are expected.
+2.  If they are expected, you can replace the current hashes in `apps/docs/.storybook/test-runner.ts` with the actual hashes that are shown on the logs.
+
+## Release Pull Request
+
+Once code is merged into master, a Release Pull Request is made automatically. Multiple changes can be made to the release pull request before it is merged into the `master` branch.
+
+Once this branch is merged, a GitHub action will run to publish the packages to npm.
+
+**Note**: It is not possible to run or update the visual tests locally, so you will have to go through this process if you make visual changes to any of the Launchpad components.
+
+## Snapshot Release
+
+🚨 Please ensure that you don't use these snapshots as dependencies in production.
+
+If you want to test out a release of Launchpad without merging to `master` you can publish snapshot packages to the (private) NPM registry with the following steps:
+
+1.  Create changesets as normal, as described in [adding a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md).
+2.  When you are ready to release a snapshot make a dedicated branch prefixed with `snapshot/` e.g. `snapshot/LPD-123-test-changes`, with your changes.
+3.  When you push these changes the [`snapshot` workflow](https://github.com/Moonpig/launchpad/blob/master/.github/workflows/snapshots.yml) should create a new pull request named `changeset-release/snapshot/<...>` and the title "Snapshot".
+4.  Merge the `changeset-release/*` branch when you want to publish the snapshot to NPM. The package name will be in the format `<major>.<minor>.<path>-<unix_timestamp>` e.g. `1.2.3-20230519121530` (see the workflow output or NPM releases for versions).
+
+If there are any subsequent changes that need to be made, they can be cherry-picked, along with a changeset, from the feature branch to the `snapshot/` branch. When the snapshot branch is pushed another PR will be made, and merging this will draft a further Snapshot release with a new timestamp.
+
+For more information on snapshots take a look at the [Changesets documentation](https://github.com/changesets/changesets/blob/main/docs/snapshot-releases.md).

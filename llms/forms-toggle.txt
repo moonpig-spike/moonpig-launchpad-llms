@@ -1,0 +1,31 @@
+# Forms/Toggle
+
+## Examples
+
+
+### Default
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [checked, setChecked] = React.useState(false);
+    return <Toggle {...args} checked={checked} onChange={() => setChecked(!checked)} />;
+  }
+}
+```
+
+### Disabled
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    disabled: true
+  },
+  render: function Render(args) {
+    const [checked, setChecked] = React.useState(false);
+    return <Toggle {...args} checked={checked} onChange={() => setChecked(!checked)} />;
+  }
+}
+```

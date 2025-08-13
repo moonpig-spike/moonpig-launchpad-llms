@@ -1,0 +1,123 @@
+# Components/Alert
+
+## Examples
+
+
+### Closeable
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="success"
+  // eslint-disable-next-line no-alert
+  onClickClose={() => alert('You clicked to close')} {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.closeable.heading')}
+      </Heading>
+    </Alert>;
+}
+```
+
+### Custom Icon
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="success" icon={IconCardEcard} {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.custom-icon.heading')}
+      </Heading>
+    </Alert>;
+}
+```
+
+### Error
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="error" {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.error.heading')}
+      </Heading>
+      <span>{localeText('component.alert.error.text')}</span>
+    </Alert>;
+}
+```
+
+### Info
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="info" {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.info.heading')}
+      </Heading>
+    </Alert>;
+}
+```
+
+### Success
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="success" {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.success.heading')}
+      </Heading>
+      <span>{localeText('component.alert.success.text')}</span>
+    </Alert>;
+}
+```
+
+### Warning
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="warning" {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.warning.heading')}
+      </Heading>
+    </Alert>;
+}
+```
+
+### With One Call To Action
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="warning"
+  // eslint-disable-next-line no-alert
+  onClickClose={() => alert('You clicked to close')} actions={[{
+    title: localeText('component.alert.with-cta.cta1'),
+    onClick: () => alert('Button clicked')
+  }]} {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.with-cta.heading')}
+      </Heading>
+    </Alert>;
+}
+```
+
+### With Two Call To Actions
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Alert variant="warning" actions={[{
+    title: localeText('component.alert.with-cta.cta1'),
+    onClick: () => alert('Button clicked')
+  }, {
+    title: localeText('component.alert.with-cta.cta2'),
+    onClick: () => alert('Button clicked')
+  }]} {...args}>
+      <Heading level="h5" mb={0}>
+        {localeText('component.alert.with-cta.heading')}
+      </Heading>
+    </Alert>;
+}
+```

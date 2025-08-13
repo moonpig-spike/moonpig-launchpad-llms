@@ -1,0 +1,44 @@
+# Components/InfoStrip
+
+## Examples
+
+
+### Default
+
+```tsx
+() => <InfoStrip>
+    <Box px={5}>Order by 7pm for next day delivery</Box>
+  </InfoStrip>
+```
+
+### Left Aligned
+
+```tsx
+() => <InfoStrip leftAlignContent>
+    <Box px={5}>Order by 7pm for next day delivery</Box>
+  </InfoStrip>
+```
+
+### With Background Image
+
+```tsx
+() => <InfoStrip backgroundImageUrl={createImage(1200, 200)}>
+    <Box px={5}>Order by 7pm for next day delivery</Box>
+  </InfoStrip>
+```
+
+### With Custom Icon
+
+```tsx
+() => <InfoStrip iconImageUrl={createImage(96, 96)}>
+    <Box px={5}>Order by 7pm for next day delivery</Box>
+  </InfoStrip>
+```
+
+### With Icon
+
+```tsx
+() => <InfoStrip icon={<IllustrationTruckEnvelope />}>
+    <Box px={5}>Order by 7pm for next day delivery</Box>
+  </InfoStrip>
+```

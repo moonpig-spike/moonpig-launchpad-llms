@@ -1,0 +1,176 @@
+# Forms/Dropdown
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `label` | `string` | Yes |  | Label (used for <label>) |
+| `name` | `string` | Yes |  | Name attribute |
+| `value` | `string` | Yes |  | Value attribute |
+| `onChange` | `(e: ChangeEvent<HTMLSelectElement>) => void` | Yes |  | Handler for change value |
+| `options` | `{ value: string; label: string; }[]` | Yes |  | Dropdown options |
+| `placeholder` | `string` | No |  | Placeholder text |
+| `enablePlaceholder` | `boolean` | No | false | Enable placeholder option (if false the placeholder will be disabled - it won't be an option to select) |
+| `id` | `string` | No |  | ID for the input (uses name if not provided) |
+| `disabled` | `boolean` | No |  | Dropdown disabled |
+| `required` | `boolean` | No |  | Determines whether input value is required or optional |
+| `helperText` | `string` | No |  | Adds helper text |
+| `descriptorText` | `string` | No |  | Adds descriptor Text |
+| `error` | `boolean` | No |  | Set to true if the form contains errors |
+| `testId` | `string` | No | lp-forms-dropdown | Data test id |
+| `height` | `any` | No |  |  |
+| `width` | `any` | No |  |  |
+| `maxWidth` | `any` | No |  |  |
+| `minWidth` | `any` | No |  |  |
+| `maxHeight` | `any` | No |  |  |
+| `minHeight` | `any` | No |  |  |
+| `sizeWidth` | `any` | No |  |  |
+| `sizeHeight` | `any` | No |  |  |
+| `boxSizing` | `any` | No |  |  |
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+
+
+## Examples
+
+
+### Default
+
+```tsx
+() => {
+  const [selected, setSelected] = React.useState('');
+  const t = useLocaleText();
+  return <Dropdown label={t('forms.dropdown.label')} name="dropdown-1" value={selected} onChange={e => setSelected(e.target.value)} placeholder={t('forms.dropdown.placeholder')} options={[{
+    value: 'option-1',
+    label: `${t('forms.dropdown.option')} 1`
+  }, {
+    value: 'option-2',
+    label: `${t('forms.dropdown.option')} 2`
+  }, {
+    value: 'option-3',
+    label: `${t('forms.dropdown.option')} 3`
+  }]} />;
+}
+```
+
+### Disabled
+
+```tsx
+() => {
+  const [selected, setSelected] = React.useState('');
+  const t = useLocaleText();
+  return <Dropdown label={t('forms.dropdown.label')} name="dropdown-3" value={selected} onChange={e => setSelected(e.target.value)} placeholder={t('forms.dropdown.placeholder')} options={[{
+    value: 'option-1',
+    label: `${t('forms.dropdown.option')} 1`
+  }, {
+    value: 'option-2',
+    label: `${t('forms.dropdown.option')} 2`
+  }, {
+    value: 'option-3',
+    label: `${t('forms.dropdown.option')} 3`
+  }]} disabled />;
+}
+```
+
+### Error
+
+```tsx
+() => {
+  const [selected, setSelected] = React.useState('');
+  const t = useLocaleText();
+  return <Dropdown label={t('forms.dropdown.label')} name="dropdown-2" value={selected} onChange={e => setSelected(e.target.value)} placeholder={t('forms.dropdown.placeholder')} options={[{
+    value: 'option-1',
+    label: `${t('forms.dropdown.option')} 1`
+  }, {
+    value: 'option-2',
+    label: `${t('forms.dropdown.option')} 2`
+  }, {
+    value: 'option-3',
+    label: `${t('forms.dropdown.option')} 3`
+  }]} helperText={t('forms.dropdown.helper-text')} error />;
+}
+```
+
+### Placeholder Enabled
+
+```tsx
+() => {
+  const [selected, setSelected] = React.useState('');
+  const t = useLocaleText();
+  return <Dropdown label={t('forms.dropdown.label')} name="dropdown-6" value={selected} onChange={e => setSelected(e.target.value)} placeholder={t('forms.dropdown.placeholder')} enablePlaceholder options={[{
+    value: 'option-1',
+    label: `${t('forms.dropdown.option')} 1`
+  }, {
+    value: 'option-2',
+    label: `${t('forms.dropdown.option')} 2`
+  }, {
+    value: 'option-3',
+    label: `${t('forms.dropdown.option')} 3`
+  }]} />;
+}
+```
+
+### Required
+
+```tsx
+() => {
+  const [selected, setSelected] = React.useState('');
+  const t = useLocaleText();
+  return <Dropdown label={t('forms.dropdown.label')} name="dropdown-4" value={selected} onChange={e => setSelected(e.target.value)} placeholder={t('forms.dropdown.placeholder')} options={[{
+    value: 'option-1',
+    label: `${t('forms.dropdown.option')} 1`
+  }, {
+    value: 'option-2',
+    label: `${t('forms.dropdown.option')} 2`
+  }, {
+    value: 'option-3',
+    label: `${t('forms.dropdown.option')} 3`
+  }]} required />;
+}
+```
+
+### With Descriptor Text
+
+```tsx
+() => {
+  const [selected, setSelected] = React.useState('');
+  const t = useLocaleText();
+  return <Dropdown label={t('forms.dropdown.label')} name="dropdown-5" value={selected} onChange={e => setSelected(e.target.value)} placeholder={t('forms.dropdown.placeholder')} options={[{
+    value: 'option-1',
+    label: `${t('forms.dropdown.option')} 1`
+  }, {
+    value: 'option-2',
+    label: `${t('forms.dropdown.option')} 2`
+  }, {
+    value: 'option-3',
+    label: `${t('forms.dropdown.option')} 3`
+  }]} descriptorText={t('forms.for.those.that.like.squares')} />;
+}
+```

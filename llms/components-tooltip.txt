@@ -1,0 +1,162 @@
+# Components/Tooltip
+
+## Examples
+
+
+### Bottom End Aligned
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    content: 'Bottom & end',
+    side: 'bottom',
+    align: 'end'
+  },
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex justifyContent="center" alignItems="flex-start" width="300px" height="100px">
+        <Tooltip {...args}>
+          <IconButton label="Hover over me" icon={IconInformation} />
+        </Tooltip>
+      </Flex>
+    </Tooltip.Provider>
+}
+```
+
+### Default Open
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    defaultOpen: true
+  },
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex justifyContent="center" alignItems="flex-end" width="300px" height="100px">
+        <Tooltip {...args}>
+          <IconButton label="Hover over me" icon={IconInformation} />
+        </Tooltip>
+      </Flex>
+    </Tooltip.Provider>
+}
+```
+
+### High Emphasis
+
+```tsx
+{
+  args: defaultArgs,
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex justifyContent="center" alignItems="flex-end" width="300px" height="100px">
+        <Tooltip {...args}>
+          <IconButton label="Hover over me" icon={IconInformation} />
+        </Tooltip>
+      </Flex>
+    </Tooltip.Provider>
+}
+```
+
+### Left Aligned
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    content: 'Left',
+    side: 'left',
+    align: undefined
+  },
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex justifyContent="center" alignItems="center" width="300px" height="50px">
+        <Tooltip {...args}>
+          <IconButton label="Hover over me" icon={IconInformation} />
+        </Tooltip>
+      </Flex>
+    </Tooltip.Provider>
+}
+```
+
+### Low Emphasis
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    content: 'This is also a tooltip',
+    variant: 'low-emphasis'
+  },
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex justifyContent="center" alignItems="flex-end" width="300px" height="100px">
+        <Tooltip {...args}>
+          <IconButton label="Hover over me" icon={IconInformation} />
+        </Tooltip>
+      </Flex>
+    </Tooltip.Provider>
+}
+```
+
+### Right Aligned
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    content: 'Right',
+    side: 'right',
+    align: undefined
+  },
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex justifyContent="center" alignItems="center" width="300px" height="50px">
+        <Tooltip {...args}>
+          <IconButton label="Hover over me" icon={IconInformation} />
+        </Tooltip>
+      </Flex>
+    </Tooltip.Provider>
+}
+```
+
+### Top Start Aligned
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    content: 'Top & start',
+    side: 'top',
+    align: 'start'
+  },
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex justifyContent="center" alignItems="flex-end" width="300px" height="100px">
+        <Tooltip {...args}>
+          <IconButton label="Hover over me" icon={IconInformation} />
+        </Tooltip>
+      </Flex>
+    </Tooltip.Provider>
+}
+```
+
+### With Delay
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    delayDuration: 1000,
+    content: 'I showed up eventually!'
+  },
+  render: args => <Tooltip.Provider delayDuration={args.delayDuration}>
+      <Flex mx="75px">
+        <Flex justifyContent="center" alignItems="flex-end" width="50px" height="100px">
+          <Tooltip {...args}>
+            <IconButton label="Hover over me" icon={IconInformation} />
+          </Tooltip>
+        </Flex>
+        <Flex justifyContent="center" alignItems="flex-end" width="50px" height="100px">
+          <Tooltip content="Me too!" variant="low-emphasis">
+            <IconButton label="Hover over me" icon={IconInformation} />
+          </Tooltip>
+        </Flex>
+      </Flex>
+    </Tooltip.Provider>
+}
+```

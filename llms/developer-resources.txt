@@ -1,0 +1,30 @@
+# Resources
+
+This section provides guides and links to popular blog posts on preferred coding styles and best practices for frontend development at Moonpig.
+
+It is intended to be a living document, so please feel free to contribute and help us define frontend best practices.
+
+## Internal Resources
+
+-   [Styling](?path=/docs/developer-resources-styling--docs)
+-   [React](?path=/docs/developer-resources-react--docs)
+-   [TypeScript](?path=/docs/developer-resources-typescript--docs)
+-   [Testing](?path=/docs/developer-resources-testing--docs)
+
+## Online Resources
+
+### Blogs
+
+-   [Kent C Dodds](https://kentcdodds.com)
+-   [Josh Comeau](https://www.joshwcomeau.com/tutorials/)
+-   [Harry Roberts](https://csswizardry.com/)
+-   [Web Dev](https://web.dev/)
+-   [Smashing Magazine](https://www.smashingmagazine.com/)
+-   [CSS Tricks](https://css-tricks.com/)
+
+### Courses
+
+-   [Total Typescript](https://www.totaltypescript.com/)
+-   [CSS For JavaScript Developers](https://css-for-js.dev/)
+-   [Epic React](https://epicreact.dev/)
+-   [Testing JavaScript](https://testingjavascript.com/)

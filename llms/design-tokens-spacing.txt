@@ -1,0 +1,118 @@
+# Spacing
+
+Launchpad uses a scaled system to determine the sizing of margins, paddings, grid gutters etc.
+
+-   0
+    
+    0px
+    
+-   3
+    
+    4px
+    
+-   4
+    
+    8px
+    
+-   5
+    
+    12px
+    
+-   6
+    
+    16px
+    
+-   7
+    
+    20px
+    
+-   8
+    
+    24px
+    
+-   9
+    
+    28px
+    
+-   10
+    
+    32px
+    
+-   11
+    
+    40px
+    
+-   12
+    
+    48px
+    
+-   13
+    
+    64px
+    
+-   14
+    
+    80px
+    
+-   15
+    
+    96px
+    
+-   16
+    
+    160px
+    
+
+We chose a base-8 scale because eight is a highly composable number (it can be divided and multiplied many times and result in whole numbers). This ensures the spacing aligns elements to the baseline grid, maintaining vertical rhythm.
+
+## How to Use
+
+We have provided ways for you to use the Launchpad spacing scale within your components.
+
+### Theme Utility
+
+The simplest way to use the spacing scale is to use the utility method we provide.
+
+```tsx
+import { styled } from '@moonpig/launchpad-utils'
+import { spacingPx, spacing } from '@moonpig/launchpad-theme'
+const ExampleComponent = styled.div`
+  padding: ${spacingPx(6)};
+  margin: ${spacing(6)}px;
+`
+```
+
+### Systems Package
+
+If you are building a reusable component and want consumers of the component to set their spacing values that are consistent with the design system, you can make use of the @moonpig/launchpad-system package. See [Material UI](https://material-ui.com/system/spacing) for the supported prop syntax.
+
+```tsx
+import { styled } from '@moonpig/launchpad-utils'
+import { spacing } from '@moonpig/launchpad-system'
+const CustomComponent = styled.div`
+  ${spacing}
+`
+export const ExampleComponent: FC = () => {
+  return <CustomComponent padding={6}>My Custom Component</CustomComponent>
+}
+```
+
+### Launchpad Components
+
+Some components within Launchpad also use the spacing scale properties that you can set within the React runtime. e.g gap on `Grid` and the `Box` component.
+
+```tsx
+import { Box, Grid } from '@moonpig/launchpad-components'
+export const ExampleComponent: FC = () => {
+  return (
+    <>
+      <Grid gap={6}>
+        <Box padding={6} width={1 / 2}>
+          My Custom Component        </Box>
+        <Box padding={6} width={1 / 2}>
+          My Custom Component        </Box>
+      </Grid>
+    </>
+  )
+}
+```

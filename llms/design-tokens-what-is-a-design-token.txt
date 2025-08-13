@@ -1,0 +1,21 @@
+# What is a Design Token?
+
+A design token is a platform-agnostic entity used to store visual attributes such as font-sizes, radiuses, spacing sizes and colours.
+
+In order to ensure consistency and unity across all product experiences, tokens replace hard-coded values and variables.
+
+## How we use them at Moonpig Group
+
+At Moonpig Group, our tokens are stored in a centralised repository called [launchpad-design-tokens](https://github.com/Moonpig/launchpad-design-tokens) owned by the Launchpad Enablement team.
+
+This repository makes use of a tool called [Style Dictionary](https://amzn.github.io/style-dictionary/#/).
+
+> A Style Dictionary is a system that allows you to define styles once, in a way for any platform or language to consume. A single place to create and edit your styles, and a single command exports these rules to all the places you need them - iOS, Android, CSS, JS, HTML, sketch files, style documentation, etc.
+
+To enable our designers to work faster and more efficiently, we also make use of a Figma plugin called [Tokens Studio](https://tokens.studio/). This Figma Plugin allows us to keep our code in sync with Figma.
+
+## Benefits of using Design Tokens
+
+1.  **Single source of truth** defined in Figma for all visual attributes.
+2.  **Quickly Iterate**, designers can push out changes to theming or create new themes within hours instead of days.
+3.  **Common language** that is consistent across all platforms (Figma, Web, iOS and Android). A designer, web engineer and app engineer can be in the same room and have a conversation without having to translate into specific platform naming conventions.

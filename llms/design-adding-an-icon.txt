@@ -1,0 +1,84 @@
+# Adding Icons as a Designer
+
+You do not need to have an icon fully designed and ready to go. A rough idea is enough.
+
+## Executive summary
+
+In-line with the [Contribution Framework](?path=/docs/design-contributing--docs), adding an icon is composed of three phases:
+
+1.  **Triage**: determine if it should be in Launchpad, or a Snowflake.
+2.  **Contribute**: how to add the icon to the system. Broken down into two parts:
+    -   Add to Design: the bulk of your work as a designer.
+    -   Add to Code: how to ensure it's available for engineers to build with.
+3.  **Distribute**: also composed of two parts:
+    -   Publish: changes are published for use by the team.
+    -   Announce: for visibility to the wider team.
+
+## 🔍 Triage
+
+> **Tip**: It's helpful, but not necessary, to discuss icon options for your designs with your team and engineers first.
+
+In most cases, you'll want to start from our copy of the [Untitled UI Icons 1.6](https://www.figma.com/file/riihmSWXAXxkvF7hC5Um1m/%E2%9D%96-Untitled-UI-Icons-%E2%80%93-PRO-\(v1.6\)?type=design&t=D5hmXdSqOeYn0GNw-6). Your options are below, in order of preference:
+
+1.  **Adding directly from Untitled UI**: simply send a message in #cards-launchpad to inform the team, then proceed to .
+2.  **Making a collage, from Untitled UI**: simply send a message in #cards-launchpad to inform the team, then proceed to  while following our [icon creation guide](https://www.figma.com/file/deO4E1LFbuRQXUvdW2NckZ/Icon-Creation-Toolkit?type=design&t=gMwxvpIz30l77lB9-6).
+3.  **Making a completely custom icon**: as a last resort, when necessary, we can make something more custom. Follow the [icon creation guide](https://www.figma.com/file/deO4E1LFbuRQXUvdW2NckZ/Icon-Creation-Toolkit?type=design&t=gMwxvpIz30l77lB9-6), and seek support from #cards-launchpad and our resident icon design expert.
+
+For the message, you can use this template:
+
+> Hey @launchpad-help! 👋 we're looking to **directly add `icon-name` to Launchpad**. I'll thread a message here with a link to the branch when it's ready 🎉.
+
+## 🌱 Contribute
+
+### Adding to Design
+
+> By the end, we'll submit a change request with your new icon to all 3 theme files.
+
+Before starting, ensure you have an Editor role in Figma, and read permissions on the Launchpad project.
+
+> The component configuration window, for adding keywords to your icon in Figma.
+
+1.  Make a branch off the **Moonpig theme file**.
+    -   Prefix it with your name, and a short description.
+    -   e.g. `Chuck add share-02 icon`
+    -   **💡 Tip:** _If you're unsure how, you can read Figma's official [guide to branching](https://www.figma.com/best-practices/branching-in-figma/) or their blog article [Branching in Figma](https://help.figma.com/hc/en-us/articles/360063144053-Guide-to-branching)._
+2.  [Create a Main Component](https://help.figma.com/hc/en-us/articles/360038663154) of your icon, and add it to the **Icon cheatsheet** frame on the **Iconography 👀** page. Checklist:
+    -   Ensure it's a vector, and not an image like JPG.
+    -   Ensure it's 1 layer, where possible. Flatten multiple vector layers with shortcut `Cmd + e`.
+    -   Ensure that layer is named `Icon`. Quickly rename with shortcut `Cmd + r`.
+    -   Turn it into a component, with the shortcut `Cmd + Option + k`
+    -   Agree a reasonable name, always prefixed with Icon.System. e.g. `Icon.System.Point`
+    -   Set the colour to `colorInteractionIcon`.
+3.  Add keywords to your new **main component**.
+    -   Select Component Configuration in the panel on the right.
+    -   Edit the instance description, and add some keywords.
+    -   Hint: ask ChatGPT. Here's a prompt:
+        
+        > _Can you give me up to maximum 8 keywords to describe a finger pointing icon, to help finding it in a Figma library? Provide them lowercase and comma separated please._
+        
+4.  Add the doc counterpart to the **System icons** Frame to the left.
+    -   Duplicate any row in the main list.
+    -   Configure the name and icon to show your new icon, using the properties panel.
+    -   Toggle on the `New` property.
+5.  Finally, submit your change for review.
+    -   From file name dropdown, select **Review and merge changes...**
+    -   Check you're happy with the changes.
+    -   Add the current Design System Designer as a reviewer.
+    -   Click "Request merge" in the bottom right. That's it! 🎉
+    -   Optional: send a link to the branch in the thread you posted in #cards-launchpad. It'll be picked up faster if you do 😉.
+6.  Optional: For bonus points, repeat the process for the Greetz theme and the Mission Control theme libraries.
+
+From here, it'll either be merged in as-is, or we may request some changes before being able to accept it.
+
+Afterward, you can proceed to .
+
+### Adding to Code
+
+There's two methods to get it into code, depending on urgency:
+
+1.  **Via your team** (_recommended_): Ask your engineers to add it to Launchpad, using the [adding assets](?path=/docs/developer-contributing-adding-assets--docs) guide.
+2.  **Via Launchpad team**: Upon request, we'll add it to our backlog and pick it up as part of our BAU ticket allocation in 1-2 weeks.
+
+## 🚀 Distribute
+
+Changes will be published and announced in line with the [general contribution framework](?path=/docs/design-contributing--docs).

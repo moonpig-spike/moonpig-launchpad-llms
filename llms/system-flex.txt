@@ -1,0 +1,109 @@
+# System/Flex
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `border` | `any` | No |  |  |
+| `borderTop` | `any` | No |  |  |
+| `borderRight` | `any` | No |  |  |
+| `borderBottom` | `any` | No |  |  |
+| `borderLeft` | `any` | No |  |  |
+| `borderColor` | `any` | No |  |  |
+| `borderRadius` | `any` | No |  |  |
+| `display` | `any` | No |  |  |
+| `displayPrint` | `any` | No |  |  |
+| `overflow` | `any` | No |  |  |
+| `textOverflow` | `any` | No |  |  |
+| `visibility` | `any` | No |  |  |
+| `whiteSpace` | `any` | No |  |  |
+| `bgcolor` | `any` | No |  |  |
+| `left` | `any` | No |  |  |
+| `zIndex` | `any` | No |  |  |
+| `position` | `any` | No |  |  |
+| `top` | `any` | No |  |  |
+| `right` | `any` | No |  |  |
+| `bottom` | `any` | No |  |  |
+| `boxShadow` | `any` | No |  |  |
+| `height` | `any` | No |  |  |
+| `width` | `any` | No |  |  |
+| `maxWidth` | `any` | No |  |  |
+| `minWidth` | `any` | No |  |  |
+| `maxHeight` | `any` | No |  |  |
+| `minHeight` | `any` | No |  |  |
+| `sizeWidth` | `any` | No |  |  |
+| `sizeHeight` | `any` | No |  |  |
+| `boxSizing` | `any` | No |  |  |
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+| `fontFamily` | `any` | No |  |  |
+| `fontSize` | `any` | No |  |  |
+| `fontStyle` | `any` | No |  |  |
+| `fontWeight` | `any` | No |  |  |
+| `letterSpacing` | `any` | No |  |  |
+| `lineHeight` | `any` | No |  |  |
+| `textAlign` | `any` | No |  |  |
+| `typography` | `any` | No |  |  |
+| `flexBasis` | `LaunchpadFlexboxPropsFor<"flexBasis">` | No |  |  |
+| `flexDirection` | `LaunchpadFlexboxPropsFor<"flexDirection">` | No |  |  |
+| `flexWrap` | `LaunchpadFlexboxPropsFor<"flexWrap">` | No |  |  |
+| `justifyContent` | `LaunchpadFlexboxPropsFor<"justifyContent">` | No |  |  |
+| `alignItems` | `LaunchpadFlexboxPropsFor<"alignItems">` | No |  |  |
+| `alignContent` | `LaunchpadFlexboxPropsFor<"alignContent">` | No |  |  |
+| `order` | `LaunchpadFlexboxPropsFor<"order">` | No |  |  |
+| `flex` | `LaunchpadFlexboxPropsFor<"flex">` | No |  |  |
+| `flexGrow` | `LaunchpadFlexboxPropsFor<"flexGrow">` | No |  |  |
+| `flexShrink` | `LaunchpadFlexboxPropsFor<"flexShrink">` | No |  |  |
+| `alignSelf` | `LaunchpadFlexboxPropsFor<"alignSelf">` | No |  |  |
+| `justifyItems` | `LaunchpadFlexboxPropsFor<"justifyItems">` | No |  |  |
+| `justifySelf` | `LaunchpadFlexboxPropsFor<"justifySelf">` | No |  |  |
+| `gap` | `LaunchpadFlexboxPropsFor<"gap">` | No |  |  |
+| `as` | `ComponentType<any> | keyof IntrinsicElements` | No |  |  |
+| `ref` | `((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null` | No |  |  |
+
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => <Flex {...args} p={5} flexDirection="row-reverse">
+    <Box bgcolor="#ccffcc" p={5}>
+      One
+    </Box>
+    <Box bgcolor="#ffcccc" p={5}>
+      Two
+    </Box>
+    <Box bgcolor="#ccccff" p={5}>
+      Three
+    </Box>
+  </Flex>
+```

@@ -1,0 +1,68 @@
+# App Design patterns
+
+A non-exhaustive list of common design choices, practices, and patterns we use to design for our native Android and iOS apps.
+
+> Designers, Engineers, and Product Managers can reference this page anytime when there isn't alignment on decisions. These can, and will, change over time.
+
+#### Useful reading:
+
+-   [Material Design guidelines](https://m3.material.io)
+-   Official guidelines on [Designing for Android, mobile](https://developer.android.com/design/ui/mobile).
+-   Official guidelines on [Designing for iOS, mobile](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios).
+
+#### Useful Slack channels are:
+
+-   [#cards-product-design-app-teams](https://moonpig-group.slack.com/archives/C065F80LATD) to discuss these practices and ways of working.
+-   [#cards-launchpad](https://moonpig-group.slack.com/archives/C015ELB61EG) for general Launchpad.
+-   [#cards-app-help](https://moonpig-group.slack.com/archives/CSQFKLPPE) for general Apps.
+
+> 💡 All questions, corrections, and suggestions are welcome. Treat this page as a living, breathing document.  
+> See also: our [Contribution Framework](./?path=/docs/design-contributing--docs)
+
+## Cheatsheet
+
+The App teams have put together a cheatsheet on a Miro board of common elements and patterns that are worth reviewing.
+
+[View the cheatsheet in Miro](https://miro.com/app/board/uXjVKdpPb04=/).
+
+## Patterns
+
+-   
+-   
+-   
+
+## Messaging
+
+> Android defaults Snackbars to the bottom so as to match expected system behaviour, whereas on iOS we situate them at the top to match Web more closely.
+
+In general, this is how Web and App differ:
+
+-   **Web** relies on on-screen elements like the [Alert component](?path=/docs/components-alert--docs) or [Modals](./?path=/?path=/docs/components-modal--docs) used as a dialogue to notify the user of changes, and optionally take user input.
+-   **App** uses the Android native [Snackbar](https://m3.material.io/components/snackbar/overview), and iOS mimics the Snackbar pattern using our [Alert component](?path=/docs/components-alert--docs).
+
+> Apps additionally offer Push Notifications when the App is in the background, whereas Web relies on email for notifications.
+
+This is how these elements are typically used across both:
+
+-   **[Alert component](?path=/docs/components-alert--docs)**—we use this in identical ways across Web and App for success messages or error messages after asynchronous user actions.
+-   **Push notifications**—promotions and reminders are pushed to users on the App using these. Web browsers have a [Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API/Using_the_Notifications_API), which isn't used currently.
+
+## Modals
+
+> A delete confirmation popup. Native iOS alert version on the left, and a web modal on the right.
+
+Web uses modals as a versatile pattern. App has a variety of options you should use instead.
+
+-   [Sheet](https://developer.apple.com/design/human-interface-guidelines/sheets) (iOS) or [Bottom Sheet](https://m3.material.io/components/bottom-sheets/overview) (Android)—use these instead of the [Modal component](./?path=/?path=/docs/components-modal--docs) for things like Product Display Pages, or adding a Reminder.
+-   [Alert](https://developer.apple.com/design/human-interface-guidelines/alerts) (iOS) or [Dialogue](https://m3.material.io/components/dialogs/overview) (Android)—to interrupt a user and get their input before continuing, consider these instead of using our [Modal with short text and buttons](./?path=/?path=/docs/components-modal--docs#modal-with-short-text-and-buttons).
+
+## Sheets
+
+> Text formatting controls. iOS provides them in a Sheet, whereas desktop uses a Popover from the toolbar.
+
+Sheets and Action sheets are mobile and App-centric alternatives to a variety of desktop UI and interaction patterns. These serve to **reduce cognitive load** for the user, prioritising lower information density and tightly scoped actions and steps for tasks.
+
+Non-exhaustive list of components and interactions this replaces:
+
+-   —n.b. a sheet can be extended up to reveal more space. Remember ot leave a gap at the top, else a user will perceive it as a new page.
+-   **[🎉 Popover](./?path=/docs/components-popover--docs)**—use with caution on mobile, and avoid on Apps.

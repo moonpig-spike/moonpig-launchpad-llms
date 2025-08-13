@@ -1,0 +1,37 @@
+# Components/Divider
+
+## Examples
+
+
+### Decorative
+
+```tsx
+() => <>
+    <p>Content seperated by the Divider component.</p>
+    <Divider decorative data-testid="lp-decorative-divider" />
+    <p>Used to visually seperate sections of content</p>
+  </>
+```
+
+### Default
+
+```tsx
+() => <>
+    <p>Content seperated by the Divider component.</p>
+    <Divider data-testid="lp-divider" />
+    <p>
+      Used to separate and distingush sections of content or groups of
+      menuitems.
+    </p>
+  </>
+```
+
+### No Margin
+
+```tsx
+() => <VerticalStack spacing={4}>
+    <p>Content seperated by the Divider component.</p>
+    <Divider withMargin={false} data-testid="lp-no-margin-divider" />
+    <p>Used to visually seperate sections of content</p>
+  </VerticalStack>
+```

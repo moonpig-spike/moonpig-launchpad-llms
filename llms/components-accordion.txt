@@ -1,0 +1,106 @@
+# Components/Accordion
+
+## Examples
+
+
+### Collapsible
+
+```tsx
+() => <Accordion type="single" collapsible defaultValue="">
+    <AccordionContent heading={<AccordionHeading>Product Details</AccordionHeading>} value="option-1">
+      <MockContent id="option-1-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading>Delivery Details</AccordionHeading>} value="option-2">
+      <MockContent id="option-2-mock-content" />
+    </AccordionContent>
+  </Accordion>
+```
+
+### Custom Headings
+
+```tsx
+() => <Accordion type="single" defaultValue="option-2" bgcolor="colorBackground03">
+    <AccordionContent heading={<AccordionHeading level="h2">
+          <Text as="div" typography="typeBodyLead" textAlign="left">
+            Custom Heading
+          </Text>
+          <Text as="div" typography="typeBodyText" textAlign="left" color="colorBlack70">
+            With Subheading
+          </Text>
+        </AccordionHeading>} value="option-1">
+      <MockContent id="option-1-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading level="h2">
+          <Flex gap={6} alignItems="center">
+            <IconSystemStar width="1.2rem" height="1.2rem" />
+            <span>Custom heading with Icon</span>
+          </Flex>
+        </AccordionHeading>} value="option-2">
+      <MockContent id="option-2-mock-content" />
+    </AccordionContent>
+  </Accordion>
+```
+
+### Default
+
+```tsx
+() => <Accordion type="single" defaultValue="option-1">
+    <AccordionContent heading={<AccordionHeading>Product Details</AccordionHeading>} value="option-1">
+      <MockContent id="option-1-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading>Delivery Details</AccordionHeading>} value="option-2">
+      <MockContent id="option-2-mock-content" />
+    </AccordionContent>
+  </Accordion>
+```
+
+### Disabled
+
+```tsx
+() => <Accordion type="single" defaultValue="option-1">
+    <AccordionContent heading={<AccordionHeading>Product Details</AccordionHeading>} value="option-1">
+      <MockContent id="option-1-mock-content" />
+    </AccordionContent>
+    <AccordionContent disabled heading={<AccordionHeading>Delivery Details</AccordionHeading>} value="option-2">
+      <MockContent id="option-2-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading>Payment Details</AccordionHeading>} value="option-3">
+      <MockContent id="option-3-mock-content" />
+    </AccordionContent>
+  </Accordion>
+```
+
+### Multiple Items
+
+```tsx
+() => <Accordion type="multiple" defaultValue={['option-1', 'option-2']}>
+    <AccordionContent heading={<AccordionHeading>Product Details</AccordionHeading>} value="option-1">
+      <MockContent id="option-1-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading>Delivery Details</AccordionHeading>} value="option-2">
+      <MockContent id="option-2-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading>Payment Details</AccordionHeading>} value="option-3">
+      <MockContent id="option-3-mock-content" />
+    </AccordionContent>
+  </Accordion>
+```
+
+### Tracking
+
+```tsx
+() => <Accordion type="single" defaultValue="option-1" onValueChange={evt => {
+  // eslint-disable-next-line no-console
+  console.log(evt);
+}}>
+    <AccordionContent heading={<AccordionHeading>Product Details</AccordionHeading>} value="option-1">
+      <MockContent id="option-1-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading>Delivery Details</AccordionHeading>} value="option-2">
+      <MockContent id="option-2-mock-content" />
+    </AccordionContent>
+    <AccordionContent heading={<AccordionHeading>Payment Details</AccordionHeading>} value="option-3">
+      <MockContent id="option-3-mock-content" />
+    </AccordionContent>
+  </Accordion>
+```

@@ -1,0 +1,14 @@
+# Components/HeartToggle
+
+## Examples
+
+
+### Default
+
+```tsx
+() => {
+  const [isToggled, setIsToggled] = React.useState(false);
+  const t = useLocaleText();
+  return <HeartToggle isToggled={isToggled} onToggle={() => setIsToggled(!isToggled)} ariaLabel={isToggled ? t('component.heart-toggle.label.active') : t('component.heart-toggle.label.inactive')} />;
+}
+```

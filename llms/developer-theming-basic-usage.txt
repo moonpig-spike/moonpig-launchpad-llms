@@ -1,0 +1,145 @@
+# Theming
+
+Launchpad provides Moonpig Group [brand specific colour palettes](?path=/docs/design-tokens-colour--docs) in the form of variables following a semantic naming convention. This enables us to theme products and services based on our brands and user colour-mode preferences whilst maintaining accessibility.
+
+The following brands are supported:
+
+-   Moonpig.
+-   Greetz.
+
+We also provide an additional theme used for internal tooling called **Mission Control**.
+
+## Install
+
+To install a theme within your project, run the following command within your terminal:
+
+```bash
+yarn add @moonpig/launchpad-theme-moonpig # or
+yarn add @moonpig/launchpad-theme-greetz # or
+yarn add @moonpig/launchpad-theme-mission-control
+```
+
+Launchpad is built using [Styled Components](https://styled-components.com/) so we require an additional package to render a [ThemeProvider](https://styled-components.com/docs/api#themeprovider). A `ThemeProvider` injects the theme into all styled-components anywhere beneath it in the component tree, via the context API.
+
+```bash
+yarn add @moonpig/launchpad-utils
+```
+
+## Basic Usage
+
+Render the `ThemeProvider` at the root of your application so that any component beneath it in the component tree has access to the theme.
+
+```tsx
+import { ThemeProvider } from '@moonpig/launchpad-utils'
+import { theme } from '@moonpig/launchpad-theme-moonpig'
+// import { theme } from '@moonpig/launchpad-theme-greetz'
+// import { theme } from '@moonpig/launchpad-theme-mission-control'
+export const RootComponent: FC = ({ children }) => {
+  return <ThemeProvider theme={theme}>{children}</ThemeProvider>
+}
+```
+
+All Launchpad components inherit the theme from the `ThemeProvider` automatically.
+
+```tsx
+import { ThemeProvider } from '@moonpig/launchpad-utils'
+import { theme } from '@moonpig/launchpad-theme-moonpig'
+import { PrimaryButton } from '@moonpig/launchpad-components'
+export const RootComponent: FC = ({ children }) => {
+  return (
+    <ThemeProvider theme={theme}>
+      <PrimaryButton>My Themed Button</PrimaryButton>
+    </ThemeProvider>
+  )
+}
+```
+
+## Using the Theme in Your Components
+
+When creating custom components, we have provided ways for you to consume the theme within your code.
+
+### Theme Utilities
+
+The simplest way to consume a Launchpad theme is to use the utility methods we provide.
+
+```tsx
+import { styled } from '@moonpig/launchpad-utils'
+import { colorValue, spacingPx } from '@moonpig/launchpad-theme'
+const ExampleComponent = styled.div`
+  display: inline-block;  background-color: ${colorValue('colorBackground02')};
+  color: ${colorValue('colorTextBody')};
+  padding: ${spacingPx(6)};
+`
+```
+
+### Accessing the Theme
+
+To access the theme object from within a React component, use the `useTheme` hook.
+
+```tsx
+import { useTheme } from '@moonpig/launchpad-utils'
+const ExampleComponent = () => {
+  const theme = useTheme()
+  return (
+    ...
+  )
+}
+```
+
+The theme object has the following structure.
+
+```tsx
+type Theme = {
+  baseFontSize: number
+  spacing: number[]
+  breakpoints: {}
+  radii: {}
+  siteWidth: number
+  richTextWidth: number
+  shadows: {}
+  colors: {}
+  palette: {}
+  typography: {}
+}
+```
+
+### Systems Package
+
+If you are building a reusable component and want consumers of the component to provide their own theming values that are consistent with the design system, you can make use of the `@moonpig/launchpad-system` package.
+
+```tsx
+import { styled } from '@moonpig/launchpad-utils'
+import { spacing, palette, system } from '@moonpig/launchpad-system'
+const CustomComponent = styled.div`
+  display: inline-block;  ${palette}
+  ${spacing}
+  /* Shorthand for all system methods exported from @moonpig/launchpad-system */  ${system({ typography: 'typeBodyText' })}
+`
+export const ExampleComponent: FC = () => {
+  return (
+    <CustomComponent
+      bgcolor="colorBackground02"
+      color="colorTextBody"
+      padding={6}
+    >
+      My Custom Component    </CustomComponent>
+  )
+}
+```
+
+Some components within Launchpad make use of the system package already allowing you to set certain properties of a component within the React runtime.
+
+```tsx
+import { Box } from '@moonpig/launchpad-components'
+export const ExampleComponent: FC = () => {
+  return (
+    <Box
+      bgcolor="colorBackground02"
+      color="colorTextBody"
+      padding={6}
+      display="inline-block"
+    >
+      My Custom Component    </Box>
+  )
+}
+```

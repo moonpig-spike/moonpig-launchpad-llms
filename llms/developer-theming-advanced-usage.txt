@@ -1,0 +1,85 @@
+# Theme a Product at Build Time
+
+**Prerequisites**: [Read Theming Basics](?path=/story/developer-theming-basic-usage--docs)
+
+Launchpad provides theme packages for the Moonpig Group brands. All theme packages that Launchpad provide, have the same interface. This allows you at build time to switch out the theme safely.
+
+## Getting Started
+
+For this document, we will be using Webpack to switch out the theme.
+
+Run the following commands within your terminal to install our theme packages:
+
+```bash
+yarn add @moonpig/launchpad-theme
+yarn add @moonpig/launchpad-theme-moonpig
+yarn add @moonpig/launchpad-theme-greetz
+```
+
+### Setup the `ThemeProvider`
+
+At the root of your application, import the `@moonpig/launchpad-theme` theme package **instead of** the brand-specific theme and pass it as a parameter to the `ThemeProvider`.
+
+```tsx
+/* Greetz or Moonpig theme will returned based on Webpack build config */
+import { theme } from '@moonpig/launchpad-theme'
+import { ThemeProvider } from '@moonpig/launchpad-utils'
+import { Box } from '@moonpig/launchpad-components'
+export const RootComponent = () => {
+  return (
+    <ThemeProvider theme={theme}>
+      <Box
+        bgcolor="colorBackground02"
+        color="colorTextBody"
+        padding={6}
+        display="inline-block"
+      >
+        Some product text here.      </Box>
+    </ThemeProvider>
+  )
+}
+```
+
+By using the `@moonpig/launchpad-theme` package, you still get the TypeScript IDE Hints. It also makes the brand theme opaque to the rest of the application so that brand-specific logic does not leak into the codebase.
+
+The `@moonpig/launchpad-theme` package acts as a symbolic link to the brand you want to render. When Webpack is not configured, the package will fall back and use the `@moonpig/launchpad-theme-moonpig` theme package.
+
+### Webpack Config
+
+Within the Webpack config, we can make use of the [resolve alises](https://webpack.js.org/configuration/resolve/) to point our `@moonpig/launchpad-theme` to a brand-specific launchpad package `@moonpig/launchpad-theme-<brand>`.
+
+```ts
+const { BRAND } = process.env
+const webpackConfig = {
+  resolve: {
+    alias: {
+      '@moonpig/launchpad-theme$': `@moonpig/launchpad-theme-${brand}`,
+    },
+  },
+}
+```
+
+#### NextJS
+
+NextJS is a framework we use at Moonpig on the frontend and NextJS uses Webpack to build the application on the server and client.
+
+We can use the same [resolve alises](https://webpack.js.org/configuration/resolve/) functionality within the NextJS Config (next.config.ts).
+
+```js
+module.exports = {
+  webpack: (config, { isServer, buildId, dev, webpack }) => {
+    return {
+      ...config,
+      resolve: {
+        ...config.resolve,
+        alias: {
+          ...config.resolve.alias,
+          '@moonpig/launchpad-theme$': require.resolve(
+            `@moonpig/launchpad-theme-${process.env.BRAND}`,
+          ),
+        },
+      },
+    }
+  },
+}
+```

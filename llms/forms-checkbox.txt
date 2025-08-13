@@ -1,0 +1,59 @@
+# Forms/Checkbox
+
+## Examples
+
+
+### Default
+
+```tsx
+{
+  args: defaultArgs,
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    return <Checkbox {...args} checked={isChecked} onChange={() => setChecked(!isChecked)} />;
+  }
+}
+```
+
+### Disabled
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    disabled: true
+  },
+  render: function Render(args) {
+    return <Checkbox {...args} />;
+  }
+}
+```
+
+### Error
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    error: true
+  },
+  render: function Render(args) {
+    const [isChecked, setChecked] = React.useState(false);
+    return <Checkbox {...args} checked={isChecked} onChange={() => setChecked(!isChecked)} />;
+  }
+}
+```
+
+### Indeterminate
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    indeterminate: true
+  },
+  render: function Render(args) {
+    return <Checkbox {...args} />;
+  }
+}
+```

@@ -1,0 +1,43 @@
+# Using Launchpad as a Designer
+
+There's a [Launchpad team](https://www.figma.com/files/984136343917151774/team/1110681140977741185) in Figma containing everything you need.
+
+> **TLDR;** For most designers, use the following three Figma library files to get started. These are enabled by default for all new files on the "Product Design and Research" team.
+> 
+> -   `LPD Foundations`
+> -   `LPD Components`
+> -   `LPD Moonpig theme`
+
+## 🔑 Core Figma libraries
+
+Here's the core Library files you'll want enabled in your work:
+
+-   **[Foundations](https://www.figma.com/file/tMADgVU4fMcbNIaa8Bp7mB/Launchpad---Foundations?type=design&node-id=0%3A1&mode=design&t=NRqj9BwimR3CAYIr-1)**: Describes our underlying tokens, and has the Shadow styles used on web and mobile.
+-   **[Components](https://www.figma.com/file/4Q1eiRfe8RymSVtdm7RbBz/Launchpad---Components?type=design)**: All the UI components we have currently, geared for web. Currently, you can switch theme manually or by using [Tokens Studio](?path=/docs/design-tokens-studio--docs).
+
+## 🍒 Additional Figma libraries
+
+In addition, you'll want one, some, or all of these:
+
+### Themes
+
+-   **[Moonpig theme](https://www.figma.com/file/NN0JCvNJAH4h6uyQKjK3yA/Launchpad---Moonpig-theme?type=design)**: Contains majority of _styles_ you'll need day-to-day, such as typography and colours.
+-   **[Greetz theme](https://www.figma.com/file/X5Y1SJDyT4MBvWXHDyyQNZ/Launchpad---Greetz-theme?type=design&node-id=5%3A92&mode=design&t=mpU3hjDiAYNfybNQ-1)**: Greetz counterpart typography and colour _styles_.
+-   **[Mission Control](https://www.figma.com/file/kb2aiXPRgce5LdWD2X5dT2/Launchpad---Mission-Control-theme?type=design&node-id=5%3A92&mode=design&t=1VmQDrezAw8xYRbF-1)**: Internal counterpart typography and colour _styles_, such as [backstage](https://backstage.moonpig.io/).
+
+### UI kits
+
+-   **[iOS Specific project](https://www.figma.com/files/984136343917151774/project/24489758)**: You'll want the iOS 15, 16, 17 kits etc. Android is below
+-   **[Native interface assets](https://www.figma.com/file/L9MQhMVFSgesfZAKy3Ahco/Launchpad---Native-Interface-Assets?type=design&node-id=1165-669&mode=design&t=LA3FnGRCOuXmpCTB-0)**: Cursors, pointers, Mac/Windows UI, and Android Material 3 UI.
+
+## 📖 Related reading
+
+-   [Designing for Apps](./?path=/docs/design-designing-for-apps--docs).
+
+## 📐 Guidelines and resources
+
+Alongside guidance here in Storybook, here's some further files that will be handy for everyone, not just designers:
+
+-   **[Guidelines](https://www.figma.com/file/9eeu5cUxgTq3jLd41VxolA/Launchpad---Design-Documentation?type=design&node-id=0%3A1&mode=design&t=5x6KFV3xY9EvQ8bc-1)** 🌟 _**Recommended**_: View in-depth guidance for components, typography, and more.
+-   **[Specs project](https://www.figma.com/files/984136343917151774/project/57859030/6.-Specs-%F0%9F%93%90?fuid=1278350557525940295)**: Detailed specification about sizing, spacing, and tokens used on components.
+-   **[Tokens Studio](?path=/docs/design-tokens-studio--docs)**: Learn about how we synchronise Design Tokens between Figma and Code, and toggle themes.

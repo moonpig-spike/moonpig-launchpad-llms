@@ -1,0 +1,16 @@
+# InternalLink
+
+Links to another page within the documentation. This is only intended to be used in Storybook documentation.
+
+## A Custom Link
+
+Using a custom `InternalLink` component instead of standard anchor elements within our documentation allows us to establish a single source of truth for internal links. This makes them more reliable and easily maintainable.
+
+The component accepts children and an `id` that references an object of internal page links.
+
+### Usage
+
+```tsx
+import { InternalLink } from '@moonpig/launchpad-storybook-components'
+;<InternalLink id="getting-started">Getting Started</InternalLink>
+```

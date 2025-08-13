@@ -1,0 +1,8 @@
+# Definition of Done
+
+-   Follows our [accessibility guidelines](?path=/docs/developer-contributing-accessibility--docs).
+-   Changes have tests that are relevant and pass.
+-   Works for multiple languages where appropriate.
+-   Works for Greetz and Moonpig brands where appropriate.
+-   A new component is documented with relevant examples and has a spec in the [Launchpad Figma](https://www.figma.com/files/984136343917151774/project/57859030/6.-Specs-%F0%9F%93%90?fuid=694907064259256354).
+-   Tested across our [supported browsers](?path=/docs/developer-contributing-supported-browsers--docs).

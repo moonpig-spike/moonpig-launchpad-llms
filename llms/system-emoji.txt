@@ -1,0 +1,19 @@
+# System/Emoji
+
+## Examples
+
+
+### Default
+
+```tsx
+{
+  args: {
+    symbol: '👋',
+    label: 'wave'
+  },
+  render: (args: Args) => <Text>
+      Hello <Emoji symbol={args.symbol} label={args.label} /> Welcome to
+      Launchpad!
+    </Text>
+}
+```

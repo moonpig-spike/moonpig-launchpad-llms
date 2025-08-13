@@ -1,0 +1,176 @@
+# Colour
+
+A huge part of our brand identity is the colours we use. Using these colours consistently helps us grow brand recognition and build brand loyalty. It is for this reason that we should never deviate from - or modify - the brand colours.
+
+Launchpad provides [themes](?path=/story/developer-theming-basic-usage--docs) for;
+
+1.  Moonpig
+2.  Greetz
+3.  Mission Control (Internal Tools)
+
+## How To Use
+
+These colours are provided in the form of variables as part of our [theming solution](?path=/story/developer-theming-basic-usage--docs) based on a semantic naming convention. The semantic naming convention is based on the meaning, or purpose, that colours have in the interface.
+
+You should always use Launchpad's colour system to make sure that your product and components:
+
+-   Support multi-brand out of the box.
+-   Get all future theme updates "for free".
+
+If you or your team at Moonpig Group are working on a feature that has colour needs beyond what we provide, please talk to us in [#cards-launchpad](https://moonpig-group.slack.com/archives/C015ELB61EG) or by @launchpad-help.
+
+## System Colours
+
+Name
+
+Swatches
+
+Primary
+
+colorPrimary01#ffa6b6
+
+colorPrimary02#0054c8
+
+colorPrimary03#ffffff
+
+Text
+
+colorTextHeadline#00204d
+
+colorTextBody#313131
+
+colorTextInverted#ffffff
+
+colorTextAlternate#00204d
+
+colorTextLabel#00204d
+
+Black
+
+colorBlack00#ffffff
+
+colorBlack05#f4f4f4
+
+colorBlack10#e8e8e8
+
+colorBlack20#d1d1d1
+
+colorBlack30#bababa
+
+colorBlack40#a3a3a3
+
+colorBlack50#8d8d8d
+
+colorBlack60#767676
+
+colorBlack70#5f5f5f
+
+colorBlack80#484848
+
+colorBlack90#313131
+
+colorBlack100#1a1a1a
+
+Interaction
+
+colorInteractionDefault#c22f50
+
+colorInteractionHoverState#d34767
+
+colorInteractionFocusState#b92e4d
+
+Interaction - Button
+
+colorInteractionButton#0054c8
+
+colorInteractionButtonHover#004099
+
+colorInteractionButtonFocus#0459d9
+
+Interaction - TextLink
+
+colorInteractionTextLink#0054c8
+
+colorInteractionTextLinkHover#004099
+
+colorInteractionTextLinkFocus#0459d9
+
+Interaction - Icon
+
+colorInteractionIcon#00204d
+
+colorInteractionIconHover#ce3356
+
+colorInteractionControl#767676
+
+colorInteractionControlHoverFill#f0f1f3
+
+colorInteractionIconFavourite#ce3356
+
+Interaction - Other
+
+colorInteractionSelectedState#0054c8
+
+colorInteractionSelectedStateHover#004099
+
+colorInteractionFocusIndicator#0054c8
+
+colorInteractionDeactivated#a3a3a3
+
+Background
+
+colorBackground01#ffffff
+
+colorBackground02#f0f1f3
+
+colorBackground03#e6eefa
+
+colorBackground04#e6e9ed
+
+colorBackground05#ffd3db
+
+colorBackground06#fff8f9
+
+colorBackground07#00204d
+
+colorBackgroundHero#ffd3db
+
+colorBackgroundBranded#ffa6b6
+
+colorBackgroundDeactivated#e8e8e8
+
+colorBackgroundSite#f8f8f9
+
+colorInteractionBackgroundHover#e6eefa
+
+Borders
+
+colorBorder01#767676
+
+colorBorder02#8d8d8d
+
+colorBorder03#e8e8e8
+
+colorBorder04#f4f4f4
+
+Feedback
+
+colorFeedbackSuccess#2e691f
+
+colorFeedbackError#eb1000
+
+colorFeedbackWarning#fc640d
+
+colorFeedbackInformation#0054c8
+
+colorFeedbackRating#f9c406
+
+Feedback - Background
+
+colorBackgroundSuccess#e6f1e9
+
+colorBackgroundError#fde7e5
+
+colorBackgroundWarning#ffefe7
+
+colorBackgroundInformation#dbeaff

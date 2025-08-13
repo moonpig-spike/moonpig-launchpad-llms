@@ -1,0 +1,42 @@
+# Committing Code
+
+Please make sure to follow the guidelines below for committing code.
+
+## Branch naming
+
+Format:
+
+```plaintext
+JIRA-TICKET-NO/short-desc-of-change
+```
+
+E.g. `LPD-330/add-accordion-component`
+
+## Conventional commits & semantic versioning
+
+Each package uses semantic versioning (`MAJOR.MINOR.PATCH`) and [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0-beta.2/) to document changes:
+
+-   `fix` maps to PATCH bump (backwards compatible bug fix).
+-   `feat` maps to MINOR bump (backwards compatible feature addition).
+-   `BREAKING CHANGE` maps to a MAJOR bump (not backwards compatible).
+
+A full list of commit types together with a description of how these should be used [can be found here](https://github.com/pvdlg/conventional-changelog-metahub#commit-types).
+
+Bear in mind that `BREAKING CHANGE` is not a commit type, but should be included in the body or footer of the commit message when introducing a breaking change as part of a commit of any type. Example:
+
+```plaintext
+feat: allow provided config object to extend other configs
+BREAKING CHANGE: `extends` key in config file is now used for extending other config files
+```
+
+The `CHANGELOG` will be updated automatically according to the content of the commit messages. It is therefore important that the commit messages focus on WHAT changed and WHY (the HOW can be determined from the diff).
+
+Use imperative, present tense for messages e.g. "change" not "changed" nor "changes"
+
+Examples:
+
+```plaintext
+feat: add Button component
+fix: fix Button spacing
+docs: document "inline" Button variant
+```

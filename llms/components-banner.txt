@@ -1,0 +1,85 @@
+# Components/Banner
+
+## Examples
+
+
+### Contained Variant
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  return <VStack spacing={8}>
+      <Banner variant="contained" heading={localeText('component.banner.40-percent')} cta={{
+      title: localeText('component.banner.apply'),
+      onClick
+    }} />
+      <Banner variant="contained" heading={localeText('component.banner.40-percent')} body={localeText('component.banner.apply-code')} cta={{
+      title: localeText('component.banner.apply'),
+      onClick
+    }} />
+      <Banner variant="contained" heading={localeText('component.banner.40-percent')} />
+      <Banner variant="contained" heading={localeText('component.banner.40-percent')} body={localeText('component.banner.apply-code')} />
+      <Banner variant="contained" image={<IllustrationBell height="50px" width="50px" />} heading={localeText('component.banner.40-percent')} cta={{
+      title: localeText('component.banner.apply'),
+      onClick
+    }} />
+      <Banner variant="contained" image={<IllustrationTruckEnvelope height="50px" width="50px" />} heading={localeText('component.banner.40-percent')} body={localeText('component.banner.apply-code')} cta={{
+      title: localeText('component.banner.apply'),
+      onClick
+    }} />
+      <Banner variant="contained" heading={localeText('component.banner.40-percent')} image={<IllustrationMug02 height="50px" width="50px" />} />
+      <Banner variant="contained" image={<IllustrationEnvelopeInHand height="50px" width="50px" />} heading={localeText('component.banner.40-percent')} body={localeText('component.banner.apply-code')} />
+    </VStack>;
+}
+```
+
+### Full Width Variant
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  return <VStack spacing={8}>
+      <Banner variant="full-width" heading={localeText('component.banner.collage-designer')} cta={{
+      title: localeText('component.banner.start'),
+      onClick
+    }} />
+      <Banner variant="full-width" heading={localeText('component.banner.heading-buy2')} body={localeText('component.banner.body-buy2')} cta={{
+      title: localeText('component.banner.start'),
+      onClick
+    }} />
+      <Banner variant="full-width" heading={localeText('component.banner.same-day')} />
+      <Banner variant="full-width" heading={localeText('component.banner.heading-buy2')} body={localeText('component.banner.body-buy2')} />
+      <Banner variant="full-width" image={<IllustrationBubbleActivity height="50px" width="50px" />} heading={localeText('component.banner.collage-designer')} cta={{
+      title: localeText('component.banner.start'),
+      onClick
+    }} />
+      <Banner variant="full-width" image={<IllustrationFlowers height="50px" width="50px" />} heading={localeText('component.banner.heading-buy2')} body={localeText('component.banner.body-buy2')} cta={{
+      title: localeText('component.banner.start'),
+      onClick
+    }} />
+      <Banner variant="full-width" heading={localeText('component.banner.same-day')} image={<IllustrationAlarmClock height="50px" width="50px" />} />
+      <Banner variant="full-width" image={<IllustrationMultipack height="50px" width="50px" />} heading={localeText('component.banner.heading-buy2')} body={localeText('component.banner.body-buy2')} />
+    </VStack>;
+}
+```
+
+### Global Variant
+
+```tsx
+() => {
+  const localeText = useLocaleText();
+  return <VStack spacing={8}>
+      <Banner variant="global" heading={localeText('component.banner.collage-designer')} cta={{
+      title: localeText('component.banner.start'),
+      onClick,
+      href: 'www.example.com'
+    }} />
+      <Banner variant="global" heading={localeText('component.banner.heading-buy2')} body={localeText('component.banner.body-buy2')} cta={{
+      title: localeText('component.banner.start'),
+      onClick
+    }} />
+      <Banner variant="global" heading={localeText('component.banner.same-day')} />
+      <Banner variant="global" heading={localeText('component.banner.heading-buy2')} body={localeText('component.banner.body-buy2')} />
+    </VStack>;
+}
+```

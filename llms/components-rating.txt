@@ -1,0 +1,43 @@
+# Components/Rating
+
+## Examples
+
+
+### Large Rating
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Rating rating={3.5} starSize={24} totalRatingsScreenReaderText={`200 ${localeText('component.rating.total-ratings')}`} {...args} />;
+}
+```
+
+### Large Rating With Total
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Rating rating={3.5} starSize={24} totalRatingsText="(200)" totalRatingsScreenReaderText={localeText('component.rating.total-ratings')} {...args} />;
+}
+```
+
+### Small Rating With Total
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Rating rating={3.5} starSize={16} totalRatingsText={`87.7K ${localeText('component.rating.ratings')}`} totalRatingsScreenReaderText={localeText('component.rating.total-ratings')} {...args} />;
+}
+```
+
+### Small Rating With Total And Description Id
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <>
+      <h2 aria-describedby="some-reviews">£10.00</h2>
+      <Rating rating={3.5} starSize={16} totalRatingsText={`87.7K ${localeText('component.rating.ratings')}`} totalRatingsScreenReaderText={localeText('component.rating.total-ratings')} totalRatingsTextId="some-reviews" {...args} />
+    </>;
+}
+```

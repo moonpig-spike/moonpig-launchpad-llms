@@ -1,0 +1,91 @@
+# Components/IconButton
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `height` | `any` | No |  |  |
+| `width` | `any` | No |  |  |
+| `maxWidth` | `any` | No |  |  |
+| `minWidth` | `any` | No |  |  |
+| `maxHeight` | `any` | No |  |  |
+| `minHeight` | `any` | No |  |  |
+| `sizeWidth` | `any` | No |  |  |
+| `sizeHeight` | `any` | No |  |  |
+| `boxSizing` | `any` | No |  |  |
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+| `icon` | `ComponentType<any>` | Yes |  | Icon |
+| `label` | `string` | Yes |  | Label attribute (used for aria-label) |
+| `as` | `ComponentType<any> | keyof IntrinsicElements` | No |  | As attribute - render button as passed in value |
+| `colours` | `{ default?: keyof Colors; hover?: keyof Colors; focus?: keyof Colors | undefined; active?: keyof Colors | undefined; } | undefined` | No | {
+  default: 'colorInteractionIcon',
+  hover: 'colorInteractionIconHover',
+  focus: 'colorInteractionSelectedState',
+  active: 'colorInteractionSelectedState',
+} |  |
+| `showNotificationBadge` | `boolean` | No |  |  |
+
+
+## Examples
+
+
+### Default
+
+```tsx
+{
+  args: defaultArgs,
+  render: (args: Args) => <IconButton icon={args.icon} label={args.label} {...args} />
+}
+```
+
+### Disabled
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    disabled: true
+  },
+  render: (args: Args) => <IconButton icon={args.icon} label={args.label} disabled={args.disabled} {...args} />
+}
+```
+
+### With Notification Badge
+
+```tsx
+{
+  args: {
+    ...defaultArgs,
+    showNotificationBadge: true
+  },
+  render: (args: Args) => <IconButton icon={args.icon} label={args.label} disabled={args.disabled} showNotificationBadge={args.showNotificationBadge} {...args} />
+}
+```

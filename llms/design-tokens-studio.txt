@@ -1,0 +1,46 @@
+# Setting up Tokens Studio
+
+Follow the instructions below to set up Tokens Studio. Detailed explanations on the rationale behind each step (why, how, examples) can be found in Figma under:
+
+> Launchpad > 7. Resources > [How to use the Token Studio Plugin](https://www.figma.com/file/aTSbnYEc3KhcjdkfsihQoj/How-to-use-the-Token-Studio-Plugin?type=design&t=ykQ7q78BUwtS4yC1-6)
+
+# Instructions
+
+> Original instructions can be found in the launchpad-design-tokens repo under [CONTRIBUTING.md](https://github.com/Moonpig/launchpad-design-tokens/blob/master/CONTRIBUTING.md).
+
+## Github setup
+
+1.  Create a GitHub account using your work email, if you haven't already.
+2.  Request access to the GitHub organisation from the TechBar.
+3.  On GitHub, click your profile in the top right corner.
+4.  Select "Settings."
+5.  Navigate to "Developer settings" at the bottom left.
+6.  Under personal access tokens, choose "tokens (classic)".
+7.  Generate a new token (classic).
+8.  Assign a name of your choice.
+9.  Ensure you select all of the `repo` "permissions".
+10.  Generate the token.
+11.  **IMPORTANT**: Safely store this token, treating it like your password!
+12.  Back on the tokens page, click the “configure SSO” dropdown and authorise the Moonpig organisation; **this step is crucial for the setup**.
+
+## Tokens Studio setup
+
+1.  Install the [Tokens Studio plugin for Figma](https://www.figma.com/community/plugin/843461159747178978/Tokens-Studio-for-Figma-\(Figma-Tokens\)).
+2.  Skip the tutorial, and go to the Settings tab.
+3.  Setup a new GitHub sync provider with the following details:
+
+-   **Name**: Choose any name e.g. `my first tokens studio`
+-   **Personal Access Token**: Enter your token e.g. `ghp_xXxxXxxxxX...`
+-   **Repository (owner/repo)**: `moonpig/launchpad-design-tokens`
+-   **Branch**: `master`
+-   **File Path**: `data/figma.json`
+
+4.  Save the settings and try pulling the tokens.
+
+# Troubleshooting
+
+## It fails to pull in the tokens
+
+If the tokens fail to pull in after saving/syncing, double-check the instructions, and that you have configured SSO and authorised the Moonpig organization.
+
+Contact the Launchpad team if there are still issues.

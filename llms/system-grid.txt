@@ -1,0 +1,202 @@
+# System/Grid
+
+## Props
+
+
+| Name | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `m` | `any` | No |  |  |
+| `mt` | `any` | No |  |  |
+| `mr` | `any` | No |  |  |
+| `mb` | `any` | No |  |  |
+| `ml` | `any` | No |  |  |
+| `mx` | `any` | No |  |  |
+| `my` | `any` | No |  |  |
+| `p` | `any` | No |  |  |
+| `pt` | `any` | No |  |  |
+| `pr` | `any` | No |  |  |
+| `pb` | `any` | No |  |  |
+| `pl` | `any` | No |  |  |
+| `px` | `any` | No |  |  |
+| `py` | `any` | No |  |  |
+| `margin` | `any` | No |  |  |
+| `marginTop` | `any` | No |  |  |
+| `marginRight` | `any` | No |  |  |
+| `marginBottom` | `any` | No |  |  |
+| `marginLeft` | `any` | No |  |  |
+| `marginX` | `any` | No |  |  |
+| `marginY` | `any` | No |  |  |
+| `padding` | `any` | No |  |  |
+| `paddingTop` | `any` | No |  |  |
+| `paddingRight` | `any` | No |  |  |
+| `paddingBottom` | `any` | No |  |  |
+| `paddingLeft` | `any` | No |  |  |
+| `paddingX` | `any` | No |  |  |
+| `paddingY` | `any` | No |  |  |
+| `ref` | `((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null` | No |  |  |
+| `flexBasis` | `LaunchpadFlexboxPropsFor<"flexBasis">` | No |  |  |
+| `flexDirection` | `LaunchpadFlexboxPropsFor<"flexDirection">` | No |  |  |
+| `flexWrap` | `LaunchpadFlexboxPropsFor<"flexWrap">` | No |  |  |
+| `justifyContent` | `LaunchpadFlexboxPropsFor<"justifyContent">` | No |  |  |
+| `alignItems` | `LaunchpadFlexboxPropsFor<"alignItems">` | No |  |  |
+| `alignContent` | `LaunchpadFlexboxPropsFor<"alignContent">` | No |  |  |
+| `order` | `LaunchpadFlexboxPropsFor<"order">` | No |  |  |
+| `flex` | `LaunchpadFlexboxPropsFor<"flex">` | No |  |  |
+| `flexGrow` | `LaunchpadFlexboxPropsFor<"flexGrow">` | No |  |  |
+| `flexShrink` | `LaunchpadFlexboxPropsFor<"flexShrink">` | No |  |  |
+| `alignSelf` | `LaunchpadFlexboxPropsFor<"alignSelf">` | No |  |  |
+| `justifyItems` | `LaunchpadFlexboxPropsFor<"justifyItems">` | No |  |  |
+| `justifySelf` | `LaunchpadFlexboxPropsFor<"justifySelf">` | No |  |  |
+| `gap` | `((boolean | Gap<string | number> | Partial<Record<keyof BreakpointsMap, Gap<string | number>>>) & Gap)` | No |  | Gap between both rows and columns |
+| `colGap` | `Gap` | No |  | Gap between columns |
+| `rowGap` | `Gap` | No |  | Gap between rows |
+| `theme` | `any` | No |  |  |
+| `as` | `undefined` | No |  |  |
+| `forwardedAs` | `undefined` | No |  |  |
+
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: GridProps) => <Grid gap {...args}>
+    <Box width={1}>
+      <InnerBox>1/1</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+  </Grid>
+```
+
+### Responsive
+
+```tsx
+(args: GridProps) => <Grid gap {...args}>
+    <Box width={1}>
+      <InnerBox>1/1 at xs</InnerBox>
+    </Box>
+    <Box width={{
+    xs: 1,
+    md: 1 / 2
+  }}>
+      <InnerBox>1/1 at xs, 1/2 at md</InnerBox>
+    </Box>
+    <Box width={{
+    xs: 1,
+    md: 1 / 2
+  }}>
+      <InnerBox>1/1 at xs, 1/2 at md</InnerBox>
+    </Box>
+    <Box width={{
+    xs: 1,
+    md: 1 / 2,
+    lg: 1 / 3
+  }}>
+      <InnerBox>1/1 at xs, 1/2 at md, 1/3 at lg</InnerBox>
+    </Box>
+    <Box width={{
+    xs: 1,
+    md: 1 / 2,
+    lg: 1 / 3
+  }}>
+      <InnerBox>1/1 at xs, 1/2 at md, 1/3 at lg</InnerBox>
+    </Box>
+    <Box width={{
+    xs: 1,
+    md: 1 / 2,
+    lg: 1 / 3
+  }}>
+      <InnerBox>1/1 at xs, 1/2 at md, 1/3 at lg</InnerBox>
+    </Box>
+  </Grid>
+```
+
+### With Col Gap
+
+```tsx
+(args: GridProps) => <Grid colGap {...args}>
+    <Box width={1}>
+      <InnerBox>1/1</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+  </Grid>
+```
+
+### With Gap
+
+```tsx
+(args: GridProps) => <Grid gap {...args}>
+    <Box width={1}>
+      <InnerBox>1/1</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+  </Grid>
+```
+
+### With Row Gap
+
+```tsx
+(args: GridProps) => <Grid rowGap {...args}>
+    <Box width={1}>
+      <InnerBox>1/1</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 2}>
+      <InnerBox>1/2</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+    <Box width={1 / 3}>
+      <InnerBox>1/3</InnerBox>
+    </Box>
+  </Grid>
+```

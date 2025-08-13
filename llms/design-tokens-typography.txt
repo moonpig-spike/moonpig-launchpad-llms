@@ -1,0 +1,278 @@
+# Typography
+
+Our type scale is a combination of these type tokens:
+
+-   `font.Size.*`
+-   `font.Weight.*`
+-   `line.Height.*`
+-   `text.Decoration.*`
+
+You can choose from a wide variety of type sizes with the Launchpad type scale. The scale is designed to be arranged in a predictable and logical order, based on content hierarchy.
+
+> The scale is based on the Launchpad spacing principles in order to maintain consistent spacing between type and other elements within Launchpad's UI.
+
+## Table of Contents
+
+You can read about:
+
+-   : the 3 categories and 13 styles we have.
+-   : how we do responsiveness in design and code.
+-   : the semantic colours available for text and copy.
+-   : several "do" and "don't" guidelines, with rationale.
+
+## Type styles
+
+We have three categories of type style:
+
+-   
+-   
+-   
+
+The use of text styles and formatting can add visual clarity and adjust the meaning or voice of our typography scale.
+
+A total of thirteen responsive type styles are included in our typography system to create robust typographic hierarchies. These styles use our type scale to ensure a predictable and rational system.
+
+You can view the [full values of the typographic scale](https://www.figma.com/file/tMADgVU4fMcbNIaa8Bp7mB/Launchpad---Foundations?type=design&node-id=638-18&t=DsJXq8eDowsr7LeO-0) in Figma.
+
+> See the [Heading](?path=/docs/system-heading--all-variants) and [Text](?path=/docs/system-text--all-variants) components for how to utilise our typography styles into your React components.
+
+### Display
+
+The display styles are designed to help heading hierarchies become easily recognisable, helping users scan the page. This results in clear and easy-to-understand UI elements.
+
+> Note that **display styles scale in size depending on the screen width**, making them responsive. If necessary, you can .
+
+Use a semantic structure for heading tags, such as `<h1>`, `<h2>` and so on, using the [Heading](?path=/docs/system-heading--all-variants) component to tag the heading hierarchy to assist screen readers on a web page:
+
+```plaintext
+<Heading level="h2">
+```
+
+For purely visual impact, you can simply use the [Text](?path=/docs/system-text--all-variants) component instead:
+
+```plaintext
+<Text typography="typeDisplay02">
+```
+
+typeDisplay01
+
+It is primarily used for page titles, heroes or banner titles that are large. There should only be one per page.Almost always used with <H1> tag, but any H tag can be used (H1, H2, H3, etc).
+
+typeDisplay02
+
+Use for banner or section titles below H1. These can appear frequently within a layout.Use this style with any H tag (H1, H2, H3 etc). Used often with <H2> tag by default.
+
+typeDisplay03
+
+A third-level header that is often used as a sub-header or for content below H2. These can appear frequently within a layout.Use this style with any H tag (H1, H2, H3 etc). Used often with <H3> tag by default.
+
+typeDisplay04
+
+Fourth-level headers, under H3s. These can appear frequently within a layout.Use this style with any H tag (H1, H2, H3 etc). Used often with <H4> tag by default.
+
+typeDisplay05
+
+Fifth-level headers, under H4s. These can appear frequently within a layout.Use this style with any H tag (H1, H2, H3 etc). Used often with <H5> tag by default.
+
+typeDisplay06
+
+Sixth-level headers, under H5s. These can appear frequently within a layout.Use this style with any H tag (H1, H2, H3 etc). Used often with <H6> tag by default.
+
+### Body
+
+Our body style, `typeBodyText` is primarily used for blocks of text.
+
+In an introduction paragraph, you can summarise the content on a page by including a lead paragraph using `typeBodyLead`.
+
+> It is recommended to use lead paragraphs only once per page.
+
+In order to increase readability, blocks of larger size should use body text using `typeBodyText`.
+
+To add context to components or make the UI easier to scan, `typeBodyCaption` can be used as supplementary text or labels.
+
+typeBodyLead
+
+Used for larger body text, block quotes and highlighted body text.It is often paired with Display 01 titles.
+
+typeBodyText
+
+The default size for body text.Should be used for most body text.
+
+typeBodyLabel
+
+This is our standard style for labels on forms.
+
+typeBodyCaption
+
+Used for smaller body text, helper text or photo captions.Suitable for high-density components and layouts.
+
+### Button
+
+A button style should only be used with the interaction colour palette and associated with an interactive UI element.
+
+typeButtonLabel
+
+This is our standard style for button text.
+
+typeButtonUnderlined
+
+Designed to draw attention to our tertiary buttons.
+
+typeButtonTextLink
+
+Used to highlight navigational links.Depending on the situation, they may appear on their own, within a sentence or paragraph, or directly after the content.
+
+## Responsive type
+
+**In code**, the type tokens are composed of two underlying tokens, which map across breakpoints and make all the types responsive out of the box. For example, `typeDisplay05` looks something like this in the Launchpad package:
+
+```plaintext
+typeDisplay05: {
+  xs: 'typeMobileDisplay05',
+  md: 'typeDesktopDisplay05',
+}
+```
+
+Typography is set up this way by design, but for occasions it's needed, you can still .
+
+**In design**, we simply provide the raw `Desktop` and `Mobile` tokens as styles in the themes, since we simply design static artboards side-by-side.
+
+If you match the styles between Desktop and Mobile, it'll be easier for your engineers to implement later. For example:
+
+-   Desktop artboard:
+    -   `typeDesktopDisplay02`: My heading
+    -   `typeDesktopBodyText`: Bacon ipsum dolor amet frankfurter tri-tip tongue, tenderloin shoulder pork belly sirloin landjaeger cupim cow.
+-   Mobile artboard:
+    -   `typeMobileDisplay02`: My heading
+    -   `typeMobileBodyText`: Bacon ipsum dolor amet frankfurter tri-tip tongue, tenderloin shoulder pork belly sirloin landjaeger cupim cow.
+
+> **💡 Tip**: You can still mix-and-match styles, or have styles that are identical across breakpoints, but it's more engineering effort.
+
+### Override responsive type
+
+In the event that you need to customise types, we have made the top level tokens that make up the responsive type available in code. To override the type, you can provide an object to the `typography` prop, specifying the tokens on a breakpoint basis.
+
+#### ✅ Do
+
+Ensure that you are using the top level tokens. For example, this results in text that is always 20px bold between breakpoints:
+
+```plaintext
+<Text typography={{ xs: 'typeMobileDisplay03', md: 'typeDesktopDisplay05'}}>
+```
+
+#### ❌ Don't
+
+Using the responsive types will result in nested breakpoints maps, which may cause rendering issues.
+
+```plaintext
+<Text typography={{ xs: 'typeDisplay03', md: 'typeDisplay05'}}>
+```
+
+## Text colours
+
+Text elements are typically coloured semantically based on it's role and purpose. Colours exist for paragraph text, titles, labels, error messages and links.
+
+Name
+
+Swatches
+
+Text colours
+
+Tokens used to set colour for text
+
+colorTextHeadline#00204d
+
+colorTextBody#313131
+
+colorTextLabel#00204d
+
+colorTextAlternate#00204d
+
+colorTextInverted#ffffff
+
+colorInteractionTextLink#0054c8
+
+colorFeedbackError#eb1000
+
+colorTextHeadline
+
+Headline text.Use for headings.
+
+colorTextBody
+
+Body text.Use for simple paragraph type text.
+
+colorTextLabel
+
+Label text.Use for labels on form inputs and controls such as text input or toggles.
+
+colorTextAlternate
+
+Alternate body text.Alternate body copy colour. Use on components like Hero or non-neutral background colours.
+
+colorInteractionTextLink
+
+Link text.Use for linking to internal and external pages.
+
+colorFeedbackError
+
+Error text.Use for error message communication.
+
+# Guidelines
+
+## ✅ Do
+
+Do please try to adhere to the following.
+
+### ✅ Follow the Type Scale
+
+To accommodate different screen sizes, the scale is available in both large and small sizes. The typography scale should be consulted when structuring font styles and line height.
+
+### ✅ Keep Lines at 80 Characters or Less
+
+This is considered good practice by the W3C. See the [W3C Page Structure Guidelines on Line Length](https://www.w3.org/WAI/tutorials/page-structure/styling/#line-length).
+
+There are instances when this isn't applicable, but it's a good rule of thumb for designing layouts.
+
+### ✅ Left Align Content
+
+In general, content should be left-aligned. This is because:
+
+-   We currently support LTR (left-to-right) languages.
+-   Adheres to the [WCAG 2.0 spec, align text to one side only](https://www.w3.org/TR/WCAG20-TECHS/G169.html).
+-   Aids scanability, by setting a predictable start point for each new line.
+
+It is however, possible to make an exception to this rule, for example:
+
+-   Centred text in UI elements like buttons
+-   .
+
+> See also: .
+
+### ✅ Add Emphasis With Font Weights
+
+Setting a visual hierarchy can be achieved by adding emphasis using font weight. Using a bolder, or heavier, font will make certain elements stand out more than others.
+
+### ✅ Right Align Numbers
+
+In components such as tables, numbers should be aligned right to make reading and comparing data easier.
+
+## ❌ Don't
+
+Avoid making these common mistakes.
+
+### ❌ Use Too Many Font Styles
+
+Avoid using too many font weights for an article, you will lose the hierarchy of your information and make it harder to read.
+
+### ❌ Alter Letter Spacing
+
+Please refrain from altering letter-spacing; it may make your product illegible if done improperly.
+
+### ❌ Add Emphasis With Underlines
+
+Underlines should be reserved for buttons and links, in the appropriate states.
+
+### ❌ Fully Justify Your Text
+
+Avoid using fully justified blocks of text. White space between paragraphs becomes trapped, which makes it more challenging for people with cognitive disabilities or dyslexia to read.

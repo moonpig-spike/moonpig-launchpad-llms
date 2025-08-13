@@ -1,0 +1,40 @@
+# System/Image
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => <Image src={createImage(640, 360)} aspectRatio={16 / 9} {...args} />
+```
+
+### Support For Accessible Zoom
+
+```tsx
+(args: Args) => <Image src={createImage(640, 360)} zoomSrc={createImage(960, 540)} aspectRatio={16 / 9} {...args} />
+```
+
+### Support For Lazy Loading
+
+```tsx
+(args: Args) => <Image src={{
+  default: createImage(320, 180),
+  webp: createImage(320, 180, 'webp')
+}} width="320px" height="180px" loading="lazy" {...args} />
+```
+
+### Support For Web P
+
+```tsx
+(args: Args) => <Image src={{
+  default: createImage(320, 180),
+  webp: createImage(320, 180, 'webp')
+}} width="320px" height="180px" {...args} />
+```
+
+### Thin Wrapper
+
+```tsx
+(args: Args) => <Image src={createImage(320, 180)} width="320px" height="180px" {...args} />
+```

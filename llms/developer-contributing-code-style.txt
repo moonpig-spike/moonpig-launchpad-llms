@@ -1,0 +1,56 @@
+# Code Styleguide
+
+Please follow some of our general principles for code style.
+
+-   [No abstraction is superior to the wrong abstraction](https://www.sandimetz.com/blog/2016/1/20/the-wrong-abstraction) - often it's better to build something local/specific, copy-and-paste a few times, and only then consider creating a shared abstraction.
+-   Consider `children` the canonical, and favoured, way to compose components, rather than props.
+-   Strive for consistency across components e.g. naming of props, approach to composition, test setup and naming, documentation. If in doubt use code elsewhere in the repo as a guide and/or raise a question in the [Launchpad Slack channel](https://photoboxgroup.slack.com/messages/CHB1NP49E).
+-   For ultimate flexibility, stateless versions of components (and components they are composed of) are provided as a starter. Wrapper components may also be provided which add state management but start bottom-up, not top-down.
+
+Also see the [Material UI API Guide](https://material-ui.com/guides/api/).
+
+### Component and prop naming
+
+Keep it short and to the point. Avoid redundant naming.
+
+For example, don't do this:
+
+```tsx
+<Foo fooItems={fooItems} />
+```
+
+Do this:
+
+```tsx
+<Foo items={fooItems} />
+```
+
+Likewise, prefer the following:
+
+```tsx
+const rating = { score: 3.5, count: 1234 }
+
+<Rating {...rating} />
+```
+
+Over:
+
+```tsx
+<Rating rating={rating} />
+```
+
+Because here, name of the component already gives context to the prop naming and the former reduces nesting.
+
+### Think in patterns and not features
+
+Launchpad serves multiple UI applications (at the time of writing Moonpig Web, Studio and Fulfilment).
+
+We have to think more generally about component APIs and their use cases. If a component HAS to maintain its relationship to the business domain it serves, it probably shouldn't be a Launchpad component.
+
+By thinking in patterns, we are able to create reusable components that cover a larger set of use cases.
+
+### Prefer named exports over default
+
+[Read this blog post](https://humanwhocodes.com/blog/2019/01/stop-using-default-exports-javascript-module/) for a good list of reasons for going with named vs. default exports.
+
+Note: we also enforce this rule with ESLint but it is sometimes necessary to override this rule for example when integrating with certain third party modules.

@@ -1,0 +1,13 @@
+# Components/Strip
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => {
+  const localeText = useLocaleText();
+  return <Strip {...args}>{localeText('component.strip')}</Strip>;
+}
+```

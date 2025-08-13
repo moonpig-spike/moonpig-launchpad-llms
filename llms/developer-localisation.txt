@@ -1,0 +1,400 @@
+# Localisation
+
+> “Internationalization (i18n) is the process of designing a software application so that it can potentially be adapted to various languages and regions without engineering changes. Localization (l10n) is the process of adapting internationalized software for a specific region or language by adding locale-specific components and translating text.” - [Wikipedia](https://en.wikipedia.org/wiki/Internationalization_and_localization)
+
+Launchpad components support localisation for English and Dutch languages.
+
+## Install
+
+Run the following command within your terminal to install the localisation package. This package provides React components and hooks that can be used to localise your application.
+
+```bash
+yarn add @moonpig/launchpad-localisation
+```
+
+## Basic Usage
+
+Import the localisation package as close to the root of the React tree as possible. Localisation will be provided for text that is specific to Launchpad components, e.g close buttons on modals, labels, etc.
+
+```tsx
+import { LocaleTextProvider } from '@moonpig/launchpad-localisation'
+export const RootComponent: FC = ({ children }) => {
+  return <LocaleTextProvider region="uk">{children}</LocaleTextProvider>
+}
+```
+
+## Advanced Usage
+
+It is possible to localise your components with Launchpad Localisation Text. To localise text for a component, call `useLocaleText` with the corresponding key.
+
+Localisation Text
+
+| Key | English | Dutch |
+| --- | --- | --- |
+| common.add_to_basket | 
+Add to Basket
+
+ | 
+
+In winkelmandje
+
+ |
+| common.сurrent | 
+
+Current:
+
+ | 
+
+Huidige:
+
+ |
+| common.сompleted | 
+
+Completed:
+
+ | 
+
+Voltooid:
+
+ |
+| common.loading | 
+
+Loading
+
+ | 
+
+Bezig met laden
+
+ |
+| common.total_reviews | 
+
+Total reviews
+
+ | 
+
+Totaal aantal beoordelingen
+
+ |
+| common.close | 
+
+Close
+
+ | 
+
+Sluiten
+
+ |
+| common.side-modal.back.label | 
+
+Go back
+
+ | 
+
+Terug
+
+ |
+| common.side-modal.close.label | 
+
+Close
+
+ | 
+
+Sluiten
+
+ |
+| carousel.description | 
+
+Carousel
+
+ | 
+
+Carrousel
+
+ |
+| carousel.skip_link.default | 
+
+Skip carousel
+
+ | 
+
+Carrousel overslaan
+
+ |
+| carousel.skip_link.with_label | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ |
+| carousel.controls | 
+
+Carousel controls
+
+ | 
+
+Carrouselbediening
+
+ |
+| carousel.previous_slide | 
+
+Go to previous slide
+
+ | 
+
+Ga naar vorige dia
+
+ |
+| carousel.next_slide | 
+
+Go to next slide
+
+ | 
+
+Ga naar volgende dia
+
+ |
+| code-input.label | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ |
+| icon_button.notification_label | 
+
+, new notification
+
+ | 
+
+, nieuwe melding
+
+ |
+| image_carousel.previous_image | 
+
+Previous image
+
+ | 
+
+Vorige afbeelding
+
+ |
+| image_carousel.next_image | 
+
+Next image
+
+ | 
+
+Volgende afbeelding
+
+ |
+| image_carousel.show_image | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ |
+| rating.rated | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ |
+| password_input.hide_password | 
+
+Your password is visible. Hide password
+
+ | 
+
+Uw wachtwoord is zichtbaar. Verberg wachtwoord
+
+ |
+| password_input.show_password | 
+
+Your password is not visible. Show password
+
+ | 
+
+Uw wachtwoord is niet zichtbaar. Laat wachtwoord zien
+
+ |
+| quantity_input.subtract_item | 
+
+Subtract item
+
+ | 
+
+Artikel aftrekken
+
+ |
+| quantity_input.add_item | 
+
+Add item
+
+ | 
+
+Artikel toevoegen
+
+ |
+| tabs.tab_list.default_aria_label | 
+
+Tab list
+
+ | 
+
+Tabbladlijst
+
+ |
+| tabs.badge.count | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ |
+| text_area.characters_limit | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ | 
+
+Dynamic Value [See config for usage](https://github.com/Moonpig/launchpad/blob/master/packages/localisation/src/localeText.ts).
+
+
+
+ |
+| our_pick | 
+
+Our Pick
+
+ | 
+
+Onze keus
+
+ |
+| skeleton_box.loading_indicator_box | 
+
+Loading indicator box
+
+ | 
+
+Bezig met laden van vakindicator
+
+ |
+| progress-indicator-step | 
+
+Step
+
+ | 
+
+Stap
+
+ |
+| progress-indicator-of | 
+
+of
+
+ | 
+
+van
+
+ |
+| progress-indicator-incomplete | 
+
+incomplete
+
+ | 
+
+onvolledig
+
+ |
+| progress-indicator-completed | 
+
+completed
+
+ | 
+
+voltooid
+
+ |
+| progress-indicator-active | 
+
+active
+
+ | 
+
+actief
+
+ |
+
+```tsx
+import {
+  LocaleTextProvider,
+  useLocaleText,
+} from '@moonpig/launchpad-localisation'
+import { Box, Heading, Text } from '@moonpig/launchpad-components'
+const ExampleComponent = () => {
+  const t = useLocaleText()
+  return (
+    <Box>
+      <Heading>{t('example_component.title')}</Heading>
+      <Text as="p">{t('example_component.subtitle')}</Text>
+    </Box>
+  )
+}
+export const RootComponent: FC = () => {
+  return (
+    <LocaleTextProvider region="uk">
+      <ExampleComponent />
+    </LocaleTextProvider>
+  )
+}
+```
+
+## Testing
+
+The localisation package supports a pseudo locale for stress testing components with longer text lengths. IBM has done studies to suggest that when translating from English to another language, line length increases by 30% on average.
+
+```tsx
+import {
+  LocaleTextProvider,
+  useLocaleText,
+} from '@moonpig/launchpad-localisation'
+export const RootComponent: FC = ({ children }) => {
+  return <LocaleTextProvider region="pseudo">{children}</LocaleTextProvider>
+}
+```

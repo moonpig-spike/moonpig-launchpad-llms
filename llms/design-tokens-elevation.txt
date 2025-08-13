@@ -1,0 +1,15 @@
+# Elevation
+
+Shadows are used to make content appear elevated. They can be used for content that appears on top of (overlapping) other elements on the page (like a pop-over or modal). They can also be used to focus a user's attention on an element.
+
+Level 0
+
+Level 1
+
+Level 2
+
+Level 3
+
+Level 4
+
+Level 5

@@ -1,0 +1,115 @@
+# Writing Documentation
+
+We want our documentation to be consistent, readable and above all, useful. These are some guidelines to help ensure we all follow the same documentation patterns when creating documentation across Launchpad.
+
+## Titles
+
+We use title-cased headings to draw attention and emphasis to our headings. The following tools help convert headings to title-case.
+
+-   [TitleCase It](https://titlecaseit.ahmadawais.com/).
+-   [Title Case Converter](https://titlecaseconverter.com/).
+
+Top tips for titles:
+
+-   Only use one H1 heading per page.
+-   Keep titles short, between 1 to 5 words.
+-   Use H2 for main headings and H3 for sub-headings.
+
+## Paragraphs
+
+We generally write our documentation in Markdown and a great way to improve readability from a writer's perspective is to keep each sentence on one line. Seeing your sentences vertically helps you notice your beginnings and endings as well as making them easier to move.
+
+Markdown combines separate lines into one paragraph.
+
+### So This…
+
+```plaintext
+This is the first sentence.
+This is the second sentence.
+But all three of these sentences will be rendered on the screen within one paragraph.
+```
+
+### Gets Rendered As…
+
+> This is the first sentence. This is the second sentence. But all three of these sentences will be rendered on the screen within one paragraph.
+
+Top tips for paragraphs:
+
+-   Use short paragraph text to improve readability.
+-   Ideally, no more than 3-5 lines of text per paragraph.
+-   Format paragraphs correctly using **bold** and _italic_ to emphasise key words.
+
+## Lists
+
+Using lists can help us format and organise technical content. They are also useful for highlighting useful information.
+
+Top tips for lists:
+
+-   End a bulleted list item with a full stop.
+-   Use bulleted lists for unordered items.
+-   Start list items with a capital letter.
+-   Use numbered lists for things that follow a sequence.
+-   Arrange bulleted lists to look like a pyramid _i.e. shortest at the top, longest at the bottom_.
+
+## Tone And Voice
+
+When creating documentation, write in the active voice instead of the passive voice. The vast majority of sentences in technical writing should be in active voice.
+
+Most readers mentally convert passive voice to active voice. Why subject our readers to extra processing time?
+
+By sticking to active voice, readers can skip the preprocessor stage and go straight to compilation.
+
+Resources:
+
+-   [Active vs Passive](https://www.merriam-webster.com/words-at-play/active-vs-passive-voice-difference#:~:text=When%20a%20sentence%20is%20in,affected%20by%20the%20verb's%20action.).
+-   [Active Voice](https://developers.google.com/tech-writing/one/active-voice) by Google.
+
+## Decide on the Content-Type
+
+Different content types can solve different problems. Decide on which content type you think will work best for your reader.
+
+### README Files
+
+Written in Markdown and summarises a collection of code. This type of content should be concise, accurate and up to date. It is vital that any README files are kept current with the code changes we make.
+
+### Conceptual
+
+This type of documentation should describe how something works whilst being kept brief and concise. It should help users understand the ideas and concepts behind our work.
+
+Things to be aware of:
+
+-   Avoid implementation details.
+-   Limit the number of concepts explained in a single document.
+
+### Procedural
+
+Procedural content includes tutorials and how-to guides. We should use this type of documentation to show readers how to accomplish a specific goal by following a set of structured steps. A single step should describe a single action that a user takes.
+
+Things to be aware of:
+
+-   Avoid lengthy explanations.
+-   Keep the number of steps limited.
+-   Make the guide stand on its own as much as possible with all the actions on one page.
+
+## Giving Feedback
+
+Consider the [“plussing”](https://intenseminimalism.com/2015/pixars-plussing-technique-of-giving-feedback/) method when reviewing or giving feedback on a piece of documentation or writing - only criticising if you can give constructive feedback.
+
+To provide good feedback:
+
+-   Point things out that you like.
+-   Focus on the idea, not the person.
+-   Follow up with constructive suggestions.
+-   Allow the recipient time to react to your feedback.
+
+## Technical Writing Resources
+
+We have collated some useful resources to aid in technical writing.
+
+-   [Writy.io](https://writy.io/).
+-   [Docs For Developers](https://docsfordevelopers.com/).
+-   [Technical Writing by Google](https://developers.google.com/tech-writing/overview).
+
+## Helpful Tools
+
+-   [Grammarly](https://www.grammarly.com/) is a paid service but offers a free tier that fixes basic spelling and grammar.

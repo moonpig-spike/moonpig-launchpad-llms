@@ -1,0 +1,28 @@
+# Components/Chip
+
+## Examples
+
+
+### Default
+
+```tsx
+(args: Args) => {
+  const t = useLocaleText();
+  const [isSelected, setIsSelected] = useState(false);
+  return <Chip onClick={() => setIsSelected(!isSelected)} {...args} selected={isSelected}>
+      {t('component.chip.label')}
+    </Chip>;
+}
+```
+
+### With Dismiss Button
+
+```tsx
+(args: Args) => {
+  const t = useLocaleText();
+  const [isSelected, setIsSelected] = useState(false);
+  return <Chip onClick={() => setIsSelected(!isSelected)} {...args} selected={isSelected} dismissible>
+      {t('component.chip.label')}
+    </Chip>;
+}
+```

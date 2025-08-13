@@ -1,0 +1,10 @@
+# Supported Browsers
+
+Please ensure that any contribution to Launchpad is fully supported on the following browsers:
+
+| Browser | Version |
+| --- | --- |
+| Safari | ^14 |
+| Chrome | ^107 |
+| Edge | ^108 |
+| Firefox | ^108 |

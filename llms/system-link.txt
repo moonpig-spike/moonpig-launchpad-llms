@@ -1,0 +1,26 @@
+# System/Link
+
+## Examples
+
+
+### Standard Anchor
+
+```tsx
+(args: Args) => <StyledFlex>
+    <Link {...args} href="http://example.com" aria-label={'More information'}>
+      <Image src={createImage(250, 250)} aria-hidden />
+    </Link>
+  </StyledFlex>
+```
+
+### With Custom Link
+
+```tsx
+(args: Args) => <LinkAsProvider linkAs={CustomLink}>
+    <StyledFlex>
+      <Link {...args} href="http://example.com" aria-label={'More information'}>
+        <Image src={createImage(250, 250)} aria-hidden />
+      </Link>
+    </StyledFlex>
+  </LinkAsProvider>
+```

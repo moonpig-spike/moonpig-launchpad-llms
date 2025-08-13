@@ -1,0 +1,151 @@
+# Components/ProgressIndicator
+
+## Examples
+
+
+### All Complete
+
+```tsx
+{
+  args: {
+    steps: [{
+      label: 'Your delivery is confirmed',
+      status: StepStatus.completed
+    }, {
+      label: 'Your delivery is being packed',
+      status: StepStatus.completed
+    }, {
+      label: 'Your delivery is being shipped',
+      status: StepStatus.completed
+    }]
+  }
+}
+```
+
+### Default
+
+```tsx
+{
+  args: {
+    steps: [{
+      label: 'Your delivery is confirmed',
+      status: StepStatus.active,
+      progressPercentage: 75
+    }, {
+      label: 'Your delivery is being packed',
+      status: StepStatus.incomplete
+    }, {
+      label: 'Your delivery is being shipped',
+      status: StepStatus.incomplete
+    }]
+  }
+}
+```
+
+### In Progress
+
+```tsx
+{
+  args: {
+    steps: [{
+      label: 'Your delivery is confirmed',
+      status: StepStatus.completed
+    }, {
+      label: 'Your delivery is being packed',
+      status: StepStatus.active,
+      progressPercentage: 25
+    }, {
+      label: 'Your delivery is being shipped',
+      status: StepStatus.incomplete
+    }]
+  }
+}
+```
+
+### Minimal Version
+
+```tsx
+{
+  args: {
+    minimal: true,
+    steps: [{
+      status: StepStatus.active,
+      progressPercentage: 75,
+      renderLabel: () => <div>Choose your design</div>
+    }, {
+      label: 'Choose your message',
+      status: StepStatus.incomplete
+    }, {
+      label: 'Confirm your design',
+      status: StepStatus.incomplete
+    }]
+  }
+}
+```
+
+### Render Label
+
+```tsx
+{
+  args: {
+    steps: [{
+      status: StepStatus.active,
+      progressPercentage: 75,
+      renderLabel: () => <div>Choose your design</div>
+    }, {
+      label: 'Choose your message',
+      status: StepStatus.incomplete
+    }, {
+      label: 'Confirm your design',
+      status: StepStatus.incomplete
+    }]
+  }
+}
+```
+
+### Render Label With Steps
+
+```tsx
+{
+  args: {
+    steps: [{
+      status: StepStatus.active,
+      progressPercentage: 75,
+      renderLabel: ({
+        activeStep,
+        totalSteps
+      }) => <div>
+            Choose your design, {activeStep} of {totalSteps}
+          </div>
+    }, {
+      renderLabel: ({
+        activeStep,
+        totalSteps
+      }) => <div>
+            Choose your message, {activeStep} of {totalSteps}
+          </div>,
+      status: StepStatus.incomplete
+    }, {
+      label: 'Confirm your design',
+      status: StepStatus.incomplete
+    }]
+  }
+}
+```
+
+### Without Labels
+
+```tsx
+{
+  args: {
+    steps: [{
+      status: StepStatus.active,
+      progressPercentage: 75
+    }, {
+      status: StepStatus.incomplete
+    }, {
+      status: StepStatus.incomplete
+    }]
+  }
+}
+```

@@ -1,0 +1,46 @@
+# Experimentation with Launchpad
+
+Experimentation at Moonpig is integral to improving the user experience. We have some guidance on how to experiment with Launchpad components that we would like to share below.
+
+## Before Any Work Is Undertaken
+
+Please **discuss your requirements** with the Launchpad Enablement Team.
+
+Getting us involved early within the design and development process of a new component can help highlight issues with accessibility and localisation.
+
+It also provides us with the opportunity to discuss how you can implement a change effectively within the Launchpad codebase with no or minimal technical debt.
+
+## Development
+
+### General Principles
+
+1.  **Be explicit**. Code written for an experiment should be called out. Prefix variables, prop types and components with the word **experiment**. It helps with the Clean Up stage once an experiment has concluded.
+2.  **Be accessible**. The experiment code does not have to be production ready but should still be accessible. This ensures the experiment is fair and inclusive to all our users.
+3.  **Clean Up**. When an experiment has concluded, the "defeated" variant should be removed from the codebase as soon as possible. This should be factored into your team's backlog and prioritised closely with the original work.
+
+### Changes to Existing Components
+
+When an existing Launchpad component requires updates for an experiment there are a few patterns you can implement depending on the situation.
+
+#### Experiments By Props
+
+In most cases, it will be possible for a component to undergo an experiment by using an explicit experiment prop within the React component.
+
+```tsx
+<LaunchpadComponent experimentPropName="Some Prop Value" />
+```
+
+#### Experiments By File
+
+When multiple components need changing we recommend duplicating the original files and renaming to `ComponentName.experiment.tsx`. This makes the clean-up stage easier to complete.
+
+```tsx
+/* Header.experiment.tsx */
+export const ExperimentHeader = () => {
+  return <header>My Header</header>
+}
+```
+
+### New Components
+
+Components that are new should only be promoted to Launchpad once the experiment has concluded and met the [Component Health Metrics](?path=/docs/storybook-componenthealth--docs).

@@ -1,0 +1,44 @@
+# Styling
+
+## Do ✅
+
+### Make use of Design Tokens
+
+Design tokens should be used, Hard Coded font-sizes, spacing values, icons and hex values should be avoided. This ensures accessibility contrast ratios are maintained and brand theming will work out of the box. Design Tokens are used across web, iOS and Android so this will ensure the platforms are consistent with each other.
+
+For designs that have been handed-over and the tokens don’t match Launchpad, please reach out to the Launchpad Team so we can discuss the possibility of adding a new token mapping.
+
+### Mobile First
+
+Styles should be written mobile first. E.g when using breakpoints, make use of breakpointUp (min-width) to ensure the default styles are mobile styles and extend the styles further for larger screen sizes.
+
+We support breakpointDown (max-width) but use this function as an exception rather than the default.
+
+A good mental model for deciding when to use breakpointDown. Does a browser have to work harder to unset desktop styles for mobile? Treat desktop styles as additive.
+
+### Resources 📚
+
+1.  [Our Design Token Reference](?path=/docs/design-tokens-colour--docs)
+2.  [
+    
+    How to use Design Tokens with Launchpad
+    
+    ](?path=/story/developer-theming-basic-usage--docs)
+
+## Dont ❌
+
+### Magic Numbers
+
+Magic numbers in CSS refer to values which “work” under some circumstances but are frail and prone to break when those circumstances change.
+
+### Design for specific screen sizes and breakpoints
+
+**Design for content, not specific screen sizes.** Their are 1000s of different device viewports and users can resize their browser to any size.
+
+Our designs and components should accommodate all viewport sizes for the best user experience. A common code/design smell is when code/language/design references words like “tablet”, “iPad”, “mobile”, “desktop”. When words like this appear in code/conversations we should be asking ourselves “is this approach the right one”.
+
+With media queries, we are constraining designers and developers to “predefined rules” for the web. It is difficult to control the layout of the page at every specific viewport and the effort to design every permutation of the layout in Figma does not scale well. Additionally more media queries are required to support the different breakpoints.
+
+Intrinsic design gives us the flexibility to combine traditional tried-and-true layout techniques with modern layout methods such as CSS Grid and Flexbox. This allows us to build unique layouts based on the website's content. With this technique we are handing over more control to the browser to decide how a page can render with us giving hints to how it should ideally render.
+
+**Note**: with modern CSS (Flexbox, Grid, Container Queries, Intrinsic values) it may be possible to achieve a design without the use of media queries.

@@ -1,0 +1,96 @@
+# Contributing for Designers
+
+_
+
+"The system doesn't define solutions; solutions define the system."
+
+_
+
+> — José Torre, on [Design Systems are Flawed](https://ux.shopify.com/design-systems-are-flawed-eecb60610efa)
+
+The following is a verbatim copy of the [Contribution Framework](https://www.figma.com/file/exbf7KLEgUeFVxrh2sUXxT/Launchpad---Contributing-a-design-to-Launchpad?type=design&mode=design&t=voxjoHw5XK2vqfd9-0) in Figma's reference folder.
+
+## 🔍 Types of Contribution
+
+> Most artefacts contributions will come from the project teams that use Launchpad. The designer in the team will evaluate artefacts against Launchpad's design contribution criteria and decide whether they should be part of the global system.
+
+There are 3 main types of contributions that happen:
+
+### 🙌 New artefacts (component, pattern or template)
+
+This is adding something totally new to the Launchpad system.
+
+### 💪 Artefacts enhancements based on evaluative research methods
+
+Making a design enhancements to existing artefacts in the Launchpad system.
+
+### 🛠 Technical fixes/enhancements (not effecting the experience)
+
+They may include repairing a functional or accessibility defect, making objective improvements (such as improving the focus state), improving performance, or adding browser support.
+
+## 📝 Contribution Workflow
+
+There are 3 main stages of the high-level contribution workflow: pre-contribution, contribution, and distribution.
+
+### Phase 1: Pre-contribution
+
+In the pre-contribution phase, the contributor identifies a need for the new or enhanced artefact, along with working with a Launchpad designer to ensure the contribution meets all the relevant criteria.
+
+1.  Contributor assesses the Launchpad website and Figma folders for current artefacts / usage.
+2.  Contributor creates new artefacts that meets the .
+
+### Phase 2: Contribution
+
+In the contribution phase, the contributor will create a proposal to help the Launchpad team understand the problem, the stakeholders involved, and the expectations of both themselves and their contribution.
+
+After the Launchpad team has reviewed your proposal, a kickoff meeting will be scheduled. At this meeting, we will discuss the scope of contribution and determine team involvement; we will also confirm contribution criteria and timelines.
+
+As a result of this meeting, team designers and developers may need to iterate until a final design meets all the criteria.
+
+1.  Contributor completes the proposal form for contributions.*
+2.  Launchpad team reviews the proposal.
+3.  Together, handover artefacts with the Launchpad team.
+
+> -   Proposal will be reviewed within 2 working days, If there are any delays to the SLA due to the Launchpad teams capacity, then the contributor will be informed on proposal submission.
+
+### Phase 3: Distribution
+
+After the artefact is approved, the Launchpad website/design system will be updated. Launchpad's team will notify system consumers when the new artefact is available, and the pattern status will be updated on the Launchpad's website.
+
+1.  Lauchpad publishes the new artefact and pushes it to consumers.
+
+## ✅ Contribution Criteria
+
+We’ve divided the design contribution criteria into four sections: usability, accessibility, UI design, and content.
+
+These four areas are all covered in the Launchpad Health Check Report and meet the standards set by the product design team and W3C guidelines.
+
+A design cannot be contributed to Launchpad without adhering to the following criteria, which will be handled between individual teams and Launchpad.
+
+Using this method, the organisation is able to avoid spreading its design / technical debt among its entire community.
+
+### Criteria 1: Usability
+
+-   Interaction design is usable.
+-   Content within a artefact is findable, comprehensible and readable.
+-   Testing undertaken in accordance to the product design team best practice.
+
+### Criteria 2: Accessibility
+
+-   Artefacts are designed to at least Level AA of the W3C Guidelines 2.1.
+-   Content adheres to clear accessibility and inclusive design standards.
+-   Visual design adheres to clear accessibility and inclusive design standards.
+
+### Criteria 3: UI Design
+
+-   Visual design is inline with brand and system guidelines.
+-   Artefact included all states and properties and considers all brands.
+-   Artefact specified effectively.
+-   Artefact follows system naming convention.
+
+### Criteria 4: Content
+
+-   Content purpose has been clearly defined.
+-   Content is comprehensible and readable.
+-   Content adheres to tone and voice of company.
+-   Content is reused when appropriate.

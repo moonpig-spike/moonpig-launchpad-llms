@@ -1,0 +1,36 @@
+# System
+
+To provide a consistent experience across the entire user journey, Launchpad provides a set of low-level components and utilities. These leverage a common set of design tokens and reduce the amount of custom CSS required. For example, the `<Grid />` component provides a consistent spacing system between elements.
+
+## System Components
+
+Launchpad provides a set of low-level components and utility components that help developers build experiences that are consistent with the rest of the system.
+
+Some of these low-level components allow a developer to use the underlying Launchpad Design Tokens to adjust spacing, colours, fonts, borders, layout and more using the style props API.
+
+The components are provided by the `@moonpig/launchpad-components` package.
+
+## System Package
+
+Alongside the System Components, the `@moonpig/launchpad-system` package provides a set of utility methods that are useful for building custom components that leverage the Launchpad Design Token system.
+
+```tsx
+import { styled } from '@moonpig/launchpad-utils'
+import { spacing, palette, system as s } from '@moonpig/launchpad-system'
+const CustomComponent = styled.div`
+  display: inline-block;  ${palette}
+  ${spacing}
+  /* Shorthand for all system methods exported from @moonpig/launchpad-system */  ${s({ typography: 'typeBodyText' })}
+`
+export const ExampleComponent: FC = () => {
+  return (
+    <CustomComponent background-color={${colorValue('colorBackground02')}} color={${colorValue('colorTextBody')}} padding={6}>
+      My Custom Component    </CustomComponent>
+  )
+}
+```
+
+There are two use-cases for this module:
+
+1.  **Internal (within the design system)** - Used internally by the Launchpad packages to provide components with some level of customisation. This will allow consumers to use the library components with less custom CSS whilst ensuring better consistency.
+2.  **Externally** - Can be used directly by external packages/projects to build components with custom spacing, colours etc. that are consistent with the design system.
